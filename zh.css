@@ -1,0 +1,188 @@
+/* =========================================================
+   SIMPLIFIED CHINESE OVERRIDES — loaded last, only by /zh/ pages.
+   Layout, colour and interaction come from the shared stylesheets;
+   this file only adjusts typography.
+
+   Text:    Libre Franklin + Noto Sans SC
+   Accents: Merienda + Noto Serif SC (same heavy, modulated stroke)
+   Latin faces come first, so names and numerals keep their look.
+========================================================= */
+
+:root {
+  --font-zh-text: "Libre Franklin", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-zh-accent: "Merienda", "Noto Serif SC", "Songti SC", "SimSun", serif;
+}
+
+body,
+#home .hero-title-main,
+#home .hero-subtitle,
+.work-filter,
+.craft-filter,
+.ma-hero-description {
+  font-family: var(--font-zh-text);
+}
+
+body {
+  line-break: strict;
+}
+
+/* ---------- Accents ---------- */
+
+#home .hero-name,
+#home .hero-title-highlight,
+#home .hero-em,
+.ma-hero-highlight,
+.about-heading-name,
+.about-heading-highlight,
+.about-design .about-perspective-highlight,
+.about-design .about-discovery-highlight,
+.project-view-cursor,
+.project-view-cursor.is-coming-soon {
+  font-family: var(--font-zh-accent);
+}
+
+/* Short accents never split across lines */
+#home .hero-title-highlight,
+#home .hero-em,
+.ma-hero-highlight,
+.about-heading-highlight,
+.about-design .about-perspective-highlight,
+.about-design .about-discovery-highlight {
+  white-space: nowrap;
+}
+
+/* Headings wrap between phrases, not inside a word */
+.zh-phrase {
+  display: inline-block;
+}
+
+/* ---------- Headings: no negative tracking, more leading ---------- */
+
+#home .hero-title,
+#home .hero-title-main,
+.ma-hero-description,
+.about-intro-heading,
+.about-section-title,
+.project-preview h2,
+.ma-card-title,
+.remake-title {
+  letter-spacing: 0;
+}
+
+.ma-hero-description {
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+/* The two homepage statements run about 12% smaller than in English:
+   Chinese characters fill the whole em, so the same size looks larger.
+   Breakpoints follow index.css and mediaart.css. */
+#home .hero-title-main {
+  font-size: clamp(1.32rem, 2.02vw, 3rem);
+  line-height: 1.48;
+  text-wrap: balance;
+}
+
+@media (max-width: 1159px) {
+  #home .hero-title-main {
+    font-size: clamp(1.6rem, 3.5cqi, 2.3rem);
+  }
+}
+
+@media (max-width: 768px) {
+  #home .hero-title-main {
+    font-size: clamp(1.5rem, 4.4vw, 1.75rem);
+  }
+}
+
+@media (max-width: 600px) {
+  #home .hero-title-main {
+    font-size: clamp(1.375rem, 5.95vw, 1.5rem);
+  }
+}
+
+/* Desktop hero: the Chinese headline is narrower than the English one, which left
+   a wide gap before the sculpture. Both gaps are tracks here, sharing the free
+   space, so they follow the visible text edge rather than an empty column.
+   Sculpture size, paragraph column and outer margins match index.css. */
+@media (min-width: 1160px) {
+  #home .hero-content {
+    --art: clamp(190px, 17vw, 320px);
+    --headline: calc(12.95 * clamp(1.32rem, 2.02vw, 3rem));   /* longest line, in its own font size */
+
+    grid-template-columns:
+      var(--headline)
+      minmax(0, 1.2fr)
+      var(--art)
+      minmax(0, 1fr)
+      calc((100% - var(--art)) / 2 - clamp(2rem, 4vw, 5rem));
+    column-gap: 0;
+  }
+
+  #home .hero-image {
+    grid-column: 3;
+  }
+
+  #home .hero-side {
+    grid-column: 5;
+  }
+}
+
+/* On phones the second statement is already body size, so it stays as is */
+@media (min-width: 601px) {
+  .ma-hero-description {
+    font-size: clamp(1.4rem, 1.86vw, 2.64rem);
+  }
+}
+
+/* With room for whole clauses, break at the comma rather than evening out the lines */
+@media (min-width: 1001px) {
+  .ma-hero-description {
+    text-wrap: pretty;
+  }
+}
+
+.project-preview h2,
+.ma-card-title,
+.remake-title {
+  line-height: 1.35;
+}
+
+/* ---------- Running text ---------- */
+
+#home .hero-subtitle,
+.about-story,
+.about-design {
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+  text-wrap: pretty;
+}
+
+.project-description,
+.ma-card-description,
+.es-cap {
+  line-height: 1.7;
+  text-wrap: balance;
+}
+
+/* Wide tracking suits Latin capitals, not Chinese */
+.ma-card-category,
+.remake-eyebrow {
+  letter-spacing: 0.06em;
+}
+
+/* Chinese has no italic; a slanted fallback looks broken */
+.about-polaroid-caption,
+.about-work-company,
+.about-work-date,
+.about-school em,
+.about-leadership-org,
+.about-design .about-perspective-highlight,
+.about-design .about-discovery-highlight {
+  font-style: normal;
+}
+
+/* Trims the looser leading under the title, so the gap to the photos matches the English page */
+.remake-title {
+  margin-bottom: -0.135em;
+}

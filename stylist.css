@@ -1,0 +1,451 @@
+/* =====================================================
+   1. LAYOUT / META WRAPPING
+====================================================== */
+
+.case-study,
+.case-study .case-container {
+  min-width: 0;
+}
+
+.case-hero .case-meta {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.case-hero .case-meta-item {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.case-hero .case-meta-value {
+  min-width: 0;
+  max-width: 100%;
+
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.stylist-tools-item {
+  min-width: 0;
+}
+
+.stylist-tools-item .case-meta-value {
+  min-width: 0;
+  max-width: 100%;
+
+  white-space: normal;
+  overflow-wrap: break-word;
+
+  line-height: var(--lh-body);
+}
+
+
+/* =====================================================
+   2. PROCESS HIERARCHY
+====================================================== */
+
+.stylist-phase-label {
+  margin: 0 0 12px;
+
+  font-family: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: 1.6px;
+  line-height: 1.5;
+
+  color: var(--accent-burgundy);
+  text-transform: uppercase;
+}
+
+.stylist-phase-title {
+  margin: 0;
+
+  font-family: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(1.35rem, 1.7vw, 1.7rem);
+  font-weight: var(--fw-medium);
+  letter-spacing: -0.4px;
+  line-height: var(--lh-heading);
+
+  color: var(--text-primary);
+}
+
+
+/* =====================================================
+   3. 2026 AI ITERATION
+====================================================== */
+
+.stylist-iteration {
+  min-width: 0;
+
+  margin-top: 38px;
+  padding-top: 48px;
+
+  border-top: 1px solid rgba(53, 59, 59, 0.14);
+}
+
+.stylist-iteration-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 28px;
+  margin-bottom: 26px;
+}
+
+
+/* =====================================================
+   4. OPPORTUNITY CARDS
+====================================================== */
+
+.stylist-opportunity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.stylist-opportunity-card {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 182px;
+  padding: 22px;
+
+  border: 1px solid rgba(53, 59, 59, 0.1);
+  border-radius: 10px;
+
+  background: #F8F7F5;
+}
+
+.stylist-opportunity-number {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: 1.3px;
+  line-height: 1.5;
+
+  color: var(--accent-burgundy);
+}
+
+.stylist-opportunity-card h4 {
+  margin: 19px 0 8px;
+
+  font-family: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(1.03rem, 1.3vw, 1.24rem);
+  font-weight: var(--fw-medium);
+  letter-spacing: -0.3px;
+  line-height: var(--lh-heading);
+
+  color: var(--text-primary);
+}
+
+.stylist-opportunity-card p {
+  margin: 0;
+
+  font-size: var(--fs-small);
+  line-height: 1.5;
+
+  color: var(--text-muted);
+}
+
+
+/* =====================================================
+   5. RAPID AI PROTOTYPING
+====================================================== */
+
+.stylist-prototype-heading {
+  display: flex;
+  align-items: baseline;
+
+  gap: 22px;
+  margin: 42px 0 18px;
+}
+
+.stylist-prototype-heading h4 {
+  margin: 0;
+
+  font-family: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  font-weight: var(--fw-medium);
+  letter-spacing: -0.3px;
+  line-height: 1.35;
+
+  color: var(--text-primary);
+}
+
+.stylist-prototype-heading p {
+  margin: 0;
+
+  font-size: var(--fs-small);
+  line-height: 1.5;
+
+  color: var(--text-muted);
+}
+
+
+/* =====================================================
+   6. VIDEOS — SIDE BY SIDE / EQUAL HEIGHT
+====================================================== */
+
+.case-study .stylist-video-grid {
+  display: grid !important;
+
+  grid-template-columns:
+    minmax(0, 0.8fr)
+    minmax(0, 1.2fr) !important;
+
+  gap: 22px;
+
+  width: 100%;
+  max-width: 100%;
+
+  margin-top: 0;
+  align-items: stretch;
+}
+
+.case-study .stylist-video-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-width: 0;
+  height: 390px;
+
+  overflow: hidden;
+  border-radius: 10px;
+
+  background: #F6F4F2;
+}
+
+.case-study .stylist-video-item video {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: none;
+
+  object-fit: contain;
+
+  margin: 0;
+  padding: 0;
+
+  background: #F6F4F2;
+}
+
+.stylist-iteration-footnote {
+  margin: 13px 0 0;
+
+  font-size: var(--fs-caption);
+  letter-spacing: 0.15px;
+
+  color: var(--text-muted);
+}
+
+
+/* =====================================================
+   7. FINAL APP LINK
+====================================================== */
+
+.stylist-final-link {
+  display: inline-block;
+  margin-top: 20px;
+
+  color: var(--text-primary);
+
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+
+/* =====================================================
+   8. REFLECTION — TWO EQUAL-WIDTH CARDS
+====================================================== */
+
+.stylist-reflection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 20px;
+  align-items: stretch;
+
+  width: 100%;
+}
+
+.stylist-reflection-card {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  width: 100%;
+  min-height: 245px;
+
+  padding: clamp(22px, 2.7vw, 34px);
+
+  border: 1px solid rgba(53, 59, 59, 0.12);
+  border-radius: 12px;
+
+  background: #F8F7F5;
+}
+
+.stylist-reflection-card-featured {
+  background: #F4EFF0;
+}
+
+.stylist-reflection-kicker {
+  display: block;
+
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: 1.3px;
+  line-height: 1.5;
+
+  color: var(--accent-burgundy);
+}
+
+.stylist-reflection-card h3 {
+  margin: 16px 0 20px;
+
+  font-family: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(1.3rem, 2vw, 1.9rem);
+  font-weight: var(--fw-medium);
+  letter-spacing: -0.6px;
+  line-height: 1.22;
+
+  color: var(--text-primary);
+}
+
+.stylist-reflection-observation,
+.stylist-reflection-statement {
+  margin: auto 0 0;
+
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  line-height: 1.62;
+
+  color: #4A5050;
+}
+
+/* AI bias observation stays neutral */
+.stylist-reflection-observation strong {
+  color: inherit;
+  font-weight: inherit;
+}
+
+
+/* =====================================================
+   9. WHAT I LEARNED — TWO ALIGNED COLUMNS
+====================================================== */
+
+.stylist-reflection-takeaway {
+  width: 100%;
+  max-width: none;
+
+  margin-top: 34px;
+  padding: 28px 0 0;
+
+  border-top: 1px solid rgba(53, 59, 59, 0.14);
+}
+
+.stylist-reflection-takeaway-label {
+  margin: 0 0 20px;
+
+  font-family: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: 1.5px;
+
+  color: var(--accent-burgundy);
+}
+
+.stylist-takeaway-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 20px;
+  align-items: start;
+
+  width: 100%;
+  max-width: none;
+}
+
+.stylist-reflection-takeaway .stylist-takeaway-grid p {
+  min-width: 0;
+  max-width: none;
+
+  margin: 0;
+  padding: 0;
+
+  font-family: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.75;
+
+  color: #4A5050;
+}
+
+
+/* =====================================================
+   10. RESPONSIVE
+====================================================== */
+
+@media (max-width: 800px) {
+
+  .stylist-iteration-heading,
+  .stylist-prototype-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .stylist-opportunity-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .stylist-opportunity-card {
+    min-height: auto;
+    padding: 20px;
+  }
+
+  .stylist-opportunity-card h4 {
+    margin-top: 11px;
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .case-study .stylist-video-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 20px;
+  }
+
+  .case-study .stylist-video-item {
+    height: 320px;
+  }
+
+  .stylist-reflection-grid,
+  .stylist-takeaway-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .stylist-reflection-card {
+    height: auto;
+    min-height: auto;
+  }
+
+  .stylist-reflection-takeaway {
+    margin-top: 28px;
+    padding-top: 24px;
+  }
+
+  .stylist-iteration {
+    margin-top: 30px;
+    padding-top: 36px;
+  }
+
+}

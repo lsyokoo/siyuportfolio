@@ -6,15 +6,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>ExplorEAR | Siyu Liu</title>
+  <meta name="description" content="ExplorEAR is an immersive Unity VR experience that reimagines ear anatomy as sensory storytelling, using biological metaphors and dreamlike landscapes.">
+  <meta name="theme-color" content="#FAFAF9">
+  <link rel="canonical" href="https://siyuliuportfolio.com/explorear.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Siyu Liu">
+  <meta property="og:title" content="ExplorEAR | Siyu Liu">
+  <meta property="og:description" content="ExplorEAR is an immersive Unity VR experience that reimagines ear anatomy as sensory storytelling, using biological metaphors and dreamlike landscapes.">
+  <meta property="og:url" content="https://siyuliuportfolio.com/explorear.html">
+  <meta property="og:image" content="https://siyuliuportfolio.com/assets/og/explorear.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ExplorEAR | Siyu Liu">
+  <meta name="twitter:description" content="ExplorEAR is an immersive Unity VR experience that reimagines ear anatomy as sensory storytelling, using biological metaphors and dreamlike landscapes.">
+  <meta name="twitter:image" content="https://siyuliuportfolio.com/assets/og/explorear.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Merienda:wght@300..900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style1.css">
   <link rel="stylesheet" href="mediadetail.css">
 
-   <link rel="icon" type="image/png" href="assets/avatar.png">
+   <link rel="icon" type="image/png" href="assets/avatar-160.png">
    
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
 
 
 <!-- =========================================================
@@ -23,7 +44,7 @@
 ========================================================= -->
 
 <header>
-  <nav>
+  <nav aria-label="Main">
 
     <!-- Logo -->
     <div class="logo">
@@ -34,15 +55,12 @@
     <div class="nav-right">
 
       <!-- Main Menu -->
-      <ul class="nav-menu">
+      <ul class="nav-menu" id="primary-menu">
 
         <li>
           <a href="index.html">WORK</a>
         </li>
 
-        <li>
-          <a href="mediaart.html">CREATIVE TECH</a>
-        </li>
 
         <li>
           <a href="craft.html">CRAFT</a>
@@ -93,6 +111,13 @@
 
         <!-- Language / Globe -->
         <div class="language-dropdown">
+          <button
+            type="button"
+            class="language-toggle"
+            aria-label="Language, English selected"
+            aria-expanded="false"
+            aria-controls="language-options"
+          >
           <svg
             class="globe-icon"
             viewBox="0 0 24 24"
@@ -108,14 +133,21 @@
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"></path>
             <path d="M12 2a15.3 15.3 0 0 0-4 10 15.3 15.3 0 0 0 4 10"></path>
           </svg>
+          </button>
         </div>
 
         <!-- Mobile Hamburger -->
-        <div class="hamburger">
+        <button
+          type="button"
+          class="hamburger"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="primary-menu"
+        >
           <span></span>
           <span></span>
           <span></span>
-        </div>
+        </button>
 
       </div>
     </div>
@@ -124,10 +156,33 @@
 </header>
 
 
+  <!-- Back Arrow (script.js points it at the visitor's homepage language) -->
+  <a
+    href="index.html#creative-tech"
+    class="case-sidebar-back"
+    aria-label="Back to Creative Tech projects"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      width="30"
+      height="30"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M19 12H5"></path>
+      <path d="m12 19-7-7 7-7"></path>
+    </svg>
+  </a>
+
+
 
   <!-- ==================== PROJECT ==================== -->
 
-  <main class="media-page">
+  <main id="main-content" tabindex="-1" class="media-page">
 
 
     <!-- ==================== HERO ==================== -->
@@ -154,9 +209,11 @@
         <div class="media-hero-image">
 
           <img
-            src="assets/vr/ear/explorear1.png"
+            src="assets/vr/ear/explorear1.webp"
             alt="ExplorEAR immersive environment"
-          >
+    width="1898"
+    height="987"
+  >
 
         </div>
 
@@ -227,24 +284,40 @@
           <div class="media-four-images">
 
             <img
-              src="assets/vr/ear/process/concept1.png"
+              src="assets/vr/ear/process/concept1.webp"
               alt="ExplorEAR early concept illustration"
-            >
+    width="711"
+    height="453"
+    loading="lazy"
+    decoding="async"
+  >
 
             <img
-              src="assets/vr/ear/process/concept2.png"
+              src="assets/vr/ear/process/concept2.webp"
               alt="ExplorEAR early concept illustration"
-            >
+    width="711"
+    height="453"
+    loading="lazy"
+    decoding="async"
+  >
 
             <img
-              src="assets/vr/ear/process/concept3.png"
+              src="assets/vr/ear/process/concept3.webp"
               alt="ExplorEAR early concept illustration"
-            >
+    width="711"
+    height="453"
+    loading="lazy"
+    decoding="async"
+  >
 
             <img
-              src="assets/vr/ear/process/concept4.png"
+              src="assets/vr/ear/process/concept4.webp"
               alt="ExplorEAR early concept illustration"
-            >
+    width="717"
+    height="456"
+    loading="lazy"
+    decoding="async"
+  >
 
           </div>
 
@@ -285,9 +358,13 @@
             <figure>
 
               <img
-                src="assets/vr/ear/process/storybots.png"
+                src="assets/vr/ear/process/storybots.webp"
                 alt="Ask the StoryBots reference"
-              >
+    width="720"
+    height="309"
+    loading="lazy"
+    decoding="async"
+  >
 
               <figcaption>
                 Ask the StoryBots
@@ -298,9 +375,13 @@
             <figure>
 
               <img
-                src="assets/vr/ear/process/tamiko.png"
+                src="assets/vr/ear/process/tamiko.webp"
                 alt="Tamiko Thiel artwork reference"
-              >
+    width="2400"
+    height="1035"
+    loading="lazy"
+    decoding="async"
+  >
 
               <figcaption>
                 Tamiko Thiel, Sponge Space Trash Takeover
@@ -346,14 +427,22 @@
               <div class="media-image-pair">
 
                 <img
-                  src="assets/vr/ear/process/canalref.png"
+                  src="assets/vr/ear/process/canalref.webp"
                   alt="Ear canal reference"
-                >
+    width="446"
+    height="264"
+    loading="lazy"
+    decoding="async"
+  >
 
                 <img
-                  src="assets/vr/ear/process/canalenv.png"
+                  src="assets/vr/ear/process/canalenv.webp"
                   alt="Ear canal environment"
-                >
+    width="612"
+    height="360"
+    loading="lazy"
+    decoding="async"
+  >
 
               </div>
 
@@ -370,14 +459,22 @@
               <div class="media-image-pair">
 
                 <img
-                  src="assets/vr/ear/process/ossicleref.png"
+                  src="assets/vr/ear/process/ossicleref.webp"
                   alt="Ossicles reference"
-                >
+    width="507"
+    height="393"
+    loading="lazy"
+    decoding="async"
+  >
 
                 <img
-                  src="assets/vr/ear/process/ossicleenv.png"
+                  src="assets/vr/ear/process/ossicleenv.webp"
                   alt="Ossicles environment"
-                >
+    width="582"
+    height="447"
+    loading="lazy"
+    decoding="async"
+  >
 
               </div>
 
@@ -394,14 +491,22 @@
               <div class="media-image-pair">
 
                 <img
-                  src="assets/vr/ear/process/haircellref.png"
+                  src="assets/vr/ear/process/haircellref.webp"
                   alt="Hair cells reference"
-                >
+    width="426"
+    height="267"
+    loading="lazy"
+    decoding="async"
+  >
 
                 <img
-                  src="assets/vr/ear/process/haircellenv.png"
+                  src="assets/vr/ear/process/haircellenv.webp"
                   alt="Hair cells environment"
-                >
+    width="761"
+    height="471"
+    loading="lazy"
+    decoding="async"
+  >
 
               </div>
 
@@ -421,9 +526,13 @@
 
 
             <img
-              src="assets/vr/ear/process/unityscene1.png"
+              src="assets/vr/ear/process/unityscene1.webp"
               alt="ExplorEAR Unity scene construction"
-            >
+    width="2056"
+    height="1040"
+    loading="lazy"
+    decoding="async"
+  >
 
                <p>
               Crafted and sourced assets shape a tunnel-like outer and
@@ -432,9 +541,13 @@
             </p>
 
             <img
-              src="assets/vr/ear/process/unityscene2.png"
+              src="assets/vr/ear/process/unityscene2.webp"
               alt="ExplorEAR Unity scene overview"
-            >
+    width="2055"
+    height="952"
+    loading="lazy"
+    decoding="async"
+  >
 
           </div>
 
@@ -503,9 +616,13 @@
             </p>
 
             <img
-              src="assets/vr/ear/process/blender.png"
+              src="assets/vr/ear/process/blender.webp"
               alt="Sculpting in Blender"
-            >
+    width="1796"
+    height="734"
+    loading="lazy"
+    decoding="async"
+  >
 
           </div>
 
@@ -524,9 +641,13 @@
             </p>
 
             <img
-              src="assets/vr/ear/process/teleportation.png"
+              src="assets/vr/ear/process/teleportation.webp"
               alt="Teleportation interaction and code"
-            >
+    width="1835"
+    height="714"
+    loading="lazy"
+    decoding="async"
+  >
 
           </div>
 
@@ -545,9 +666,13 @@
             </p>
 
             <img
-              src="assets/vr/ear/process/popupui.png"
+              src="assets/vr/ear/process/popupui.webp"
               alt="Popup UI and interaction code"
-            >
+    width="1982"
+    height="758"
+    loading="lazy"
+    decoding="async"
+  >
 
           </div>
 
@@ -566,9 +691,13 @@
             </p>
 
             <img
-              src="assets/vr/ear/process/sound.png"
+              src="assets/vr/ear/process/sound.webp"
               alt="Sound editing in Audacity"
-            >
+    width="1451"
+    height="689"
+    loading="lazy"
+    decoding="async"
+  >
 
           </div>
 
@@ -586,9 +715,13 @@
             </p>
 
             <img
-              src="assets/vr/ear/process/testing.png"
+              src="assets/vr/ear/process/testing.webp"
               alt="ExplorEAR headset and projection testing"
-            >
+    width="1456"
+    height="676"
+    loading="lazy"
+    decoding="async"
+  >
 
           </div>
 
@@ -622,14 +755,22 @@
           <div class="media-outer-images">
 
             <img
-              src="assets/vr/ear/1.png"
+              src="assets/vr/ear/1.webp"
               alt="ExplorEAR outer ear environment"
-            >
+    width="2236"
+    height="1204"
+    loading="lazy"
+    decoding="async"
+  >
 
             <img
-              src="assets/vr/ear/2.png"
+              src="assets/vr/ear/2.webp"
               alt="ExplorEAR outer ear environment"
-            >
+    width="2233"
+    height="1204"
+    loading="lazy"
+    decoding="async"
+  >
 
           </div>
 
@@ -648,9 +789,13 @@
             </p>
 
             <img
-              src="assets/vr/ear/4.png"
+              src="assets/vr/ear/4.webp"
               alt="ExplorEAR middle ear environment"
-            >
+    width="2230"
+    height="1185"
+    loading="lazy"
+    decoding="async"
+  >
 
           </div>
 
@@ -663,9 +808,13 @@
             </p>
 
             <img
-              src="assets/vr/ear/5.png"
+              src="assets/vr/ear/5.webp"
               alt="ExplorEAR inner ear environment"
-            >
+    width="2230"
+    height="1213"
+    loading="lazy"
+    decoding="async"
+  >
 
           </div>
 
@@ -703,15 +852,23 @@
 
     <!-- ==================== BACK TO TOP ==================== -->
 
-    <div class="scrolltop-container" id="scrollTopArrow">
+    <button
+    type="button"
+    class="scrolltop-container"
+    id="scrollTopArrow"
+  >
 
       <img
         src="assets/scrolldown.png"
         alt="Back to top"
         class="scrolltop"
-      >
+    width="512"
+    height="512"
+    loading="lazy"
+    decoding="async"
+  >
 
-    </div>
+    </button>
 
   </main>
 

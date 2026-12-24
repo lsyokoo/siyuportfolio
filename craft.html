@@ -6,17 +6,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Craft | Siyu Liu</title>
+  <meta name="description" content="Visual design, photography, fashion and sketchbook work by Siyu Liu, collected in one filterable gallery.">
+  <meta name="theme-color" content="#FAFAF9">
+  <link rel="canonical" href="https://siyuliuportfolio.com/craft.html">
+  <link rel="alternate" hreflang="en" href="https://siyuliuportfolio.com/craft.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://siyuliuportfolio.com/zh/craft.html">
+  <link rel="alternate" hreflang="ja" href="https://siyuliuportfolio.com/ja/craft.html">
+  <link rel="alternate" hreflang="x-default" href="https://siyuliuportfolio.com/craft.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Siyu Liu">
+  <meta property="og:title" content="Craft | Siyu Liu">
+  <meta property="og:description" content="Visual design, photography, fashion and sketchbook work by Siyu Liu, collected in one filterable gallery.">
+  <meta property="og:url" content="https://siyuliuportfolio.com/craft.html">
+  <meta property="og:image" content="https://siyuliuportfolio.com/assets/og/craft.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Craft | Siyu Liu">
+  <meta name="twitter:description" content="Visual design, photography, fashion and sketchbook work by Siyu Liu, collected in one filterable gallery.">
+  <meta name="twitter:image" content="https://siyuliuportfolio.com/assets/og/craft.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rock+3D&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Merienda:wght@300..900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style1.css">
   <link rel="stylesheet" href="craft.css">
-  <link rel="icon" type="image/png" href="assets/avatar.png">
+  <script src="lang-switch.js"></script>
+  <link rel="icon" type="image/png" href="assets/avatar-160.png">
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
 
   
 <!-- =========================================================
@@ -25,7 +47,7 @@
 ========================================================= -->
 
 <header>
-  <nav>
+  <nav aria-label="Main">
 
     <!-- Logo -->
     <div class="logo">
@@ -36,15 +58,12 @@
     <div class="nav-right">
 
       <!-- Main Menu -->
-      <ul class="nav-menu">
+      <ul class="nav-menu" id="primary-menu">
 
         <li>
           <a href="index.html">WORK</a>
         </li>
 
-        <li>
-          <a href="mediaart.html">CREATIVE TECH</a>
-        </li>
 
         <li>
           <a href="craft.html">CRAFT</a>
@@ -95,6 +114,13 @@
 
         <!-- Language / Globe -->
         <div class="language-dropdown">
+          <button
+            type="button"
+            class="language-toggle"
+            aria-label="Language, English selected"
+            aria-expanded="false"
+            aria-controls="language-options"
+          >
           <svg
             class="globe-icon"
             viewBox="0 0 24 24"
@@ -110,14 +136,21 @@
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"></path>
             <path d="M12 2a15.3 15.3 0 0 0-4 10 15.3 15.3 0 0 0 4 10"></path>
           </svg>
+          </button>
         </div>
 
         <!-- Mobile Hamburger -->
-        <div class="hamburger">
+        <button
+          type="button"
+          class="hamburger"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="primary-menu"
+        >
           <span></span>
           <span></span>
           <span></span>
-        </div>
+        </button>
 
       </div>
     </div>
@@ -126,14 +159,14 @@
 </header>
 
 
-  <main class="craft-page">
+  <main id="main-content" tabindex="-1" class="craft-page">
 
     <!-- INTRO -->
     <section class="craft-intro">
       <div class="craft-container">
 
         <h1 class="craft-title">
-        Craft by <span class="craft-title-highlight rock-hover-target">CURIOSITY </span>
+        Craft <span class="craft-title-highlight rock-hover-target">& CURIOSITY </span>
         </h1>
 
         <!-- CATEGORY FILTERS -->
@@ -214,7 +247,7 @@
               aria-label="View Remake fashion project"
             >
               <img
-                src="assets/fashion/remake/skirt/1.jpg"
+                src="assets/fashion/remake/skirt/1.webp"
                 alt="Remake fashion project"
                 width="1080"
                 height="1620"
@@ -238,37 +271,38 @@
               decoding="async"
             >
           </figure>
-
-          <!-- VISUAL: SELF MAPPING -->
+             <!-- VISUAL: JETS VIDEO -->
           <figure
             class="craft-item"
             data-category="visual"
           >
             <video
-              width="3016"
-              height="1636"
+              width="1920"
+              height="1080"
               controls
               muted
               loop
               playsinline
               preload="metadata"
-              aria-label="Self-mapping motion graphics"
+              aria-label="Jets visual motion design"
+              poster="assets/visual/visualjets-poster.jpg"
             >
               <source
-                src="assets/visual/selfmapping.mp4"
+                src="assets/visual/visualjets-web.mp4"
                 type="video/mp4"
               >
               Your browser does not support HTML5 video.
             </video>
           </figure>
 
+          
           <!-- FASHION: FOOTWEAR 1 -->
           <figure
             class="craft-item"
             data-category="fashion"
           >
             <img
-              src="assets/fashion/shoecollage1.png"
+              src="assets/fashion/shoecollage1.webp"
               alt="Shoe design collage 1"
               width="1333"
               height="2000"
@@ -283,10 +317,25 @@
             data-category="visual"
           >
             <img
-              src="assets/visual/ynygvisual.jpg"
+              src="assets/visual/ynygvisual.webp"
               alt="YNYG bag poster and product photography"
               width="3523"
               height="2933"
+              loading="lazy"
+              decoding="async"
+            >
+          </figure>
+
+                    <!-- FASHION: FABRICATION -->
+          <figure
+            class="craft-item"
+            data-category="fashion"
+          >
+            <img
+              src="assets/others/headpiece.png"
+              alt="AI-assisted fabrication visualization 2"
+              width="9003"
+              height="5048"
               loading="lazy"
               decoding="async"
             >
@@ -313,7 +362,7 @@
             data-category="fashion"
           >
             <img
-              src="assets/fashion/shoecollage2.png"
+              src="assets/fashion/shoecollage2.webp"
               alt="Shoe design collage 2"
               width="1333"
               height="2000"
@@ -322,16 +371,49 @@
             >
           </figure>
 
-          <!-- VISUAL: LISA LEE -->
+                 <!-- VISUAL: HERO POSTER -->
           <figure
             class="craft-item"
             data-category="visual"
           >
             <img
-              src="assets/visual/Lisalee.png"
-              alt="Lisa Lee visual design"
-              width="1599"
-              height="678"
+              src="assets/visual/heroposter.webp"
+              alt="Hero poster design"
+              width="2364"
+              height="788"
+              loading="lazy"
+              decoding="async"
+            >
+          </figure>
+
+          
+          
+
+          <!-- FASHION: GLOVES -->
+          <figure
+            class="craft-item"
+            data-category="fashion"
+          >
+            <img
+              src="assets/others/gloves.webp"
+              alt="Fabricated gloves"
+              width="5703"
+              height="3802"
+              loading="lazy"
+              decoding="async"
+            >
+          </figure>
+          
+          <!-- FASHION: WEAVING -->
+          <figure
+            class="craft-item"
+            data-category="fashion"
+          >
+            <img
+              src="assets/fashion/otherfashion/weaving.webp"
+              alt="Weaving project"
+              width="1081"
+              height="1419"
               loading="lazy"
               decoding="async"
             >
@@ -343,7 +425,7 @@
             data-category="sketchbook"
           >
             <img
-              src="assets/others/stilllife.jpg"
+              src="assets/others/stilllife.webp"
               alt="Still life sketch"
               width="920"
               height="655"
@@ -358,7 +440,7 @@
             data-category="photography"
           >
             <img
-              src="assets/others/photo4.jpg"
+              src="assets/others/photo4.webp"
               alt="Photography work 3"
               width="1616"
               height="874"
@@ -367,20 +449,40 @@
             >
           </figure>
 
-          <!-- VISUAL: HERO POSTER -->
+   
+<!-- VISUAL: SELF MAPPING -->
           <figure
-            class="craft-item"
+            class="craft-item craft-has-live"
             data-category="visual"
           >
-            <img
-              src="assets/visual/heroposter.png"
-              alt="Hero poster design"
-              width="2364"
-              height="788"
-              loading="lazy"
-              decoding="async"
+            <video
+              width="3016"
+              height="1636"
+              controls
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Self-mapping motion graphics"
+              poster="assets/visual/selfmapping-poster.jpg"
             >
+              <source
+                src="assets/visual/selfmapping-web.mp4"
+                type="video/mp4"
+              >
+              Your browser does not support HTML5 video.
+            </video>
+
+            <div class="craft-live">
+              <a
+                href="https://lsyokoo.github.io/selfmapping/"
+                class="craft-live-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Visit live site <span aria-hidden="true">&#8599;&#xFE0E;</span><span class="craft-sr-only"> for Self Mapping (opens in a new tab)</span></a>
+            </div>
           </figure>
+          
 
           <!-- PHOTOGRAPHY 4 -->
           <figure
@@ -388,7 +490,7 @@
             data-category="photography"
           >
             <img
-              src="assets/others/photo1.jpg"
+              src="assets/others/photo1.webp"
               alt="Photography work 4"
               width="1620"
               height="1080"
@@ -397,73 +499,10 @@
             >
           </figure>
 
-          <!-- FASHION: GLOVES -->
-          <figure
-            class="craft-item"
-            data-category="fashion"
-          >
-            <img
-              src="assets/others/gloves.jpg"
-              alt="Fabricated gloves"
-              width="5703"
-              height="3802"
-              loading="lazy"
-              decoding="async"
-            >
-          </figure>
+          
 
-          <!-- VISUAL: BNU VIDEO -->
-          <figure
-            class="craft-item"
-            data-category="visual"
-          >
-            <video
-              width="1920"
-              height="1080"
-              controls
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              aria-label="BNU brand motion graphics"
-            >
-              <source
-                src="assets/visual/bnu.mp4"
-                type="video/mp4"
-              >
-              Your browser does not support HTML5 video.
-            </video>
-          </figure>
+         
 
-          <!-- VISUAL: PREASY -->
-          <figure
-            class="craft-item"
-            data-category="visual"
-          >
-            <img
-              src="assets/visual/preasy.png"
-              alt="Preasy visual design"
-              width="1678"
-              height="946"
-              loading="eager"
-              decoding="async"
-            >
-          </figure>
-
-          <!-- FASHION: WEAVING -->
-          <figure
-            class="craft-item"
-            data-category="fashion"
-          >
-            <img
-              src="assets/fashion/otherfashion/weaving.jpg"
-              alt="Weaving project"
-              width="1081"
-              height="1419"
-              loading="lazy"
-              decoding="async"
-            >
-          </figure>
 
           <!-- PHOTOGRAPHY 5 -->
           <figure
@@ -471,7 +510,7 @@
             data-category="photography"
           >
             <img
-              src="assets/others/photo5.jpg"
+              src="assets/others/photo5.webp"
               alt="Photography work 5"
               width="1080"
               height="1620"
@@ -480,28 +519,7 @@
             >
           </figure>
 
-          <!-- VISUAL: JETS VIDEO -->
-          <figure
-            class="craft-item"
-            data-category="visual"
-          >
-            <video
-              width="1920"
-              height="1080"
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="auto"
-              aria-label="Jets visual motion design"
-            >
-              <source
-                src="assets/visual/visualjets.mp4"
-                type="video/mp4"
-              >
-              Your browser does not support HTML5 video.
-            </video>
-          </figure>
+       
 
           <!-- SKETCHBOOK: ANATOMY -->
           <figure
@@ -509,7 +527,7 @@
             data-category="sketchbook"
           >
             <img
-              src="assets/others/anatomy.jpg"
+              src="assets/others/anatomy.webp"
               alt="Anatomy sketch"
               width="3311"
               height="2389"
@@ -518,20 +536,7 @@
             >
           </figure>
 
-          <!-- FASHION: AI FABRICATION -->
-          <figure
-            class="craft-item"
-            data-category="fashion"
-          >
-            <img
-              src="assets/others/fabricationai2.png"
-              alt="AI-assisted fabrication visualization 2"
-              width="1122"
-              height="1402"
-              loading="lazy"
-              decoding="async"
-            >
-          </figure>
+
 
           <!-- SKETCHBOOK: INK PAINTING -->
           <figure
@@ -539,7 +544,7 @@
             data-category="sketchbook"
           >
             <img
-              src="assets/others/cat.jpg"
+              src="assets/others/cat.webp"
               alt="Cat ink painting"
               width="4032"
               height="2949"
@@ -554,7 +559,7 @@
             data-category="photography"
           >
             <img
-              src="assets/others/istanbul1.JPG"
+              src="assets/others/istanbul1.webp"
               alt="Istanbul photography"
               width="6000"
               height="4000"
@@ -569,7 +574,7 @@
             data-category="sketchbook"
           >
             <img
-              src="assets/others/face.jpg"
+              src="assets/others/face.webp"
               alt="Face drawing"
               width="4067"
               height="4067"
@@ -584,7 +589,7 @@
             data-category="photography"
           >
             <img
-              src="assets/others/beach.jpg"
+              src="assets/others/beach.webp"
               alt="Beach photography"
               width="5552"
               height="3261"
@@ -593,28 +598,62 @@
             >
           </figure>
 
-          <!-- FASHION: HEADPIECE -->
+<!-- VISUAL: LISA LEE -->
           <figure
             class="craft-item"
-            data-category="fashion"
+            data-category="visual"
           >
             <img
-              src="assets/fashion/otherfashion/headpiece2.jpg"
-              alt="Paper headpiece design"
-              width="2399"
-              height="2277"
+              src="assets/visual/Lisalee.webp"
+              alt="Lisa Lee visual design"
+              width="1599"
+              height="678"
               loading="lazy"
               decoding="async"
             >
           </figure>
 
-          <!-- PHOTOGRAPHY: SWING -->
+        
+
+          <!-- PHOTOGRAPHY: HOT AIR BALLOON -->
           <figure
             class="craft-item"
             data-category="photography"
           >
             <img
-              src="assets/others/swing.jpg"
+              src="assets/others/hotballoon.webp"
+              alt="Hot air balloon photography"
+              width="3996"
+              height="5781"
+              loading="lazy"
+              decoding="async"
+            >
+          </figure>
+
+
+           <!-- SKETCHBOOK: HANDS -->
+          <figure
+            class="craft-item"
+            data-category="sketchbook"
+          >
+            <img
+              src="assets/others/hands.webp"
+              alt="Hand drawing"
+              width="4755"
+              height="3698"
+              loading="lazy"
+              decoding="async"
+            >
+          </figure>
+
+
+                    <!-- PHOTOGRAPHY: SWING -->
+          <figure
+            class="craft-item"
+            data-category="photography"
+          >
+            <img
+              src="assets/others/swing.webp"
               alt="Swing photography"
               width="5282"
               height="3521"
@@ -624,43 +663,13 @@
           </figure>
 
 
-          <!-- SKETCHBOOK: HANDS -->
-          <figure
-            class="craft-item"
-            data-category="sketchbook"
-          >
-            <img
-              src="assets/others/hands.jpg"
-              alt="Hand drawing"
-              width="4755"
-              height="3698"
-              loading="lazy"
-              decoding="async"
-            >
-          </figure>
-
-          <!-- PHOTOGRAPHY: HOT AIR BALLOON -->
-          <figure
-            class="craft-item"
-            data-category="photography"
-          >
-            <img
-              src="assets/others/hotballoon.JPG"
-              alt="Hot air balloon photography"
-              width="3996"
-              height="5781"
-              loading="lazy"
-              decoding="async"
-            >
-          </figure>
-
-          <!-- FASHION: ILLUSTRATION 1 -->
+              <!-- FASHION: ILLUSTRATION 1 -->
           <figure
             class="craft-item"
             data-category="fashion"
           >
             <img
-              src="assets/fashion/otherfashion/illustration1.jpg"
+              src="assets/fashion/otherfashion/illustration1.webp"
               alt="Fashion illustration 1"
               width="2452"
               height="3010"
@@ -669,31 +678,16 @@
             >
           </figure>
 
-          <!-- FASHION: UNIFORM -->
+               <!-- FASHION: UNIFORM -->
           <figure
             class="craft-item"
             data-category="fashion"
           >
             <img
-              src="assets/fashion/otherfashion/uniform.png"
+              src="assets/fashion/otherfashion/uniform.webp"
               alt="Uniform design"
               width="1326"
               height="1536"
-              loading="lazy"
-              decoding="async"
-            >
-          </figure>
-
-          <!-- FASHION: ILLUSTRATION 2 -->
-          <figure
-            class="craft-item"
-            data-category="fashion"
-          >
-            <img
-              src="assets/fashion/otherfashion/illustration3.jpg"
-              alt="Fashion illustration 2"
-              width="1830"
-              height="1463"
               loading="lazy"
               decoding="async"
             >
@@ -705,7 +699,7 @@
             data-category="photography"
           >
             <img
-              src="assets/others/turkiyecat.jpg"
+              src="assets/others/turkiyecat.webp"
               alt="Cat photography in Türkiye"
               width="5042"
               height="3361"
@@ -714,21 +708,24 @@
             >
           </figure>
 
-                <!-- FASHION: HEADBAND -->
+  
+     
+
+          <!-- FASHION: ILLUSTRATION 2 -->
           <figure
             class="craft-item"
             data-category="fashion"
           >
             <img
-              src="assets/fashion/otherfashion/puppyheadband.png"
-              alt="Puppy headband design"
-              width="1602"
-              height="982"
+              src="assets/fashion/otherfashion/illustration3.webp"
+              alt="Fashion illustration 2"
+              width="1830"
+              height="1463"
               loading="lazy"
               decoding="async"
             >
           </figure>
-          
+
 
           <!-- FASHION: FLUX RING -->
           <figure
@@ -738,12 +735,13 @@
             <video
               width="1408"
               height="792"
-              autoplay
+              controls
               muted
               loop
               playsinline
               preload="metadata"
               aria-label="Flux ring design"
+              poster="assets/fashion/otherfashion/fluxring-poster.jpg"
             >
               <source
                 src="assets/fashion/otherfashion/fluxring.mp4"
@@ -767,16 +765,21 @@
     </section>
 
     <!-- BACK TO TOP -->
-    <div
-      class="scrolltop-container"
-      id="scrollTopArrow"
-    >
+    <button
+    type="button"
+    class="scrolltop-container"
+    id="scrollTopArrow"
+  >
       <img
         src="assets/scrolldown.png"
         alt="Back to top"
         class="scrolltop"
-      >
-    </div>
+    width="512"
+    height="512"
+    loading="lazy"
+    decoding="async"
+  >
+    </button>
 
   </main>
 

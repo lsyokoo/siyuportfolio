@@ -7,8 +7,8 @@
   --about-text: #303333;
   --about-body: #3e4e50;
   --about-muted: #626867;
-  --about-accent: #BB3F5B;
-  --about-accent-hover: #9F2F4A;
+  --about-accent: var(--accent-burgundy);
+  --about-accent-hover: var(--accent-burgundy-hover);
   --about-border: #E5E5E2;
   --about-bg: #FAFAF9;
 }
@@ -35,7 +35,7 @@
   margin: 0 0 25px;
   font-size: clamp(1.7rem, 2.3vw, 2rem);
   line-height: 1.2;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
   letter-spacing: -0.3px;
   color: var(--about-accent);
 }
@@ -53,7 +53,7 @@
   grid-template-columns: 260px minmax(0, 1fr);
   column-gap: clamp(35px, 4vw, 60px);
   align-items: center;
-  animation: aboutFadeIn 0.65s ease-out both;
+  isolation: isolate; /* keeps the polaroid, tape and sticker layering self-contained */
 }
 
 /* =====================================================
@@ -109,7 +109,7 @@
 
 .about-polaroid-caption {
   padding: 12px 0 2px;
-  font-size: 0.77rem;
+  font-size: var(--fs-caption);
   line-height: 1.2;
   font-style: italic;
   font-weight: 400;
@@ -150,23 +150,28 @@
   line-height: 1.4;
   letter-spacing: -0.025em;
 
-  color: #929292;
+  color: #8B8B8B;
 }
 
 
 
-/* Editorial Highlights — Rock 3D */
+/* Editorial Highlights — Merienda */
 
 .about-heading-name,
 .about-heading-highlight,
 .about-perspective-highlight,
 .about-design-question {
-  font-family: "Rock 3D", system-ui;
+  font-family: "Merienda", serif;
   font-style: normal;
-  font-weight: 400;
+  font-weight: 700;
   letter-spacing: 0;
 }
 
+
+.about-heading-name,
+.about-heading-highlight {
+  font-weight: 900;
+}
 
 .about-heading-name {
   color: var(--about-text);
@@ -209,8 +214,8 @@
 .about-bio-copy .about-perspective {
   margin: 22px 0;
   font-size: 1.07rem;
-  font-weight: 500;
-  line-height: 1.65;
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-body);
   letter-spacing: -0.01em;
   color: var(--about-text);
 }
@@ -218,7 +223,7 @@
 /* Theme Red Strikethrough */
 
 .about-perspective s {
-  color: #888888;
+  color: var(--text-muted);
   text-decoration-line: line-through;
   text-decoration-color: var(--about-accent);
   text-decoration-thickness: 1.5px;
@@ -295,8 +300,13 @@
 .about-offclock {
   position: relative;
   z-index: 2;
-  padding: 0 clamp(3rem, 6vw, 6rem) 185px;
+  padding: 0 clamp(3rem, 6vw, 6rem);
   overflow: visible;
+
+  /* Rotated collage photos can extend past the viewport edge on phones and
+     create sideways scrolling. clip (unlike hidden) does not create a scroll
+     container, so vertical overflow, shadows and hover scaling are untouched. */
+  overflow-x: clip;
 }
 
 .about-offclock-inner {
@@ -680,7 +690,7 @@
   font-size: 0.88rem;
   line-height: 1.55;
   font-style: italic;
-  color: #807974;
+  color: #736D69;
   transform: rotate(-3deg);
   pointer-events: none;
 }
@@ -721,7 +731,7 @@
   margin: 0 0 4px;
   font-size: 1rem;
   line-height: 1.4;
-  font-weight: 650;
+  font-weight: var(--fw-strong);
   color: var(--about-text);
 }
 
@@ -741,7 +751,7 @@
 .about-work-date {
   display: block;
   margin: 0;
-  font-size: 0.95rem;
+  font-size: var(--fs-body-sm);
   line-height: 1.5;
   font-style: italic;
   font-weight: 400;
@@ -859,7 +869,7 @@
   margin: 0 0 3px;
   font-size: 1rem;
   line-height: 1.4;
-  font-weight: 650;
+  font-weight: var(--fw-strong);
   color: var(--about-text);
 }
 
@@ -895,7 +905,7 @@
   gap: 5px;
   color: var(--about-accent);
   font-size: inherit;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
   line-height: inherit;
   text-decoration: none;
   white-space: nowrap;
@@ -999,17 +1009,21 @@
 
 /* =====================================================
    PAGE LOAD ANIMATION
+   One fade on the shared parent, so every section
+   enters together with the same timing and easing.
 ===================================================== */
+
+#main-content {
+  animation: aboutFadeIn 0.6s ease-out backwards;
+}
 
 @keyframes aboutFadeIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -1052,7 +1066,7 @@
   }
 
   .about-offclock {
-    padding: 0 2rem 175px;
+    padding: 0 2rem;
   }
 
   .about-offclock-collage {
@@ -1119,20 +1133,20 @@
   }
 
   .about-bio-copy p {
-    font-size: 0.96rem;
+    font-size: var(--fs-body-sm);
     line-height: 1.7;
     margin-bottom: 16px;
   }
 
   .about-bio-copy .about-perspective {
-    font-size: 1.02rem;
+    font-size: var(--fs-body);
     margin: 20px 0;
   }
 
   /* Off the Clock */
 
   .about-offclock {
-    padding: 0 1.5rem 180px;
+    padding: 0 1.5rem;
   }
 
   .about-offclock-heading {
@@ -1258,7 +1272,7 @@
       ) 12px 13px / 28px 1px no-repeat,
       #FFFFFF;
 
-    font-size: 0.75rem;
+    font-size: var(--fs-caption);
     line-height: 1.45;
   }
 
@@ -1349,7 +1363,7 @@
   .about-school p,
   .about-work-item h3,
   .about-work-company {
-    font-size: 0.96rem;
+    font-size: var(--fs-body-sm);
   }
 
   .about-school em,
@@ -1364,7 +1378,7 @@
   .about-leadership-text h3,
   .about-leadership-org,
   .about-leadership-detail {
-    font-size: 0.96rem;
+    font-size: var(--fs-body-sm);
   }
 
   .about-photo-frame {
@@ -1398,7 +1412,7 @@
   }
 
   .about-offclock {
-    padding: 0 1.25rem 170px;
+    padding: 0 1.25rem;
   }
 
   .about-offclock-collage {
@@ -1415,45 +1429,13 @@
 }
 
 /* =====================================================
-   ABOUT — SCROLL REVEAL
-===================================================== */
-
-.about-offclock-inner,
-.about-background-inner,
-.about-leadership-inner {
-  opacity: 1;
-  transform: none;
-}
-
-html.about-reveal-enabled .about-offclock-inner,
-html.about-reveal-enabled .about-background-inner,
-html.about-reveal-enabled .about-leadership-inner {
-  transition:
-    opacity 0.75s ease,
-    transform 0.75s cubic-bezier(.22, 1, .36, 1);
-}
-
-html.about-reveal-enabled .about-offclock-inner:not(.is-visible),
-html.about-reveal-enabled .about-background-inner:not(.is-visible),
-html.about-reveal-enabled .about-leadership-inner:not(.is-visible) {
-  opacity: 0;
-  transform: translateY(18px);
-}
-
-html.about-reveal-enabled .about-offclock-inner {
-  transition-delay: 0.15s;
-}
-
-/* =====================================================
    REDUCED MOTION
 ===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
-  .about-intro-inner {
+  #main-content {
     animation: none;
-    opacity: 1;
-    transform: none;
   }
 
   .about-social-icon,
@@ -1464,14 +1446,6 @@ html.about-reveal-enabled .about-offclock-inner {
   .about-offclock .offclock-photo::after,
   .about-offclock .offclock-sticker::after {
     transition: none;
-  }
-
-  html.about-reveal-enabled .about-offclock-inner,
-  html.about-reveal-enabled .about-background-inner,
-  html.about-reveal-enabled .about-leadership-inner {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
   }
 }
 
@@ -1521,12 +1495,615 @@ html.about-reveal-enabled .about-offclock-inner {
 
 
 
-/* Perspective Highlight */
+/* ==========================================
+   ABOUT BIO — TEXT HIGHLIGHTS
+========================================== */
 
-.about-perspective .about-perspective-highlight {
-  font-family: "Inter", sans-serif;
+/* Theme red italic — personal perspective */
+.about-design .about-perspective-highlight {
+  font-family: "Merienda", serif;
   font-weight: 700;
   font-style: italic;
-  color: #BB3F5B;
-  letter-spacing: 0;
+  color: var(--about-accent);
+  letter-spacing: inherit;
 }
+
+/* Bold italic — unexpected discoveries */
+.about-design .about-discovery-highlight {
+  font-family: "Merienda", serif;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--about-text);
+}
+
+
+/* =====================================================
+   OFF THE CLOCK — ACCORDION BOOK
+   (offclock-book.js builds the 3D structure from .ocb-source)
+   Everything is namespaced .ocb-*; the legacy collage rules above
+   are left untouched and no longer match any rendered element.
+===================================================== */
+
+.ocb {
+  --ocb-w: 170px;                           /* panel width (JS fits it to the container) */
+  --ocb-h: calc(var(--ocb-w) * 2.1);        /* panel height */
+  --ocb-paper: #FCFCFB;          /* neutral white, sits on the page's #FAFAF9 */
+  --ocb-paper-back: #F2F2F1;
+  --ocb-n: 7;                    /* panels in the strip (set by JS) */
+  --ocb-mask-outer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 420' preserveAspectRatio='none'%3E%3Cfilter id='d' x='-3%25' y='-10%25' width='106%25' height='120%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .008' numOctaves='2' seed='4' result='a'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='a' scale='13' xChannelSelector='R' yChannelSelector='G' result='b'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03' numOctaves='3' seed='9' result='c'/%3E%3CfeDisplacementMap in='b' in2='c' scale='6' xChannelSelector='G' yChannelSelector='B' result='e'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.3 .1' numOctaves='2' seed='21' result='f'/%3E%3CfeDisplacementMap in='e' in2='f' scale='2.6' xChannelSelector='R' yChannelSelector='B' result='g'/%3E%3C/filter%3E%3Crect x='12' y='12' width='1376' height='396' fill='%23fff' filter='url(%23d)'/%3E%3C/svg%3E");
+  --ocb-mask-photo-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' preserveAspectRatio='none'%3E%3Cfilter id='p' x='-6%25' y='-6%25' width='112%25' height='112%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.025' numOctaves='2' seed='2' result='a'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='a' scale='6.5' xChannelSelector='R' yChannelSelector='G' result='b'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.28' numOctaves='2' seed='7' result='c'/%3E%3CfeDisplacementMap in='b' in2='c' scale='2.6' xChannelSelector='G' yChannelSelector='B'/%3E%3C/filter%3E%3Crect x='3' y='3' width='394' height='394' fill='%23fff' filter='url(%23p)'/%3E%3C/svg%3E");
+  --ocb-mask-photo-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' preserveAspectRatio='none'%3E%3Cfilter id='p' x='-6%25' y='-6%25' width='112%25' height='112%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.025' numOctaves='2' seed='6' result='a'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='a' scale='6.5' xChannelSelector='R' yChannelSelector='G' result='b'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.28' numOctaves='2' seed='13' result='c'/%3E%3CfeDisplacementMap in='b' in2='c' scale='2.6' xChannelSelector='G' yChannelSelector='B'/%3E%3C/filter%3E%3Crect x='3' y='3' width='394' height='394' fill='%23fff' filter='url(%23p)'/%3E%3C/svg%3E");
+  --ocb-paper-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 420' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='o' x='-3%25' y='-10%25' width='106%25' height='120%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .008' numOctaves='2' seed='4' result='a'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='a' scale='13' xChannelSelector='R' yChannelSelector='G' result='b'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03' numOctaves='3' seed='9' result='c'/%3E%3CfeDisplacementMap in='b' in2='c' scale='6' xChannelSelector='G' yChannelSelector='B' result='e'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.3 .1' numOctaves='2' seed='21' result='f'/%3E%3CfeDisplacementMap in='e' in2='f' scale='2.6' xChannelSelector='R' yChannelSelector='B' result='g'/%3E%3C/filter%3E%3Cfilter id='n' x='-3%25' y='-10%25' width='106%25' height='120%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .008' numOctaves='2' seed='4' result='a'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='a' scale='13' xChannelSelector='R' yChannelSelector='G' result='b'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03' numOctaves='3' seed='9' result='c'/%3E%3CfeDisplacementMap in='b' in2='c' scale='6' xChannelSelector='G' yChannelSelector='B' result='e'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.3 .1' numOctaves='2' seed='21' result='f'/%3E%3CfeDisplacementMap in='e' in2='f' scale='2.6' xChannelSelector='R' yChannelSelector='B' result='g'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.5 .14' numOctaves='2' seed='33' result='h'/%3E%3CfeDisplacementMap in='g' in2='h' scale='2.4' xChannelSelector='G' yChannelSelector='R'/%3E%3C/filter%3E%3Cfilter id='s' x='-3%25' y='-10%25' width='106%25' height='120%25'%3E%3CfeGaussianBlur stdDeviation='.7'/%3E%3C/filter%3E%3Cfilter id='a' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0038 .0095' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.86 0 0 0 0 0.86 0 0 0 0 0.85 2.6 0 0 0 -1.15'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0055 .013' numOctaves='4' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.6 0 0 0 -1.1'/%3E%3C/filter%3E%3Cfilter id='c' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.01 .03' numOctaves='3' seed='17'/%3E%3CfeColorMatrix values='0 0 0 0 0.84 0 0 0 0 0.84 0 0 0 0 0.83 3.0 0 0 0 -1.5'/%3E%3C/filter%3E%3Cfilter id='f' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.2 .2' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.78 0 0 0 0 0.78 0 0 0 0 0.77 3.4 0 0 0 -1.9'/%3E%3C/filter%3E%3Cfilter id='k' filterUnits='userSpaceOnUse' x='0' y='0' width='1400' height='420' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.007 .011' numOctaves='3' seed='8' result='w'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='w' scale='15' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeGaussianBlur in='d' stdDeviation='.75' result='sb'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .022' numOctaves='3' seed='2' result='m0'/%3E%3CfeColorMatrix in='m0' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.4 0 0 0 -1.25' result='m'/%3E%3CfeComposite in='sb' in2='m' operator='in'/%3E%3C/filter%3E%3Cmask id='im' maskUnits='userSpaceOnUse' x='0' y='0' width='1400' height='420'%3E%3Crect x='15.5' y='15.5' width='1369.0' height='389.0' fill='%23fff' filter='url(%23n)'/%3E%3C/mask%3E%3C/defs%3E%3Cg transform='translate(0 1.2)' opacity='.16'%3E%3Cg filter='url(%23s)'%3E%3Crect x='12' y='12' width='1376' height='396' fill='%2332323a' filter='url(%23o)'/%3E%3C/g%3E%3C/g%3E%3Crect x='12' y='12' width='1376' height='396' fill='%23d3d3d1' filter='url(%23o)'/%3E%3Cg mask='url(%23im)'%3E%3Crect width='1400' height='420' fill='%23fcfcfb'/%3E%3Crect width='1400' height='420' filter='url(%23a)' opacity='.72'/%3E%3Crect width='1400' height='420' filter='url(%23b)' opacity='.85'/%3E%3Crect width='1400' height='420' filter='url(%23c)' opacity='.2'/%3E%3Crect width='1400' height='420' filter='url(%23f)' opacity='.1'/%3E%3Cg filter='url(%23k)'%3E%3Crect x='194' y='0' width='12' height='420' fill='%236c6c6a' opacity='.075'/%3E%3Crect x='199.2' y='0' width='1.6' height='420' fill='%236c6c6a' opacity='.3'/%3E%3Crect x='201' y='0' width='1.3' height='420' fill='%23fff' opacity='.45'/%3E%3Crect x='396' y='0' width='8' height='420' fill='%23fff' opacity='.55'/%3E%3Crect x='399.4' y='0' width='1.2' height='420' fill='%23fff'/%3E%3Crect x='400.9' y='0' width='1.2' height='420' fill='%236c6c6a' opacity='.2'/%3E%3Crect x='396.8' y='0' width='2.4' height='420' fill='%236c6c6a' opacity='.05'/%3E%3Crect x='594' y='0' width='12' height='420' fill='%236c6c6a' opacity='.075'/%3E%3Crect x='599.2' y='0' width='1.6' height='420' fill='%236c6c6a' opacity='.3'/%3E%3Crect x='601' y='0' width='1.3' height='420' fill='%23fff' opacity='.45'/%3E%3Crect x='796' y='0' width='8' height='420' fill='%23fff' opacity='.55'/%3E%3Crect x='799.4' y='0' width='1.2' height='420' fill='%23fff'/%3E%3Crect x='800.9' y='0' width='1.2' height='420' fill='%236c6c6a' opacity='.2'/%3E%3Crect x='796.8' y='0' width='2.4' height='420' fill='%236c6c6a' opacity='.05'/%3E%3Crect x='994' y='0' width='12' height='420' fill='%236c6c6a' opacity='.075'/%3E%3Crect x='999.2' y='0' width='1.6' height='420' fill='%236c6c6a' opacity='.3'/%3E%3Crect x='1001' y='0' width='1.3' height='420' fill='%23fff' opacity='.45'/%3E%3Crect x='1196' y='0' width='8' height='420' fill='%23fff' opacity='.55'/%3E%3Crect x='1199.4' y='0' width='1.2' height='420' fill='%23fff'/%3E%3Crect x='1200.9' y='0' width='1.2' height='420' fill='%236c6c6a' opacity='.2'/%3E%3Crect x='1196.8' y='0' width='2.4' height='420' fill='%236c6c6a' opacity='.05'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --ocb-ink: #343638;
+
+  position: relative;
+  width: 100%;
+  margin: 0;
+}
+
+.ocb-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- no-JS fallback: plain grid of panels ---------- */
+
+.ocb-source {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ocb-source[hidden] { display: none; }
+.ocb-source .ocb-item { min-width: 0; }
+
+/* ---------- stage (perspective viewport) ---------- */
+
+.ocb-stage {
+  position: relative;
+  height: calc(var(--ocb-h) + 70px);
+  perspective: 3400px;
+  perspective-origin: 50% 42%;
+  overflow: hidden;
+  touch-action: pan-y;              /* vertical page scroll stays native */
+  overscroll-behavior-x: contain;   /* no browser back/forward swipe from here */
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.ocb-stage { cursor: grab; }
+.ocb-stage.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+
+/* the slider that operates the book is visually hidden, so show its focus here */
+.ocb.is-focus .ocb-stage {
+  outline: 2px solid var(--about-accent);
+  outline-offset: -2px;
+}
+
+/* ---------- scene + nested leaves ---------- */
+
+.ocb-scene {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform-origin: 0 0;
+  will-change: transform;
+  --a: 62deg;   /* fold angle, set by JS */
+  --s: 0.9;     /* sin(fold angle), set by JS */
+}
+
+.ocb-leaf {
+  position: absolute;
+  top: 0;
+  left: 100%;                        /* hinge = parent's right edge */
+  width: var(--ocb-w);
+  height: var(--ocb-h);
+  transform-style: preserve-3d;
+  transform-origin: 0 50%;           /* pivot on its own left edge */
+  transform: rotateY(calc(var(--k) * var(--a)));
+}
+
+.ocb-scene > .ocb-leaf {
+  left: 0;
+  top: calc(var(--ocb-h) / -2);
+}
+
+.ocb-face {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: -1px;                       /* 1px overlap onto the neighbour hides sub-pixel seams at the hinge */
+  box-sizing: border-box;
+  -webkit-backface-visibility: hidden;
+          backface-visibility: hidden;
+}
+
+/* a hair of thickness so front/back never z-fight */
+.ocb-front { transform: translateZ(0.5px); }
+.ocb-back  { transform: rotateY(180deg) translateZ(0.5px); }
+
+/* ---------- paper ----------
+   One continuous sheet, drawn as ONE strip-wide SVG image (--ocb-paper-img). Every
+   panel shows its own slice of it (size = panels × panel width, offset = panel
+   index × panel width), so nothing restarts at a fold. The image contains, bottom
+   to top: a soft shadow under the deckled outline, a grey tonal band along the
+   deckled edge (this is what keeps the irregular silhouette visible on any
+   background, in every fold state), then the white sheet inside a slightly smaller
+   deckled outline with cloud marbling, fibres and the fold impressions at every hinge
+   (valleys deeper and darker, mountains a pale ridge with a thin shadow).
+   The outline exists only on the strip's outer edge (top, bottom, two ends);
+   internal folds are never outlined and no panel has a border or separator. */
+
+.ocb-front {
+  background-image: var(--ocb-paper-img);
+  background-repeat: no-repeat;
+  background-size: calc(var(--ocb-w) * var(--ocb-n)) var(--ocb-h);
+  background-position: calc(var(--ocb-w) * var(--i) * -1) 0;
+}
+
+.ocb-back { background-color: var(--ocb-paper-back); }
+
+/* lighting: odd leaves face the light (left), even leaves face away.
+   Folds are communicated by surface shading only: broad, soft gradients into each
+   crease. Opacity follows sin(fold angle), so it fades out as the book flattens
+   (the crease impressions in the paper image remain). Neutral grey: no colour cast. */
+.ocb-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: var(--ocb-mask-outer);
+          mask-image: var(--ocb-mask-outer);
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-size: calc(var(--ocb-w) * var(--ocb-n)) var(--ocb-h);
+          mask-size: calc(var(--ocb-w) * var(--ocb-n)) var(--ocb-h);
+  -webkit-mask-position: calc(var(--ocb-w) * var(--i) * -1) 0;
+          mask-position: calc(var(--ocb-w) * var(--i) * -1) 0;
+}
+
+.is-even > .ocb-front .ocb-shade {
+  background:
+    linear-gradient(270deg, rgba(58, 60, 66, 0.22), rgba(58, 60, 66, 0) 30%),       /* valley (right edge) */
+    linear-gradient(90deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 14%),  /* ridge (left edge) */
+    linear-gradient(0deg, rgba(58, 60, 66, 0.13), rgba(58, 60, 66, 0.13));          /* faces away from the light */
+  opacity: var(--s);
+}
+
+.is-odd > .ocb-front .ocb-shade {
+  background:
+    linear-gradient(90deg, rgba(58, 60, 66, 0.20), rgba(58, 60, 66, 0) 28%),        /* valley (left edge) */
+    linear-gradient(270deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 16%);  /* ridge (right edge) */
+  opacity: var(--s);
+}
+
+/* contact shadow under the book */
+.ocb-ground {
+  position: absolute;
+  left: 0;
+  top: calc(50% + var(--ocb-h) / 2 + 6px);
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(40, 25, 20, 0.30), rgba(40, 25, 20, 0) 68%);
+  filter: blur(7px);
+  pointer-events: none;
+}
+
+/* ---------- panel content ---------- */
+
+.ocb-front {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--ocb-w) * 0.035);
+  padding: calc(var(--ocb-w) * 0.10) calc(var(--ocb-w) * 0.06 + 1px) calc(var(--ocb-w) * 0.10);
+  font-size: clamp(11.5px, calc(var(--ocb-w) * 0.062), 14px);
+  line-height: 1.5;
+  color: var(--ocb-ink);
+}
+
+.ocb-front p { margin: 0; }
+.is-first > .ocb-front { padding-left: calc(var(--ocb-w) * 0.10); }
+.is-last  > .ocb-front { padding-right: calc(var(--ocb-w) * 0.10 + 1px); }
+
+.ocb-photo {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ocb-photo img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  /* very slight organic print edge (much milder than the paper's outer edge) */
+  -webkit-mask-image: var(--ocb-mask-photo-a);
+          mask-image: var(--ocb-mask-photo-a);
+  -webkit-mask-size: 100% 100%;
+          mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+}
+
+.is-odd > .ocb-front .ocb-photo img {
+  -webkit-mask-image: var(--ocb-mask-photo-b);
+          mask-image: var(--ocb-mask-photo-b);
+}
+
+.ocb-cap {
+  font-weight: 450;
+  letter-spacing: -0.005em;
+}
+
+.ocb-note {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  margin-top: 0.2em;
+  font-size: 0.9em;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--accent-burgundy-hover);   /* darker burgundy: keeps >= 4.5:1 on shaded, folded panels */
+}
+
+.ocb-sticker {
+  flex: none;
+  width: 2.9em;
+  height: auto;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 1px 2px rgba(40, 25, 20, 0.2));
+  pointer-events: none;
+}
+
+.ocb-sticker--wide { width: 4.2em; transform: rotate(-6deg); }
+
+
+/* =====================================================
+   OFF THE CLOCK — FLOATING PHOTO NOTES (memories on water)
+   Seven paper notes (photo left, title + caption right) on a calm, almost-white
+   water surface. floating-notes.js draws the water on two canvases and, for
+   fine pointers only, lets cursor ripples nudge the notes a few pixels.
+   Everything is namespaced .fn-*. The previous accordion book (.ocb-*) is left
+   untouched below and is inert while its markup sits in a <template>.
+===================================================== */
+
+.fn {
+  --fn-gap: clamp(22px, 3vw, 40px);
+  --fn-bleed: clamp(12px, 3vw, 48px);        /* how far the water extends past the content edges */
+
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: clamp(24px, 4vw, 56px) 0;
+}
+
+.fn-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- water ---------- */
+
+.fn-water {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--fn-bleed) * -1);
+  right: calc(var(--fn-bleed) * -1);
+  z-index: 0;
+  pointer-events: none;                      /* never blocks pointer events, focus or scrolling */
+
+  /* static look before / without the canvas: pale cool-grey tonal variation */
+  background:
+    radial-gradient(58% 52% at 24% 22%, rgba(228, 236, 243, 0.55), rgba(228, 236, 243, 0) 70%),
+    radial-gradient(50% 50% at 78% 72%, rgba(232, 239, 245, 0.55), rgba(232, 239, 245, 0) 70%);
+
+  /* dissolve into the page on every side: no visible lake edge */
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent);
+          mask-image:
+    linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent);
+  -webkit-mask-composite: source-in;
+          mask-composite: intersect;
+}
+
+.fn-water canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- structured 3 · 2 · 2 layout ---------- */
+
+.fn-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--fn-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fn-note { grid-column: span 2; }
+
+/* rows 2 and 3 sit centred under row 1: same note size, same gutters */
+.fn-note:nth-child(4) { grid-column: 2 / span 2; }
+.fn-note:nth-child(5) { grid-column: 4 / span 2; }
+.fn-note:nth-child(6) { grid-column: 2 / span 2; }
+.fn-note:nth-child(7) { grid-column: 4 / span 2; }
+
+/* ---------- a note ---------- */
+
+.fn-note {
+  position: relative;
+  display: flex;
+  will-change: transform;                    /* ripple nudges are transform-only; layout never changes */
+  /* paper resting on water: a tight contact shadow plus a wide, soft, cool one */
+  filter:
+    drop-shadow(0 1px 1px rgba(40, 55, 70, 0.10))
+    drop-shadow(0 10px 14px rgba(45, 65, 90, 0.09));
+}
+
+/* soft reflection of the paper on the water, just below its lower edge */
+.fn-note::after {
+  content: "";
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: -10px;
+  height: 16px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 30%, rgba(92, 118, 145, 0.20), rgba(92, 118, 145, 0) 72%);
+  filter: blur(3px);
+  pointer-events: none;
+}
+
+.fn-paper {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(14px, 1.6vw, 22px);
+  align-items: start;
+  margin: 0;
+  padding: clamp(16px, 1.7vw, 22px);
+  background: #FFFFFF;
+  color: var(--about-body);
+  /* the barely-there organic edge (about 1px of wobble) is a clip-path polygon
+     set by floating-notes.js, one contour per note; without JS the edge is simply straight */
+}
+
+.fn-photo {
+  display: block;
+  width: 100%;
+  height: auto;                              /* natural proportions: nothing is cropped */
+  -webkit-user-drag: none;
+}
+
+.fn-text {
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.fn-title {
+  margin: 0 0 0.45em;
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  font-weight: var(--fw-strong);
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: var(--about-text);
+}
+
+.fn-cap {
+  margin: 0;
+  font-size: clamp(0.84rem, 0.95vw, 0.92rem);
+  line-height: 1.55;
+  color: var(--about-body);
+}
+
+.fn-aside {
+  margin: 0.8em 0 0;
+  font-size: clamp(0.8rem, 0.9vw, 0.86rem);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--about-muted);
+}
+
+/* ---------- tablet: two columns, last note centred ---------- */
+
+@media (max-width: 960px) {
+  .fn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fn-note,
+  .fn-note:nth-child(n) { grid-column: auto; }
+  .fn-note:nth-child(7) {
+    grid-column: 1 / -1;
+    width: calc(50% - var(--fn-gap) / 2);
+    justify-self: center;
+  }
+}
+
+/* ---------- phone: one column ---------- */
+
+@media (max-width: 600px) {
+  .fn-grid { grid-template-columns: minmax(0, 1fr); }
+  .fn-note:nth-child(7) { width: auto; }
+  .fn-paper { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); }
+}
+
+
+/* =====================================================
+   OFF THE CLOCK — EDITORIAL SPREAD
+   Seven photographs with their captions on one wide translucent panel, inside a
+   soft cloud environment. cloud-ripple.js paints the clouds on .es-bg and makes
+   the cursor ripple that BACKGROUND only: the panel, photos and text never move.
+   There are no headings, labels or rules by design. Namespaced .es-*; the earlier
+   designs (.fn-* floating notes, .ocb-* accordion) stay below, inert in <template>s.
+===================================================== */
+
+/* ---------- cloud background: spans the whole section, dissolves into the page ---------- */
+
+.about-offclock .about-offclock-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.es-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;            /* never blocks pointer events, focus, links or scrolling */
+  will-change: transform;          /* own compositing layer: repainting the ripple canvas must never re-rasterise the photographs above it */
+
+  /* No static gradient fallback: it extended past the section edges and was clipped into a straight line.
+     Without JS the section is simply the page's off-white. */
+  /* no CSS mask: the cloud canvas carries its own per-pixel fade (alpha reaches 0 at the section's top and bottom) */
+}
+
+.es-bg canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- the band: a translucent layer INSIDE the clouds ----------
+   Its surface is a ::before layer (so its soft edges can be masked without fading the
+   photographs/text above it): low-opacity white that lets the clouds read through,
+   a restrained blur, no border, no shadow, edges that dissolve into the clouds. */
+
+.es {
+  /* Height comes from the content. Just a little cloud above/below the band; the
+     spacing to Bio (30px section padding) and Work (35px) is the page's own rhythm. */
+  padding: clamp(10px, 1.6vw, 20px) 0;
+  --es-pad: clamp(18px, 2.8vw, 36px);
+  --es-gap: clamp(16px, 2.2vw, 28px);
+  --es-cols: 5;                                 /* desktop: five per row; rows wrap and the last one is centred */
+  --es-cols-ref: 4;                             /* photo HEIGHT is still defined by the earlier 4-column width */
+}
+
+/* The panel's box is the site's content container: the same left/right edges as Work and Education
+   (.about-background-inner), because both sit inside the page's section padding. No inner side padding,
+   so the photographs reach those edges; the translucent band alone extends a little past them. */
+.es-panel {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(22px, 2.8vw, 36px) 0;
+  container-type: inline-size;                  /* sizes below use cqw = the content container's width */
+}
+
+.es-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(var(--es-pad) * -1);            /* the band keeps its previous visual width around the photographs */
+  z-index: -1;
+  background: rgba(255, 255, 255, 0.34);        /* clouds (and ripples) read clearly through it; no blur */
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 0, #000 22%, #000 78%, transparent 100%),
+    linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+          mask-image:
+    linear-gradient(180deg, transparent 0, #000 22%, #000 78%, transparent 100%),
+    linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-composite: intersect;
+  pointer-events: none;
+}
+
+/* ---------- the photographs: everything visible at once, no horizontal scrolling ----------
+   Five per row, edge to edge across the content container; every row after the first is centred.
+   Photo width and height are unchanged from before: they are computed exactly as when the gallery had
+   an inner inset of --es-pad per side. The space that inset used to take now goes into the gaps. */
+
+.es-track {
+  --es-w: calc((100cqw - 2 * var(--es-pad) - (var(--es-cols) - 1) * var(--es-gap)) / var(--es-cols));
+  /* gap so that a full row spans the container exactly (a hair less avoids sub-pixel wrapping) */
+  --es-gap-x: calc((100cqw - var(--es-cols) * var(--es-w)) / (var(--es-cols) - 1) - 0.05px);
+  --es-h: calc((100cqw - 2 * var(--es-pad) - (var(--es-cols-ref) - 1) * var(--es-gap)) / var(--es-cols-ref));
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(22px, 2.6vw, 34px) var(--es-gap-x);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.es-item {
+  flex: 0 0 var(--es-w);
+  min-width: 0;
+}
+
+.es-figure { margin: 0; }
+
+/* identical frame for every photograph. Desktop: the height is exactly what it was with four
+   columns inside the old inset; only the width shrinks to fit five. Clean, crisp, unstyled. */
+.es-photo {
+  display: block;
+  width: 100%;
+  height: var(--es-h, auto);
+  aspect-ratio: auto;
+  object-fit: cover;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.es-text { margin-top: 14px; }
+
+.es-cap {
+  margin: 0;
+  font-size: clamp(0.88rem, 0.95vw, 0.95rem);
+  line-height: 1.55;
+  color: var(--about-text);
+}
+
+.es-aside {
+  margin: 0.7em 0 0;
+  font-size: clamp(0.82rem, 0.9vw, 0.9rem);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--about-body);
+}
+
+/* ---------- smaller screens: fewer columns, never a horizontal scroller ---------- */
+
+@media (max-width: 1000px) {
+  .es { --es-cols: 3; }
+  .es-track { --es-h: auto; }
+  .es-photo { aspect-ratio: 1 / 1; }                        /* tablet / phone: unchanged square frames */
+}
+@media (max-width: 560px)  { .es { --es-cols: 2; --es-gap: 14px; } }

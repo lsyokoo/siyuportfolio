@@ -46,6 +46,46 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* =====================================================
+     USER PAUSE MEMORY
+     Programmatic pauses (scrolling away, filtering, hidden
+     tab) must not be mistaken for a viewer's own pause, and a
+     viewer's pause must not be undone by scrolling back.
+  ===================================================== */
+
+  function autoPause(video) {
+    if (!video.paused) {
+      video.dataset.autoPause = "1";
+      video.pause();
+    }
+  }
+
+  function autoPlay(video) {
+    if (video.dataset.userPaused === "1") return;
+
+    video.dataset.autoPlay = "1";
+    video.play().catch(() => {});
+  }
+
+  videos.forEach(video => {
+    video.addEventListener("pause", () => {
+      if (video.dataset.autoPause === "1") {
+        delete video.dataset.autoPause;
+      } else {
+        video.dataset.userPaused = "1";
+      }
+    });
+
+    video.addEventListener("play", () => {
+      if (video.dataset.autoPlay === "1") {
+        delete video.dataset.autoPlay;
+      } else {
+        delete video.dataset.userPaused;
+      }
+    });
+  });
+
+
+  /* =====================================================
      VIDEO PLAYBACK
   ===================================================== */
 
@@ -54,7 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const item = video.closest(".craft-item");
 
       if (item && item.hidden) {
-        video.pause();
+        autoPause(video);
       }
     });
   }
@@ -78,9 +118,9 @@ document.addEventListener("DOMContentLoaded", () => {
             !reducedMotion.matches;
 
           if (shouldPlay) {
-            video.play().catch(() => {});
+            autoPlay(video);
           } else {
-            video.pause();
+            autoPause(video);
           }
 
         });
@@ -103,7 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
     () => {
 
       if (document.hidden) {
-        videos.forEach(video => video.pause());
+        videos.forEach(autoPause);
       }
 
     }
@@ -153,6 +193,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
+    /* Expose the active tab so CSS can set its column count */
+
+    gallery.dataset.activeFilter = selected;
+
+
     /* Update gallery visibility */
 
     let visibleCount = 0;
@@ -175,7 +220,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const video = item.querySelector("video");
 
-        if (video) video.pause();
+        if (video) autoPause(video);
 
       }
 
@@ -216,8 +261,17 @@ document.addEventListener("DOMContentLoaded", () => {
           : selected.charAt(0).toUpperCase() +
             selected.slice(1);
 
+      const activeFilter = filters.find(
+        button => button.dataset.filter === selected
+      );
+
+      const lang = document.documentElement.lang.slice(0, 2);
+      const localLabel = activeFilter.textContent.trim();
+
       status.textContent =
-        `${label}: ${visibleCount} works displayed.`;
+        lang === "zh" ? `${localLabel}：共 ${visibleCount} 件作品。`
+        : lang === "ja" ? `${localLabel}：${visibleCount}点の作品を表示しています。`
+        : `${label}: ${visibleCount} works displayed.`;
 
     }
 

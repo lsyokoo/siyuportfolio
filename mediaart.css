@@ -21,7 +21,7 @@
 .ma-hero-eyebrow {
   margin: 0 0 12px;
 
-  font-size: 0.72rem;
+  font-size: var(--fs-label);
   line-height: 1.4;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -34,13 +34,13 @@
   max-width: 1050px;
   margin: 0;
 
-  font-family: "Inter", sans-serif;
+  font-family: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
   font-size: clamp(1.6rem, 2.12vw, 3rem);
   font-weight: 400;
   line-height: 1.35;
   letter-spacing: -0.02em;
 
-  color: #353B3B;
+  color: var(--text-primary);
 
   opacity: 0;
   animation: maFadeUp 0.65s ease-out forwards;
@@ -166,7 +166,7 @@
 .ma-card-category {
   margin: 0 0 9px;
 
-  font-size: 0.66rem;
+  font-size: var(--fs-label);
   line-height: 1.4;
 
   letter-spacing: 1.6px;
@@ -182,7 +182,7 @@
   line-height: 1.15;
   letter-spacing: -0.35px;
 
-  color: #263638;
+  color: var(--text-strong);
 
   transition: color 0.3s ease;
 }
@@ -195,10 +195,10 @@
   max-width: 600px;
   margin: 0;
 
-  font-size: 0.96rem;
+  font-size: var(--fs-body-sm);
   line-height: 1.55;
 
-  color: #3e4e50;
+  color: var(--text-heading-cool);
 }
 
 .ma-card-tools {
@@ -208,7 +208,7 @@
   line-height: 1.5;
   letter-spacing: 1.2px;
 
-  color: #777777;
+  color: var(--text-muted);
 }
 
 
@@ -220,11 +220,11 @@
   display: inline-block;
   margin-top: 10px;
 
-  font-size: 0.66rem;
+  font-size: var(--fs-label);
   letter-spacing: 1.4px;
   text-transform: uppercase;
 
-  color: #999999;
+  color: var(--text-muted);
 }
 
 
@@ -345,7 +345,7 @@
   }
 
   .ma-card-tools {
-    font-size: 0.68rem;
+    font-size: var(--fs-label);
   }
 
 }
@@ -376,15 +376,15 @@
 .ma-hero-highlight {
   display: inline;
 
-  font-family: "Rock 3D", system-ui;
+  font-family: "Merienda", serif;
   font-style: normal;
-  font-weight: 400;
+  font-weight: 900;
 
   font-size: 1em;
   line-height: inherit;
   letter-spacing: 0;
 
-  color: #BB3F5B;
+  color: var(--accent-burgundy);
   cursor: default;
 }
 
@@ -427,7 +427,7 @@
   }
 
   .ma-hero-highlight:hover {
-    color: #9F2F4A;
+    color: var(--accent-burgundy-hover);
   }
 }
 

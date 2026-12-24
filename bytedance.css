@@ -1,0 +1,115 @@
+.bytedance-page .bytedance-story-section
+.case-section-title {
+  margin: 0 0 13px;
+  font-size: var(--fs-caption);
+  line-height: 1.4;
+  font-weight: var(--fw-medium);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+}
+
+.bytedance-statement {
+  max-width: 860px;
+  margin: 0 0 20px;
+  font-size: clamp(1.7rem, 2.1vw, 2.25rem);
+  line-height: 1.25;
+  font-weight: 450;
+  letter-spacing: -0.7px;
+  color: var(--text-primary);
+}
+
+.bytedance-description {
+  max-width: 780px;
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.75;
+  font-weight: 400;
+  color: var(--text-tertiary);
+}
+
+/* MEDIA */
+
+.bytedance-media {
+  width: 100%;
+  margin-top: 34px;
+}
+
+.bytedance-media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 34px;
+}
+
+.bytedance-placeholder {
+  width: 100%;
+  min-height: 220px;
+  aspect-ratio: 16 / 9;
+  padding: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #F1F1EF;
+  border: 1px dashed #D4D4D1;
+  border-radius: 5px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.bytedance-placeholder span {
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+  font-weight: 400;
+  letter-spacing: 0.2px;
+}
+
+.bytedance-media-grid .bytedance-placeholder {
+  aspect-ratio: 4 / 3;
+  min-height: 180px;
+}
+
+.bytedance-media img,
+.bytedance-media video {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 5px;
+}
+
+/* CAPTIONS */
+
+.bytedance-caption {
+  margin: 11px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* REFLECTION */
+
+.bytedance-page .case-reflection-block {
+  margin-top: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  .bytedance-statement {
+    font-size: clamp(1.55rem, 5vw, 1.95rem);
+    letter-spacing: -0.4px;
+  }
+
+  .bytedance-media-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .bytedance-placeholder {
+    min-height: 190px;
+  }
+
+}

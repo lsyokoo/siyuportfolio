@@ -32,17 +32,19 @@
 #home .hero-content {
   display: grid;
 
+  /* The text column takes all remaining space; the artwork column
+     scales gently with the viewport and sits at the far right. */
   grid-template-columns:
-    minmax(0, 780px)
-    minmax(0, 300px);
+    minmax(0, 1fr)
+    clamp(300px, 21vw, 520px);
 
   align-items: start;
-  justify-content: start;
+  justify-content: stretch;
 
-  column-gap: 24px;
+  column-gap: clamp(2rem, 5vw, 7rem);
 
   width: 100%;
-   max-width: 1396px;
+  max-width: clamp(1396px, 88vw, 2400px);
   margin: 0 auto;
 }
 
@@ -50,9 +52,17 @@
   width: 100%;
   min-width: 0;
 
+  /* style1.css caps the generic .hero-text at 760px, which is what
+     forced the headline onto three lines on wide screens. */
+  max-width: none;
+
   padding-top: 10px;
 
   text-align: left;
+
+  /* Lets the headline and subtitle size themselves from the
+     column they actually live in (cqi), not from the viewport. */
+  container-type: inline-size;
 }
 
 
@@ -72,35 +82,50 @@
   display: block;
 
   font-family:
-    "Inter",
+    "Libre Franklin",
     "Helvetica Neue",
     Arial,
     sans-serif;
 
+  /* Fallback for browsers without container query units */
   font-size: clamp(1.8rem, 2.3vw, 2.3rem);
+  font-size: clamp(1.8rem, var(--hero-h1-cqi, 4cqi), 4.5rem);
   font-weight: 400;
 
   line-height: 1.4;
   letter-spacing: -0.025em;
 
-  color: #3E4E50;
+  color: var(--text-heading-cool);
+}
+
+/* Two intentional lines whenever the column is wide enough for the
+   longer one (about 25em). Below that the lines flow as one sentence. */
+#home .hero-line {
+  display: inline;
+}
+
+@container (min-width: 720px) {
+  #home .hero-line {
+    display: block;
+    white-space: nowrap;
+  }
 }
 
 
 
 /* =====================================================
-   4. BURGUNDY HIGHLIGHT TEXT — rock3d
+   4. BURGUNDY HIGHLIGHT TEXT — Merienda
 ===================================================== */
 
 #home .hero-name,
 #home .hero-title-highlight {
-  font-family: "Rock 3D", system-ui;
+  font-family: "Merienda", serif;
   font-style: normal;
-  font-weight: 400;
+  font-weight: 900;
   font-size: 1em;
   line-height: inherit;
   letter-spacing: 0;
-  color: #BB3F5B;
+  color: var(--accent-burgundy);
   text-decoration: none;
 }
 
@@ -109,22 +134,23 @@
 ===================================================== */
 
 #home .hero-subtitle {
-  max-width: 650px;
+  max-width: min(100%, 36em);
   margin: 0;
 
   font-family:
-    "Inter",
+    "Libre Franklin",
     "Helvetica Neue",
     Arial,
     sans-serif;
 
   font-size: clamp(1rem, 1.2vw, 1.15rem);
+  font-size: clamp(1rem, 0.75rem + 0.55cqi, 1.5rem);
   font-weight: 400;
 
   line-height: 1.7;
   letter-spacing: 0;
 
-  color: #535B5B;
+  color: var(--text-secondary);
 }
 
 
@@ -148,7 +174,7 @@
   display: block;
 
   width: 100%;
-  max-width: 300px;
+  max-width: none;
   height: auto;
 
   animation: none;
@@ -222,7 +248,6 @@
       rotate(-0.7deg)
       scale(1.02);
   }
-
 }
 
 
@@ -239,9 +264,8 @@
 
   #home .hero-name:hover,
   #home .hero-title-highlight:hover {
-    color: #9F2F4A;
+    color: var(--accent-burgundy-hover);
   }
-
 }
 
 
@@ -265,14 +289,40 @@
    10. FIRST PROJECT REVEAL
 ===================================================== */
 
-#home + .project-preview {
-  padding-top: 32px;
+.work-filter-bar + .project-preview {
+  padding-top: 18px;
 }
 
-#home + .project-preview .hidden-left,
-#home + .project-preview .hidden-up {
-  transition-duration: 0.7s;
-  transition-delay: 0.5s;
+/* One quick, coordinated entrance: the filter bar and every project preview share a 0.38s
+   duration (the global reveal is 0.7s); the first project follows the bar by 40ms. Same fade +
+   50px slide-up, same easing. Tab switching never uses these: see .work-switching below. */
+.work-filter-bar.hidden-up,
+.project-preview .hidden-left,
+.project-preview .hidden-up {
+  transition-duration: 0.38s;
+  transition-delay: 0s;
+}
+
+.work-filter-bar + .project-preview .hidden-left,
+.work-filter-bar + .project-preview .hidden-up {
+  transition-delay: 0.04s;
+}
+
+/* Filter switching is instant: work-filter.js sets this class around the swap, so nothing that is
+   revealed (or still waiting to be) can animate. */
+.work-switching .project-preview .hidden-left,
+.work-switching .project-preview .hidden-up {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-filter-bar.hidden-up,
+  .work-filter-bar + .project-preview .hidden-left,
+  .work-filter-bar + .project-preview .hidden-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 
@@ -280,7 +330,7 @@
    11. TABLET
 ===================================================== */
 
-@media (max-width: 1100px) {
+@media (max-width: 1159px) {
 
   #home {
     padding:
@@ -295,12 +345,13 @@
   }
 
   #home .hero-text {
-    max-width: 800px;
+    max-width: none;
     padding-top: 0;
   }
 
   #home .hero-title-main {
     font-size: clamp(1.8rem, 3.2vw, 2.2rem);
+    font-size: clamp(1.8rem, var(--hero-h1-cqi, 4cqi), 2.6rem);
   }
 
   #home .hero-image {
@@ -312,10 +363,9 @@
     max-width: 300px;
   }
 
-  #home + .project-preview {
-    padding-top: 28px;
+  .work-filter-bar + .project-preview {
+    padding-top: 18px;
   }
-
 }
 
 
@@ -346,17 +396,16 @@
 
   #home .hero-subtitle {
     font-size: 1rem;
-    line-height: 1.65;
+    line-height: var(--lh-body);
   }
 
   #home .hero-image .hero-image-base {
     max-width: 280px;
   }
 
-  #home + .project-preview {
-    padding-top: 24px;
+  .work-filter-bar + .project-preview {
+    padding-top: 18px;
   }
-
 }
 
 
@@ -381,10 +430,9 @@
     max-width: 260px;
   }
 
-  #home + .project-preview {
-    padding-top: 20px;
+  .work-filter-bar + .project-preview {
+    padding-top: 18px;
   }
-
 }
 
 
@@ -399,13 +447,12 @@
   }
 
   #home .hero-subtitle {
-    font-size: 0.96rem;
+    font-size: var(--fs-body-sm);
   }
 
   #home .hero-image .hero-image-base {
     max-width: 230px;
   }
-
 }
 
 
@@ -425,13 +472,12 @@
     transition: none;
   }
 
-  #home + .project-preview .hidden-left,
-  #home + .project-preview .hidden-up {
+  .work-filter-bar + .project-preview .hidden-left,
+  .work-filter-bar + .project-preview .hidden-up {
     transition: none;
     opacity: 1;
     transform: none;
   }
-
 }
 
 
@@ -447,13 +493,13 @@
 
 @media (hover: hover) and (pointer: fine) {
   #home ~ .project-preview .project-title-link:hover {
-    color: #BB3F5B;
+    color: var(--accent-burgundy);
   }
 }
 
 #home ~ .project-preview .project-title-link:focus-visible {
-  color: #BB3F5B;
-  outline: 2px solid #BB3F5B;
+  color: var(--accent-burgundy);
+  outline: 2px solid var(--accent-burgundy);
   outline-offset: 5px;
   border-radius: 2px;
 }
@@ -498,7 +544,7 @@
   background: transparent;
 }
 
-/* Individual Rock 3D word */
+/* Individual Merienda word */
 
 #home .industry-word {
   position: absolute;
@@ -508,12 +554,12 @@
 
   padding: 3px 5px;
 
-  font-family: "Rock 3D", system-ui;
+  font-family: "Merienda", serif;
   font-size: clamp(17px, 1.7vw, 23px);
-  font-weight: 400;
+  font-weight: 700;
   font-style: normal;
 
-  line-height: 1.3;
+  line-height: var(--lh-heading);
   letter-spacing: 0;
   white-space: nowrap;
 
@@ -587,5 +633,681 @@
   15%, 75% {
     opacity: 1;
     transform: translate(-50%, -50%);
+  }
+}
+
+
+/* =====================================================
+   HERO — THREE-COLUMN EDITORIAL LAYOUT (desktop)
+   Left: full headline · Center: sculpture · Right: paragraph.
+   Left and right blocks are equal width and height, content
+   centered vertically. Below 1160px the original stacked layout
+   (sections 11–14) applies unchanged.
+===================================================== */
+
+#home .hero-em {
+  font-family: "Merienda", serif;
+  font-style: normal;
+  font-weight: 700;
+  color: #000;
+}
+
+@media (min-width: 1160px) {
+
+  #home {
+    padding-top: 84px;
+    padding-bottom: 20px;
+  }
+
+  #home .hero-content {
+    grid-template-columns:
+      minmax(0, 1fr)
+      clamp(190px, 17vw, 320px)
+      minmax(0, 1fr);
+    column-gap: clamp(2rem, 4vw, 5rem);
+    align-items: stretch;
+  }
+
+  /* Headline and paragraph become direct grid items */
+  #home .hero-text {
+    display: contents;
+  }
+
+  #home .hero-title {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    padding-top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  #home .hero-title-main {
+    font-size: clamp(1.5rem, 2.3vw, 3.4rem);
+    line-height: 1.15;
+    text-wrap: balance;
+    letter-spacing: -0.03em;
+  }
+
+  /* One continuous sentence */
+  #home .hero-line {
+    display: inline;
+    white-space: normal;
+  }
+
+  #home .hero-image {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  #home .hero-side {
+    grid-column: 3;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  #home .hero-subtitle {
+    max-width: none;
+    margin: 0;
+    font-size: clamp(0.95rem, 1.33vw, 1.6rem);
+    line-height: 1.7;
+    text-wrap: balance;
+  }
+
+  /* Highlights: Merienda 900 in the brand pink */
+  #home .hero-name,
+  #home .hero-title-highlight {
+    font-weight: 900;
+    font-size: 1.08em;
+    letter-spacing: -0.01em;
+    color: var(--accent-pink);
+  }
+}
+
+
+/* =====================================================
+   WORK FILTER BAR (sticky) — pill styling mirrors the
+   Craft page filters (craft.css .craft-filter)
+===================================================== */
+
+.work-filter-bar {
+  position: sticky;
+  top: var(--header-h, 72px);
+  z-index: 50;
+
+  margin-top: 40px;
+  padding: 10px 2rem;
+  background-color: rgba(250, 250, 249, 0.94);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.work-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  max-width: 1396px;
+  margin: 0 auto;
+}
+
+.work-filter-link {
+  box-sizing: border-box;                      /* the Creative Tech link matches the <button> tabs exactly */
+  text-decoration: none;
+}
+
+#creative-tech:focus { outline: none; }       /* programmatic focus after the tab scrolls here */
+
+.work-filter {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex: 0 0 auto;
+
+  min-height: 42px;
+  padding: 10px 20px;
+
+  border: 1px solid #DAD7D4;
+  border-radius: 999px;
+  background: transparent;
+
+  font-family: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.35;
+  white-space: nowrap;
+
+  color: var(--text-secondary);
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work-filter:hover {
+    color: var(--accent-burgundy);
+    border-color: var(--accent-burgundy);
+  }
+}
+
+.work-filter.is-active {
+  color: var(--accent-burgundy);
+  background-color: transparent;
+  border-color: var(--accent-burgundy);
+  font-weight: var(--fw-medium);
+}
+
+.work-filter:focus-visible {
+  outline: 2px solid var(--accent-burgundy);
+  outline-offset: 4px;
+}
+
+/* Filtered items change instantly (no opacity transition) */
+[data-work-categories].is-filtering {
+  opacity: 0;
+}
+
+[data-work-categories][hidden] {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .work-filter-bar {
+    padding: 8px 2rem;
+  }
+
+  .work-filters {
+    gap: 10px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .work-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .work-filter {
+    min-height: 40px;
+    padding: 9px 17px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .work-filter-bar {
+    padding: 8px 1.25rem;
+  }
+
+  .work-filter {
+    min-height: 38px;
+    padding: 8px 15px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-filter,
+  [data-work-categories] {
+    transition: none;
+  }
+}
+
+
+/* Work filter spacing on smaller screens */
+@media (max-width: 768px) {
+  .work-filter-bar { margin-top: 32px; }
+}
+
+@media (max-width: 600px) {
+  .work-filter-bar { margin-top: 28px; }
+}
+
+/* First visible project sits close to the filter bar (18px gap) (also when filtered) */
+.project-preview.work-first {
+  padding-top: 18px;
+}
+
+
+/* Creative Tech's page-load fade-up has played: keep it at its final state so the section appears
+   instantly when a filter change hides and re-shows it (set by work-filter.js). */
+.ma-intro-played #creative-tech .ma-hero-description,
+.ma-intro-played #project-creative-tech .ma-card {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+
+/* Tighter vertical rhythm between project previews (was 82 / 72 / 58px of padding above and below each).
+   The first visible project keeps its own small top padding, set above for the filter-bar gap. */
+#home ~ .project-preview { padding-bottom: 68px; }
+#home ~ .project-preview:not(.work-first):not(.work-filter-bar + .project-preview) { padding-top: 68px; }
+
+@media (max-width: 1000px) {
+  #home ~ .project-preview { padding-bottom: 60px; }
+  #home ~ .project-preview:not(.work-first):not(.work-filter-bar + .project-preview) { padding-top: 60px; }
+}
+
+@media (max-width: 600px) {
+  #home ~ .project-preview { padding-bottom: 48px; }
+  #home ~ .project-preview:not(.work-first):not(.work-filter-bar + .project-preview) { padding-top: 48px; }
+}
+
+
+/* =====================================================
+   PROJECT GRID — two equal cards per row (desktop)
+   Cards are the existing .project-preview sections, wrapped in
+   .project-grid. Image on top, text below; the tags and
+   metrics sit at the bottom so every card in a row lines up.
+   Single column below 900px (the text column would drop under ~40 characters).
+===================================================== */
+
+.project-grid {
+  --grid-gap-x: clamp(28px, 3.4vw, 56px);
+  --grid-gap-y: clamp(56px, 6vw, 84px);
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(1396px + 4rem);
+  margin: 0 auto;
+  padding: 18px 2rem 68px;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--grid-gap-x);
+  row-gap: var(--grid-gap-y);
+  align-items: stretch;
+}
+
+.project-grid > .project-preview {
+  padding: 0;
+  background: transparent;
+  min-width: 0;
+}
+
+.project-grid > .project-preview[hidden] {
+  display: none;
+}
+
+.project-grid .project-preview-content {
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(22px, 2.2vw, 32px);
+}
+
+/* Image first, matching the reading order of a card */
+.project-grid .project-preview-image {
+  order: -1;
+  flex: none;
+}
+
+.project-grid .project-preview-image img {
+  /* 11:6 sits between the source screenshots (1.78 to 1.89), so the nav edges of the
+     YNYG and BNU captures and the ByteDance wordmark are not clipped. Top-anchored so
+     the Wholesale header survives its taller source. */
+  aspect-ratio: 11 / 6;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.project-grid .project-preview-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+}
+
+.project-grid .project-preview-text h2 {
+  font-size: clamp(1.4rem, 1.7vw, 1.85rem);
+  margin-bottom: 8px;
+  text-wrap: balance;
+}
+
+.project-grid .project-description {
+  max-width: 54ch;
+  margin-bottom: 20px;
+}
+
+/* Metadata labels (.project-pill-row) are styled in style1.css, shared with More Projects.
+   Impact is the last element and is pinned to the card bottom, so every card in a row lines up. */
+
+/* Impact: bold value, regular label, one line ("+5 Partnerships") */
+.project-grid .project-metrics {
+  margin-top: auto;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+
+.project-grid .project-metric {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.4em;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.project-grid .project-metric strong {
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.project-grid .project-metric span {
+  font-size: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* Title link (was scoped to siblings of #home) */
+.project-grid .project-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-grid .project-title-link:focus-visible {
+  outline: 2px solid var(--accent-burgundy);
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
+@media (max-width: 899px) {
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 56px;
+    padding-bottom: 48px;
+  }
+
+  .project-grid .project-preview-content {
+    gap: 22px;
+  }
+
+  .project-grid .project-preview-text h2 {
+    font-size: clamp(1.4rem, 5.6vw, 1.7rem);
+  }
+}
+
+
+/* =====================================================
+   PROJECT CARDS — editorial refinement
+   Flat light-gray cards with no borders or shadows. One shared padding value insets both
+   the thumbnail and the text, so their left and right edges line up exactly. Order:
+   thumbnail, then metadata → title → description → impact. The Creative Tech section
+   below is intentionally left in its own, looser style.
+===================================================== */
+
+.project-grid {
+  --card-bg: #F2F2F2;
+  --card-bg-active: #ECECEC;
+  --card-pad: clamp(18px, 2.1vw, 30px);   /* the one padding value: all four sides, image and text */
+
+  /* One gap for both axes so the grid reads as a single, even rhythm */
+  --grid-gap-x: clamp(20px, 2.4vw, 32px);
+  --grid-gap-y: var(--grid-gap-x);
+  column-gap: var(--grid-gap-x);
+  row-gap: var(--grid-gap-y);
+}
+
+.project-grid > .project-preview {
+  padding: var(--card-pad);
+  border: 0;
+  border-radius: 4px;
+  background: var(--card-bg);
+  transition: background-color 0.25s ease;
+}
+
+.project-grid .project-preview-content {
+  gap: 0;
+}
+
+/* Image: the dominant element, inset by the card padding (never flush to the edge) */
+.project-grid .project-preview-image {
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.project-grid .project-preview-image img {
+  box-shadow: none;
+}
+
+/* The image never moves, scales or casts a shadow on hover (cancels the lift in style1.css) */
+.project-grid .project-preview-image:hover img {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Text block: no horizontal padding of its own, so it shares the image's edges */
+.project-grid .project-preview-text {
+  padding: calc(var(--card-pad) * 0.75) 0 0;
+}
+
+/* 1 — metadata: smallest, quietest (.project-pill-row in style1.css) */
+
+/* 2 — title */
+.project-grid .project-preview-text h2 {
+  font-size: clamp(1.3rem, 1.55vw, 1.7rem);
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+/* 3 — description */
+.project-grid .project-description {
+  font-size: 0.98rem;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+/* 4 — impact: the only bold figure on the card, larger than the label but still
+   on one line with it */
+.project-grid .project-metric strong {
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.project-grid .project-metric span {
+  font-size: 0.9rem;
+}
+
+/* Hover (linked cards only; ByteDance is "coming soon") and focus: one quiet response,
+   the card fill deepens a step. Title colour and image stay exactly as they are. */
+@media (hover: hover) and (pointer: fine) {
+  .project-grid > .project-preview:has(a.project-title-link[href]):hover {
+    background: var(--card-bg-active);
+  }
+}
+
+.project-grid > .project-preview:has(.project-title-link:focus-visible) {
+  background: var(--card-bg-active);
+}
+
+.project-grid .project-title-link:focus-visible {
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-grid > .project-preview {
+    transition: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .project-grid {
+    row-gap: var(--grid-gap-y);
+  }
+
+  .project-grid .project-preview-content {
+    gap: 0;
+  }
+
+  .project-grid .project-preview-text h2 {
+    font-size: clamp(1.3rem, 5.4vw, 1.6rem);
+  }
+}
+
+
+/* =====================================================
+   PROJECT CARDS — interaction model
+   Published: the whole card is one link (the title link is stretched over it), so there is a
+   single tab stop. The thumbnail link sits above that overlay, which is what lets the custom
+   "View" cursor appear over the image only. Coming soon: plain, inert markup (no link, no
+   cursor, no hover response) with a quiet status label.
+===================================================== */
+
+.project-grid > .project-preview {
+  position: relative;
+}
+
+/* The reveal animation leaves a transform on these boxes, which would trap the overlay
+   inside the text box. After reveal they sit at their natural position anyway. */
+.project-grid .project-preview-text.show,
+.project-grid .project-preview-image.show {
+  transform: none;
+}
+
+.project-grid > .project-preview:has(a.project-title-link[href]) {
+  cursor: pointer;
+}
+
+.project-grid a.project-title-link[href]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.project-grid a.project-preview-image[href] {
+  position: relative;
+  z-index: 2;
+}
+
+/* Keyboard focus: one clear ring around the whole card (the single tab stop). Browsers
+   without :has() keep the ring on the title link instead. */
+@supports selector(:has(*)) {
+  .project-grid .project-title-link:focus-visible {
+    outline: none;
+  }
+
+  .project-grid > .project-preview:has(a.project-title-link:focus-visible) {
+    outline: 2px solid var(--accent-burgundy);
+    outline-offset: 3px;
+  }
+}
+
+/* Text for assistive tech only (used for the "Coming soon" status in unfinished cards) */
+.project-grid .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* =====================================================
+   PROJECT CARDS — spacing & hierarchy
+   Three groups by proximity: thumbnail | information (metadata, title, description) |
+   impact. Tight gaps inside the information group (5 / 8px), clearer breaks between groups
+   (20px above it, 16px below it). Impact stays pinned to the card bottom so it lines up
+   across a row; the only slack ever added is between description and impact.
+   Type order: title, then impact, then description, then metadata.
+===================================================== */
+
+.project-grid .project-preview-text {
+  padding-top: 20px;                 /* thumbnail → metadata */
+}
+
+.project-grid .project-preview-text h2 {
+  font-size: clamp(1.4rem, 1.8vw, 1.85rem);   /* 1: clearly the largest thing on the card */
+  line-height: 1.18;
+  margin-bottom: 8px;                /* title → description */
+}
+
+.project-grid .project-description {
+  margin-bottom: 16px;               /* description → impact (minimum; impact is bottom-pinned) */
+}
+
+.project-grid .project-metric strong {
+  font-size: 1.15rem;                /* 2: bold, but a clear step below the title */
+}
+
+@media (max-width: 899px) {
+  .project-grid .project-preview-text h2 {
+    font-size: clamp(1.4rem, 5.4vw, 1.7rem);
+  }
+}
+
+
+/* Keep a hyphenated compound together when a title wraps (markup only; wording unchanged) */
+.project-grid .nowrap {
+  white-space: nowrap;
+}
+
+/* Avoid single-word last lines in descriptions when they wrap */
+.project-grid .project-description {
+  text-wrap: pretty;
+}
+
+
+/* =====================================================
+   SECTION DIVIDER — Product Design | Creative Tech
+   Same line and spacing as between case study sections. It belongs
+   to the Creative Tech section, so filters that hide that section
+   hide the line too. Ends line up with the project cards.
+===================================================== */
+
+#creative-tech {
+  --divider-space: 58px;
+
+  position: relative;
+  padding-top: var(--divider-space);
+}
+
+#creative-tech::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: max(2rem, calc((100% - 1460px) / 2 + 2rem));
+  right: max(2rem, calc((100% - 1460px) / 2 + 2rem));
+
+  height: 1px;
+
+  background: var(--section-divider);
+}
+
+/* Equal space above the line, only while the line is showing */
+.project-grid:has(+ #creative-tech:not([hidden])) {
+  padding-bottom: 58px;
+}
+
+@media (max-width: 768px) {
+  #creative-tech {
+    --divider-space: 52px;
+  }
+
+  .project-grid:has(+ #creative-tech:not([hidden])) {
+    padding-bottom: 52px;
   }
 }

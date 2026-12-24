@@ -5,21 +5,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About | Siyu Liu</title>
+  <title>About Siyu Liu | Product Designer</title>
+  <meta name="description" content="About Siyu Liu: product designer at Aphrodite Brands Group, M.S. Human-Computer Interaction &amp; Design student at the University of Washington, and holder of a B.F.A. in Design and Technology from Parsons.">
+  <meta name="theme-color" content="#FAFAF9">
+  <link rel="canonical" href="https://siyuliuportfolio.com/about.html">
+  <link rel="alternate" hreflang="en" href="https://siyuliuportfolio.com/about.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://siyuliuportfolio.com/zh/about.html">
+  <link rel="alternate" hreflang="ja" href="https://siyuliuportfolio.com/ja/about.html">
+  <link rel="alternate" hreflang="x-default" href="https://siyuliuportfolio.com/about.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Siyu Liu">
+  <meta property="og:title" content="About Siyu Liu | Product Designer">
+  <meta property="og:description" content="About Siyu Liu: product designer at Aphrodite Brands Group, M.S. Human-Computer Interaction &amp; Design student at the University of Washington, and holder of a B.F.A. in Design and Technology from Parsons.">
+  <meta property="og:url" content="https://siyuliuportfolio.com/about.html">
+  <meta property="og:image" content="https://siyuliuportfolio.com/assets/og/about.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About Siyu Liu | Product Designer">
+  <meta name="twitter:description" content="About Siyu Liu: product designer at Aphrodite Brands Group, M.S. Human-Computer Interaction &amp; Design student at the University of Washington, and holder of a B.F.A. in Design and Technology from Parsons.">
+  <meta name="twitter:image" content="https://siyuliuportfolio.com/assets/og/about.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rock+3D&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Merienda:wght@300..900&display=swap" rel="stylesheet">
 
 
   <link rel="stylesheet" href="style1.css">
   <link rel="stylesheet" href="about.css">
 
-   <link rel="icon" type="image/png" href="assets/avatar.png">
+  <script src="lang-switch.js"></script>
+   <link rel="icon" type="image/png" href="assets/avatar-160.png">
    
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
 
 
 
@@ -30,7 +52,7 @@
 ========================================================= -->
 
 <header>
-  <nav>
+  <nav aria-label="Main">
 
     <!-- Logo -->
     <div class="logo">
@@ -41,15 +63,12 @@
     <div class="nav-right">
 
       <!-- Main Menu -->
-      <ul class="nav-menu">
+      <ul class="nav-menu" id="primary-menu">
 
         <li>
           <a href="index.html">WORK</a>
         </li>
 
-        <li>
-          <a href="mediaart.html">CREATIVE TECH</a>
-        </li>
 
         <li>
           <a href="craft.html">CRAFT</a>
@@ -100,6 +119,13 @@
 
         <!-- Language / Globe -->
         <div class="language-dropdown">
+          <button
+            type="button"
+            class="language-toggle"
+            aria-label="Language, English selected"
+            aria-expanded="false"
+            aria-controls="language-options"
+          >
           <svg
             class="globe-icon"
             viewBox="0 0 24 24"
@@ -115,14 +141,21 @@
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"></path>
             <path d="M12 2a15.3 15.3 0 0 0-4 10 15.3 15.3 0 0 0 4 10"></path>
           </svg>
+          </button>
         </div>
 
         <!-- Mobile Hamburger -->
-        <div class="hamburger">
+        <button
+          type="button"
+          class="hamburger"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="primary-menu"
+        >
           <span></span>
           <span></span>
           <span></span>
-        </div>
+        </button>
 
       </div>
     </div>
@@ -131,7 +164,7 @@
 </header>
 
 
-  <main>
+  <main id="main-content" tabindex="-1">
 
     <!-- ================= ABOUT INTRO ================= -->
 
@@ -153,14 +186,20 @@
       alt=""
       class="about-profile-tape"
       aria-hidden="true"
-    >
+    width="493"
+    height="183"
+  >
 
     <!-- Profile Photo -->
     <img
-      src="newprofile.png"
+      src="newprofile.webp"
       alt="Portrait of Siyu Liu"
       class="about-profile-image"
-    >
+    width="1178"
+    height="1335"
+    loading="lazy"
+    decoding="async"
+  >
 
     <!-- Polaroid Caption -->
     <div class="about-polaroid-caption">
@@ -173,7 +212,11 @@
       alt="Siyu's cloud avatar"
       class="about-avatar-sticker"
       draggable="false"
-    >
+    width="1254"
+    height="1254"
+    loading="lazy"
+    decoding="async"
+  >
 
   </div>
 
@@ -183,39 +226,39 @@
    
 <!-- Biography -->
 <div class="about-bio">
-
   <div class="about-bio-copy">
 
     <!-- Editorial Heading -->
     <h1 class="about-intro-heading">
       Meet
       <span class="about-heading-name rock-hover-target">SIYU</span>
-      and her little 
-      <span class="about-heading-highlight rock-hover-target"> CLOUD ALTER EGO</span> ☁️
+      and her
+      <span class="about-heading-highlight rock-hover-target">
+        CLOUD ALTER EGO</span> ☁️
     </h1>
 
-    <!-- Story -->
+    <!-- Cloud Story -->
     <p class="about-story">
-I never paid much attention to clouds until I went somewhere new and noticed how differently they moved and changed shape. 
-Cloud-watching became a habit, so I made a little cloud version of myself. 
-Yep, that cloud in the favicon? That's me. :)
+      When I first moved far from my hometown, I noticed how much
+      faster the clouds moved and how many different shapes they took.
+      I spent a lot of that year looking up.
+      Eventually, I turned myself into one. (Yep, that's my favicon!)
     </p>
 
-<!-- Perspective -->
-<p class="about-perspective">
-  Turns out, I've always enjoyed exploring
-  <span class="about-perspective-highlight">
-    different perspectives
-  </span>
-  & discovering what I might be missing.
-</p>
+    <!-- Design Connection -->
+    <p class="about-design">
+      People turned out to be just as surprising!
+      I love seeing things through
+      <span class="about-perspective-highlight">other people's perspectives</span>
+      and noticing details I would've missed on my own.
 
-<!-- Design Connection -->
-<p class="about-design">
-That's why I love UX: it lets me step into people's shoes, form connections, and actually do something to help.</p>
+      Then I bring my own ideas into the mix.
+      Sometimes they prove me wrong; other times, they take my ideas
+      <span class="about-discovery-highlight">somewhere I never saw coming</span>.
+      That's the fun of UX for me.
+    </p>
 
   </div>
-
 
           <!-- Social Icons -->
           <div class="about-socials">
@@ -288,9 +331,237 @@ That's why I love UX: it lets me step into people's shoes, form connections, and
 
     <!-- ================= OFF THE CLOCK ================= -->
 
-    <section class="about-offclock">
+    <section class="about-offclock" aria-label="Off the Clock">
+      <div class="es-bg" aria-hidden="true">
+        <canvas class="es-bg-base"></canvas>
+        <canvas class="es-bg-ripple"></canvas>
+      </div>
       <div class="about-offclock-inner">
 
+        <!-- ===== EDITORIAL PHOTO STRIP =====
+             Seven photographs, identical size, all visible at once (4 + 3, last row
+             centred), each with its caption directly underneath, on a translucent band
+             over a soft cloud environment (.es-bg, first child of this section).
+             cloud-ripple.js only paints the clouds and ripples that BACKGROUND.
+             No headings by design. -->
+        <div class="es" data-es>
+          <div class="es-panel">
+            <ol class="es-track" aria-label="Photographs and captions">
+              <li class="es-item">
+                <figure class="es-figure">
+                  <img class="es-photo" src="assets/ux-workshops-bytedance.webp" alt="UX and AI workshop moments and ByteDance collab selfie" style="object-position: center" loading="lazy" draggable="false" width="2000" height="2503" decoding="async">
+                  <figcaption class="es-text">
+                    <p class="es-cap">Always up for UX workshops + ByteDance collab group selfies</p>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="es-item">
+                <figure class="es-figure">
+                  <img class="es-photo" src="assets/personality/cake.webp" alt="Homemade mousse cakes" style="object-position: center" loading="lazy" draggable="false" width="2000" height="1333" decoding="async">
+                  <figcaption class="es-text">
+                    <p class="es-cap">"Prototype" in my kitchen! Food is my way to bring people together</p>
+                  </figcaption>
+                </figure>
+              </li>
+
+
+              <li class="es-item">
+                <figure class="es-figure">
+                  <img class="es-photo" src="assets/personality/blur.webp" alt="Blur live in concert" style="object-position: center" loading="lazy" draggable="false" width="1170" height="1537" decoding="async">
+                  <figcaption class="es-text">
+                    <p class="es-cap">Blur live ♪ Half enjoying the music, half decoding the stage visuals</p>
+                 
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="es-item">
+                <figure class="es-figure">
+                  <img class="es-photo" src="assets/personality/classical.webp" alt="Classical music performance" style="object-position: center" loading="lazy" draggable="false" width="1080" height="1440" decoding="async">
+                  <figcaption class="es-text">
+                    <p class="es-cap">17+ years of piano! Maybe that's why I love classical concerts?</p>
+                
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="es-item">
+                <figure class="es-figure">
+                  <img class="es-photo" src="assets/personality/hackathon.jpg" alt="HuggingFace AI Hackathon Image" style="object-position: center" loading="lazy" draggable="false" width="1080" height="1440" decoding="async">
+                  <figcaption class="es-text">
+                    <p class="es-cap">Collecting stickers at hackathons. Let's team up next time;)</p>
+                  </figcaption>
+                </figure>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+              <template id="offclock-floating-notes-legacy">
+        <h2 class="fn-sr">Off the Clock</h2>
+
+               <div class="fn" data-fn>
+          <div class="fn-water" aria-hidden="true">
+            <canvas class="fn-water-base"></canvas>
+            <canvas class="fn-water-ripple"></canvas>
+          </div>
+
+          <ol class="fn-grid">
+            <li class="fn-note">
+              <figure class="fn-paper">
+                <img class="fn-photo" src="assets/ux-workshops-bytedance.webp" alt="UX and AI workshop moments and ByteDance collab selfie" loading="lazy" draggable="false" width="2000" height="2503" decoding="async">
+                <figcaption class="fn-text">
+                  <h3 class="fn-title">Workshops</h3>
+                  <p class="fn-cap">Always up for UX/AI workshops and ByteDance collab group selfies! ✦</p>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="fn-note">
+              <figure class="fn-paper">
+                <img class="fn-photo" src="assets/personality/cake.webp" alt="Homemade mousse cakes" loading="lazy" draggable="false" width="2000" height="1333" decoding="async">
+                <figcaption class="fn-text">
+                  <h3 class="fn-title">Baking</h3>
+                  <p class="fn-cap">Mousse cakes~ my kitchen is another prototyping space.🍪🍰</p>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="fn-note">
+              <figure class="fn-paper">
+                <img class="fn-photo" src="assets/personality/cafehoppingwithplushie.webp" alt="Cafe hopping with my plushie" loading="lazy" draggable="false" width="1082" height="1442" decoding="async">
+                <figcaption class="fn-text">
+                  <h3 class="fn-title">Cafés</h3>
+                  <p class="fn-cap">Cafe hopping with my plushie ☕</p>
+              <p class="fn-aside">Nintendo time 🎮 Currently into Fitness Boxing 3!</p>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="fn-note">
+              <figure class="fn-paper">
+                <img class="fn-photo" src="assets/personality/duck.webp" alt="Peking duck" loading="lazy" draggable="false" width="1440" height="1080" decoding="async">
+                <figcaption class="fn-text">
+                  <h3 class="fn-title">Cooking</h3>
+                  <p class="fn-cap">Spent 8 hours making Peking duck just to feed my friends. Food is my favorite way to bring people together!</p>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="fn-note">
+              <figure class="fn-paper">
+                <img class="fn-photo" src="assets/personality/blur.webp" alt="Blur live in concert" loading="lazy" draggable="false" width="1170" height="1537" decoding="async">
+                <figcaption class="fn-text">
+                  <h3 class="fn-title">Concerts</h3>
+                  <p class="fn-cap">Seeing Blur live in London ♪</p>
+              <p class="fn-aside">Gorillaz on repeat ♪</p>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="fn-note">
+              <figure class="fn-paper">
+                <img class="fn-photo" src="assets/personality/classical.webp" alt="Classical music performance" loading="lazy" draggable="false" width="1080" height="1440" decoding="async">
+                <figcaption class="fn-text">
+                  <h3 class="fn-title">Classical</h3>
+                  <p class="fn-cap">A classical concert featuring my favorite violinist, Hilary Hahn✧</p>
+              <p class="fn-aside">Fun fact: I've been playing piano since I was 4! ♫</p>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="fn-note">
+              <figure class="fn-paper">
+                <img class="fn-photo" src="assets/personality/lempicka.webp" alt="Art museum visit" loading="lazy" draggable="false" width="1080" height="1440" decoding="async">
+                <figcaption class="fn-text">
+                  <h3 class="fn-title">Museums</h3>
+                  <p class="fn-cap">Lost in museums, admiring Lempicka's art ✧</p>
+                </figcaption>
+              </figure>
+            </li>
+          </ol>
+        </div>
+        </template>
+
+        <!-- ACCORDION BOOK (previous design): inert (not rendered, images not fetched, offclock-book.js ignores it).
+             To roll back: delete the .fn block above, move this template's contents out, and re-enable the
+             offclock-book.js script tag at the bottom of the page. (Also checkpointed in git: 7ec2075.) -->
+        <template id="offclock-accordion-legacy">
+        <!-- ===== ACCORDION BOOK (concertina) =====
+             Panels live here as a plain list (works without JS as a simple
+             grid). offclock-book.js reads this list and builds the nested 3D
+             folding structure from it. -->
+        <div class="ocb" data-ocb>
+
+          <ol class="ocb-source">
+
+            <!-- 01. UX/AI Workshops + ByteDance -->
+            <li class="ocb-item ocb-item--workshop">
+              <div class="ocb-photo">
+                <img src="assets/ux-workshops-bytedance.webp" alt="UX and AI workshop moments and ByteDance collab selfie" loading="lazy" draggable="false" width="2000" height="2503" decoding="async">
+              </div>
+              <p class="ocb-cap">Always up for UX/AI workshops and ByteDance collab group selfies! ✦</p>
+            </li>
+
+            <!-- 02. Cake -->
+            <li class="ocb-item">
+              <div class="ocb-photo">
+                <img src="assets/personality/cake.webp" alt="Homemade mousse cakes" loading="lazy" draggable="false" width="2000" height="1333" decoding="async">
+              </div>
+              <p class="ocb-cap">Mousse cakes~ my kitchen is another prototyping space.🍪🍰</p>
+            </li>
+
+            <!-- 03. Plushie cafe hopping (+ Switch sticker) -->
+            <li class="ocb-item">
+              <div class="ocb-photo">
+                <img src="assets/personality/cafehoppingwithplushie.webp" alt="Cafe hopping with my plushie" loading="lazy" draggable="false" width="1082" height="1442" decoding="async">
+              </div>
+              <p class="ocb-cap">Cafe hopping with my plushie ☕</p>
+              <div class="ocb-note">
+                <img class="ocb-sticker ocb-sticker--wide" src="assets/personality/switch.webp" alt="Nintendo Switch" loading="lazy" draggable="false" width="2000" height="1170" decoding="async">
+                <span>Nintendo time 🎮 Currently into Fitness Boxing 3!</span>
+              </div>
+            </li>
+
+            <!-- 04. Peking duck -->
+            <li class="ocb-item">
+              <div class="ocb-photo">
+                <img src="assets/personality/duck.webp" alt="Peking duck" loading="lazy" draggable="false" width="1440" height="1080" decoding="async">
+              </div>
+              <p class="ocb-cap">Spent 8 hours making Peking duck just to feed my friends. Food is my favorite way to bring people together!</p>
+            </li>
+
+            <!-- 05. Blur concert (+ Gorillaz sticker) -->
+            <li class="ocb-item">
+              <div class="ocb-photo">
+                <img src="assets/personality/blur.webp" alt="Blur live in concert" loading="lazy" draggable="false" width="1170" height="1537" decoding="async">
+              </div>
+              <p class="ocb-cap">Seeing Blur live in London ♪</p>
+              <div class="ocb-note">
+                <img class="ocb-sticker" src="assets/personality/gorillaz.webp" alt="Gorillaz album" loading="lazy" draggable="false" width="1024" height="1024" decoding="async">
+                <span>Gorillaz on repeat ♪</span>
+              </div>
+            </li>
+
+            <!-- 06. Classical concert (+ piano sticker) -->
+            <li class="ocb-item">
+              <div class="ocb-photo">
+                <img src="assets/personality/classical.webp" alt="Classical music performance" loading="lazy" draggable="false" width="1080" height="1440" decoding="async">
+              </div>
+              <p class="ocb-cap">A classical concert featuring my favorite violinist, Hilary Hahn✧</p>
+              <div class="ocb-note">
+                <img class="ocb-sticker ocb-sticker--wide" src="assets/personality/piano.png" alt="Piano keyboard" loading="lazy" draggable="false" width="500" height="281" decoding="async">
+                <span>Fun fact: I've been playing piano since I was 4! ♫</span>
+              </div>
+            </li>
+
+            <!-- 07. Museum -->
+            <li class="ocb-item">
+              <div class="ocb-photo">
+                <img src="assets/personality/lempicka.webp" alt="Art museum visit" loading="lazy" draggable="false" width="1080" height="1440" decoding="async">
+              </div>
+              <p class="ocb-cap">Lost in museums, admiring Lempicka's art ✧</p>
+            </li>
+
+          </ol>
+        </div>
+        </template>
+
+        <!-- LEGACY collage: inert (not rendered, images not fetched). Kept until the
+             accordion book is reviewed; restore by moving its contents back out. -->
+        <template id="offclock-collage-legacy">
         <div class="about-offclock-collage">
 
           <!-- 01. UX/AI Workshops + ByteDance -->
@@ -299,24 +570,30 @@ That's why I love UX: it lets me step into people's shoes, form connections, and
             data-caption="Always up for UX/AI workshops and ByteDance collab group selfies! ✦"
           >
             <img
-              src="assets/ux-workshops-bytedance.jpg"
+              src="assets/ux-workshops-bytedance.webp"
               alt="UX and AI workshop moments and ByteDance collab selfie"
               loading="lazy"
               draggable="false"
-            >
+    width="2000"
+    height="2503"
+    decoding="async"
+  >
           </figure>
 
           <!-- 02. Cake -->
           <figure
             class="offclock-item offclock-photo offclock-baking"
-            data-caption="Mousse cakes~ my kitchen is another prototyping space. 🍪"
+            data-caption="Mousse cakes~ my kitchen is another prototyping space.🍪🍰"
           >
             <img
-              src="assets/personality/cake.jpg"
+              src="assets/personality/cake.webp"
               alt="Homemade mousse cakes"
               loading="lazy"
               draggable="false"
-            >
+    width="2000"
+    height="1333"
+    decoding="async"
+  >
           </figure>
 
           <!-- 03. Plushie Cafe Hopping -->
@@ -325,11 +602,14 @@ That's why I love UX: it lets me step into people's shoes, form connections, and
             data-caption="Cafe hopping with my plushie ☕"
           >
             <img
-              src="assets/personality/cafehoppingwithplushie.jpg"
+              src="assets/personality/cafehoppingwithplushie.webp"
               alt="Cafe hopping with my plushie"
               loading="lazy"
               draggable="false"
-            >
+    width="1082"
+    height="1442"
+    decoding="async"
+  >
           </figure>
 
           <!-- 04. Peking Duck -->
@@ -338,11 +618,14 @@ That's why I love UX: it lets me step into people's shoes, form connections, and
             data-caption="Spent 8 hours making Peking duck just to feed my friends. Food is my favorite way to bring people together!"
           >
             <img
-              src="assets/personality/duck.jpg"
+              src="assets/personality/duck.webp"
               alt="Peking duck"
               loading="lazy"
               draggable="false"
-            >
+    width="1440"
+    height="1080"
+    decoding="async"
+  >
           </figure>
 
           <!-- 05. Concert -->
@@ -351,11 +634,14 @@ That's why I love UX: it lets me step into people's shoes, form connections, and
             data-caption="Seeing Blur live in London ♪"
           >
             <img
-              src="assets/personality/blur.jpg"
+              src="assets/personality/blur.webp"
               alt="Blur live in concert"
               loading="lazy"
               draggable="false"
-            >
+    width="1170"
+    height="1537"
+    decoding="async"
+  >
           </figure>
 
           <!-- 06. Classical Music -->
@@ -364,11 +650,14 @@ That's why I love UX: it lets me step into people's shoes, form connections, and
             data-caption="A classical concert featuring my favorite violinist, Hilary Hahn✧"
           >
             <img
-              src="assets/personality/classical.jpg"
+              src="assets/personality/classical.webp"
               alt="Classical music performance"
               loading="lazy"
               draggable="false"
-            >
+    width="1080"
+    height="1440"
+    decoding="async"
+  >
           </figure>
 
           <!-- 07. Museum -->
@@ -377,11 +666,14 @@ That's why I love UX: it lets me step into people's shoes, form connections, and
             data-caption="Lost in museums, admiring Lempicka's art ✧"
           >
             <img
-              src="assets/personality/lempicka.jpg"
+              src="assets/personality/lempicka.webp"
               alt="Art museum visit"
               loading="lazy"
               draggable="false"
-            >
+    width="1080"
+    height="1440"
+    decoding="async"
+  >
           </figure>
 
           <!-- Nintendo Switch Sticker -->
@@ -390,11 +682,14 @@ That's why I love UX: it lets me step into people's shoes, form connections, and
             data-caption="Nintendo time 🎮 Currently into Fitness Boxing 3!"
           >
             <img
-              src="assets/personality/switch.png"
+              src="assets/personality/switch.webp"
               alt="Nintendo Switch"
               loading="lazy"
               draggable="false"
-            >
+    width="2000"
+    height="1170"
+    decoding="async"
+  >
           </div>
 
           <!-- Gorillaz Sticker -->
@@ -403,11 +698,14 @@ That's why I love UX: it lets me step into people's shoes, form connections, and
             data-caption="Gorillaz on repeat ♪"
           >
             <img
-              src="assets/personality/gorillaz.png"
+              src="assets/personality/gorillaz.webp"
               alt="Gorillaz album"
               loading="lazy"
               draggable="false"
-            >
+    width="1024"
+    height="1024"
+    decoding="async"
+  >
           </div>
 
           <!-- Piano Sticker -->
@@ -420,10 +718,14 @@ That's why I love UX: it lets me step into people's shoes, form connections, and
               alt="Piano keyboard"
               loading="lazy"
               draggable="false"
-            >
+    width="500"
+    height="281"
+    decoding="async"
+  >
           </div>
 
         </div>
+        </template>
       </div>
     </section>
 
@@ -545,15 +847,21 @@ That's why I love UX: it lets me step into people's shoes, form connections, and
                   src="assets/uw.png"
                   alt="University of Washington logo"
                   loading="lazy"
-                >
+    width="450"
+    height="303"
+    decoding="async"
+  >
               </div>
 
               <div class="about-logo-sticker about-logo-parsons">
                 <img
-                  src="assets/parsonsdt.png"
+                  src="assets/parsonsdt.webp"
                   alt="Parsons Design and Technology logo"
                   loading="lazy"
-                >
+    width="2172"
+    height="724"
+    decoding="async"
+  >
               </div>
 
             </div>
@@ -616,13 +924,20 @@ That's why I love UX: it lets me step into people's shoes, form connections, and
                 src="assets/tape_06_yellow_lower_right.png"
                 alt=""
                 aria-hidden="true"
-              >
+    width="493"
+    height="183"
+    loading="lazy"
+    decoding="async"
+  >
               <img
                 class="about-leadership-photo"
                 src="assets/admissions.jpg"
                 alt="UW MHCI+D information session"
                 loading="lazy"
-              >
+    width="1920"
+    height="1080"
+    decoding="async"
+  >
             </div>
 
           </article>
@@ -646,13 +961,20 @@ That's why I love UX: it lets me step into people's shoes, form connections, and
                 src="assets/tape_04_white_gold_dots_middle_right.png"
                 alt=""
                 aria-hidden="true"
-              >
+    width="483"
+    height="152"
+    loading="lazy"
+    decoding="async"
+  >
               <img
                 class="about-leadership-photo"
-                src="assets/idtech1.png"
+                src="assets/idtech1.webp"
                 alt="iD Tech group"
                 loading="lazy"
-              >
+    width="1280"
+    height="720"
+    decoding="async"
+  >
             </div>
 
           </article>
@@ -676,13 +998,20 @@ That's why I love UX: it lets me step into people's shoes, form connections, and
                 src="assets/tape_04_white_gold_dots_middle_right.png"
                 alt=""
                 aria-hidden="true"
-              >
+    width="483"
+    height="152"
+    loading="lazy"
+    decoding="async"
+  >
               <img
                 class="about-leadership-photo"
-                src="assets/thesiscommittee.png"
+                src="assets/thesiscommittee.webp"
                 alt="Design and Technology Thesis Committee"
                 loading="lazy"
-              >
+    width="2400"
+    height="1292"
+    decoding="async"
+  >
             </div>
 
           </article>
@@ -706,13 +1035,20 @@ That's why I love UX: it lets me step into people's shoes, form connections, and
                 src="assets/tape_07_white_gold_dots_bottom_left.png"
                 alt=""
                 aria-hidden="true"
-              >
+    width="469"
+    height="151"
+    loading="lazy"
+    decoding="async"
+  >
               <img
                 class="about-leadership-photo"
-                src="assets/ra3.jpg"
+                src="assets/ra3.webp"
                 alt="Resident Assistant activity"
                 loading="lazy"
-              >
+    width="1897"
+    height="1234"
+    decoding="async"
+  >
             </div>
 
           </article>
@@ -726,7 +1062,8 @@ That's why I love UX: it lets me step into people's shoes, form connections, and
 
   <!-- ================= BACK TO TOP ================= -->
 
-  <div
+  <button
+    type="button"
     class="scrolltop-container"
     id="scrollTopArrow"
   >
@@ -734,8 +1071,12 @@ That's why I love UX: it lets me step into people's shoes, form connections, and
       src="assets/scrolldown.png"
       alt="Back to top"
       class="scrolltop"
-    >
-  </div>
+    width="512"
+    height="512"
+    loading="lazy"
+    decoding="async"
+  >
+  </button>
 
 
   <!-- ================= FOOTER ================= -->
@@ -759,7 +1100,9 @@ That's why I love UX: it lets me step into people's shoes, form connections, and
   </footer>
 
   <script src="script.js"></script>
-  <script src="about-reveal.js"></script>
+  <!-- <script src="offclock-book.js"></script>  previous accordion design: re-enable only when rolling back -->
+  <!-- <script src="floating-notes.js"></script>  previous floating-notes design: re-enable only when rolling back -->
+  <script src="cloud-ripple.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,252 @@
+/* =========================================================
+   JAPANESE OVERRIDES — loaded last, only by /ja/ pages.
+   Layout, colour and interaction come from the shared stylesheets;
+   this file only adjusts typography.
+
+   Text:    Libre Franklin + Noto Sans JP
+   Accents: Merienda + Kaisei Tokumin (heavy, with soft brush-like curves)
+   Latin faces come first, so names and numerals keep their look.
+========================================================= */
+
+:root {
+  --font-ja-text: "Libre Franklin", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --font-ja-accent: "Merienda", "Kaisei Tokumin", "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+
+body,
+#home .hero-title-main,
+#home .hero-subtitle,
+.work-filter,
+.craft-filter,
+.ma-hero-description {
+  font-family: var(--font-ja-text);
+}
+
+body {
+  line-break: strict;
+}
+
+/* ---------- Accents ---------- */
+
+#home .hero-name,
+#home .hero-title-highlight,
+#home .hero-em,
+.ma-hero-highlight,
+.about-heading-name,
+.about-heading-highlight,
+.about-design .about-perspective-highlight,
+.about-design .about-discovery-highlight,
+.project-view-cursor,
+.project-view-cursor.is-coming-soon {
+  font-family: var(--font-ja-accent);
+}
+
+#home .hero-em,
+.ma-hero-highlight,
+.about-heading-highlight,
+.about-design .about-perspective-highlight,
+.about-design .about-discovery-highlight {
+  white-space: nowrap;
+}
+
+/* Statements wrap between phrases, not inside a word */
+.ja-phrase {
+  display: inline-block;
+}
+
+/* These break only at <wbr> and punctuation, so words and particles stay whole */
+#home .hero-line,
+#home .hero-subtitle,
+.project-preview h2 {
+  word-break: keep-all;
+}
+
+/* The accent face has taller metrics; this keeps the line spacing even */
+#home .hero-name,
+#home .hero-title-highlight,
+#home .hero-em,
+.ma-hero-highlight,
+.about-heading-name,
+.about-heading-highlight,
+.about-design .about-perspective-highlight,
+.about-design .about-discovery-highlight {
+  line-height: 1;
+}
+
+#home .hero-name {
+  margin-right: 0.06em;
+}
+
+/* ---------- Headings: no negative tracking, more leading ---------- */
+
+#home .hero-title,
+#home .hero-title-main,
+.ma-hero-description,
+.project-preview h2,
+.ma-card-title,
+.about-intro-heading,
+.about-section-title,
+.remake-title {
+  letter-spacing: 0;
+}
+
+/* Long katakana words look wide at display size; the font's own kerning tightens them */
+#home .hero-title-main,
+.project-preview h2,
+.remake-title {
+  font-feature-settings: "palt";
+}
+
+/* Breakpoints follow index.css and mediaart.css */
+#home .hero-title-main {
+  font-size: clamp(1.28rem, 1.95vw, 2.9rem);
+  line-height: 1.52;
+  text-wrap: balance;
+}
+
+@media (max-width: 1159px) {
+  #home .hero-title-main {
+    font-size: clamp(1.5rem, 3.3cqi, 2.2rem);
+  }
+}
+
+@media (max-width: 768px) {
+  #home .hero-title-main {
+    font-size: clamp(1.45rem, 4.2vw, 1.7rem);
+  }
+}
+
+@media (max-width: 600px) {
+  #home .hero-title-main {
+    font-size: clamp(1.3rem, 5.7vw, 1.45rem);
+  }
+}
+
+/* Desktop hero: both gaps are tracks sharing the free space, so the sculpture sits
+   between the visible edges of the headline and the paragraph (as in zh.css).
+   Sculpture size, paragraph column and outer margins match index.css. */
+@media (min-width: 1160px) {
+  #home .hero-content {
+    --art: clamp(190px, 17vw, 320px);
+    --headline: calc(12.8 * clamp(1.28rem, 1.95vw, 2.9rem));   /* longest line, in its own font size */
+
+    grid-template-columns:
+      var(--headline)
+      minmax(0, 1.2fr)
+      var(--art)
+      minmax(0, 1fr)
+      calc((100% - var(--art)) / 2 - clamp(2rem, 4vw, 5rem));
+    column-gap: 0;
+  }
+
+  #home .hero-image {
+    grid-column: 3;
+  }
+
+  #home .hero-side {
+    grid-column: 5;
+    container-type: inline-size;
+  }
+
+  /* Never larger than lets the first two clauses share a line (about 26 characters) */
+  #home .hero-subtitle {
+    font-size: min(clamp(0.95rem, 1.33vw, 1.6rem), 3.75cqi);
+  }
+}
+
+.ma-hero-description {
+  line-height: 1.7;
+  text-wrap: balance;
+}
+
+/* On phones the second statement is already body size, so it stays as is */
+@media (min-width: 601px) {
+  .ma-hero-description {
+    font-size: clamp(1.35rem, 1.8vw, 2.35rem);
+  }
+}
+
+.project-preview h2,
+.ma-card-title,
+.remake-title {
+  line-height: 1.4;
+}
+
+/* ---------- Running text ---------- */
+
+#home .hero-subtitle {
+  line-height: 1.9;
+  letter-spacing: 0.01em;
+  text-wrap: pretty;
+}
+
+/* Room around the separators, which the narrower tracking closes up */
+.remake-eyebrow {
+  word-spacing: 0.3em;
+}
+
+/* Break between phrases where supported (word-break: auto-phrase) */
+.project-description,
+.ma-card-description {
+  line-height: 1.75;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+/* Wide tracking suits Latin capitals, not Japanese */
+.ma-card-category,
+.remake-eyebrow {
+  letter-spacing: 0.06em;
+}
+
+/* Trims the looser leading under the title, so the gap to the photos matches the English page */
+.remake-title {
+  margin-bottom: -0.16em;
+}
+
+/* ---------- About ---------- */
+
+.about-bio-copy .about-story,
+.about-bio-copy .about-design {
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+  text-wrap: pretty;
+  word-break: auto-phrase;
+}
+
+/* Same gap as between the page's own paragraphs (about.css) */
+.ja-paragraph {
+  display: block;
+}
+
+.ja-paragraph + .ja-paragraph {
+  margin-top: 17px;
+}
+
+@media (max-width: 768px) {
+  .ja-paragraph + .ja-paragraph {
+    margin-top: 16px;
+  }
+}
+
+.es-cap {
+  line-height: 1.7;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+/* Breaks between items, not inside one */
+.about-leadership-detail {
+  word-break: keep-all;
+}
+
+/* Japanese has no italic; a slanted fallback looks broken */
+.about-polaroid-caption,
+.about-work-company,
+.about-work-date,
+.about-school em,
+.about-leadership-org,
+.about-design .about-perspective-highlight,
+.about-design .about-discovery-highlight {
+  font-style: normal;
+}

@@ -5,19 +5,45 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Ocean's Whisper | Siyu Liu</title>
+  <title>Ocean&#x27;s Whisper: A Remake Dual-Wear Dress | Siyu Liu</title>
+  <meta name="description" content="Ocean&#x27;s Whisper is a fashion design project by Siyu Liu exploring upcycling and textile manipulation in a remake dual-wear dress.">
+  <meta name="theme-color" content="#FAFAF9">
+  <link rel="canonical" href="https://siyuliuportfolio.com/remake.html">
+  <link rel="alternate" hreflang="en" href="https://siyuliuportfolio.com/remake.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://siyuliuportfolio.com/zh/remake.html">
+  <link rel="alternate" hreflang="ja" href="https://siyuliuportfolio.com/ja/remake.html">
+  <link rel="alternate" hreflang="x-default" href="https://siyuliuportfolio.com/remake.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Siyu Liu">
+  <meta property="og:title" content="Ocean&#x27;s Whisper: A Remake Dual-Wear Dress | Siyu Liu">
+  <meta property="og:description" content="Ocean&#x27;s Whisper is a fashion design project by Siyu Liu exploring upcycling and textile manipulation in a remake dual-wear dress.">
+  <meta property="og:url" content="https://siyuliuportfolio.com/remake.html">
+  <meta property="og:image" content="https://siyuliuportfolio.com/assets/og/remake.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ocean&#x27;s Whisper: A Remake Dual-Wear Dress | Siyu Liu">
+  <meta name="twitter:description" content="Ocean&#x27;s Whisper is a fashion design project by Siyu Liu exploring upcycling and textile manipulation in a remake dual-wear dress.">
+  <meta name="twitter:image" content="https://siyuliuportfolio.com/assets/og/remake.jpg">
 
   <!-- Global -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Merienda:wght@300..900&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style1.css">
 
   <!-- Remake page only -->
   <link rel="stylesheet" href="remake.css">
 
-   <link rel="icon" type="image/png" href="assets/avatar.png">
+  <script src="lang-switch.js"></script>
+   <link rel="icon" type="image/png" href="assets/avatar-160.png">
 </head>
 
 
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
 
 
 <!-- =========================================================
@@ -26,7 +52,7 @@
 ========================================================= -->
 
 <header>
-  <nav>
+  <nav aria-label="Main">
 
     <!-- Logo -->
     <div class="logo">
@@ -37,15 +63,12 @@
     <div class="nav-right">
 
       <!-- Main Menu -->
-      <ul class="nav-menu">
+      <ul class="nav-menu" id="primary-menu">
 
         <li>
           <a href="index.html">WORK</a>
         </li>
 
-        <li>
-          <a href="mediaart.html">CREATIVE TECH</a>
-        </li>
 
         <li>
           <a href="craft.html">CRAFT</a>
@@ -96,6 +119,13 @@
 
         <!-- Language / Globe -->
         <div class="language-dropdown">
+          <button
+            type="button"
+            class="language-toggle"
+            aria-label="Language, English selected"
+            aria-expanded="false"
+            aria-controls="language-options"
+          >
           <svg
             class="globe-icon"
             viewBox="0 0 24 24"
@@ -111,14 +141,21 @@
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"></path>
             <path d="M12 2a15.3 15.3 0 0 0-4 10 15.3 15.3 0 0 0 4 10"></path>
           </svg>
+          </button>
         </div>
 
         <!-- Mobile Hamburger -->
-        <div class="hamburger">
+        <button
+          type="button"
+          class="hamburger"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="primary-menu"
+        >
           <span></span>
           <span></span>
           <span></span>
-        </div>
+        </button>
 
       </div>
     </div>
@@ -129,10 +166,33 @@
 
 
 
+  <!-- Back Arrow -->
+  <a
+    href="craft.html"
+    class="case-sidebar-back"
+    aria-label="Back to Craft page"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      width="30"
+      height="30"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M19 12H5"></path>
+      <path d="m12 19-7-7 7-7"></path>
+    </svg>
+  </a>
+
+
   <!-- =====================================================
        MAIN
   ====================================================== -->
-  <main>
+  <main id="main-content" tabindex="-1">
 
 
     <!-- ===================================================
@@ -173,26 +233,36 @@
 
           <figure class="remake-look">
             <img
-              src="assets/fashion/remake/skirt/1.jpg"
+              src="assets/fashion/remake/skirt/1.webp"
               alt="Ocean's Whisper final look"
-            >
+    width="1080"
+    height="1620"
+  >
           </figure>
 
 
 
           <figure class="remake-look">
             <img
-              src="assets/fashion/remake/onepiece/5.jpg"
+              src="assets/fashion/remake/onepiece/5.webp"
               alt="Ocean's Whisper final look"
-            >
+    width="1080"
+    height="1620"
+    loading="lazy"
+    decoding="async"
+  >
           </figure>
           
 
                    <figure class="remake-look">
             <img
-              src="assets/fashion/remake/onepiece/1.jpg"
+              src="assets/fashion/remake/onepiece/1.webp"
               alt="Ocean's Whisper final look"
-            >
+    width="1080"
+    height="1620"
+    loading="lazy"
+    decoding="async"
+  >
           </figure>
 
 
@@ -200,24 +270,36 @@
 
                                      <figure class="remake-look">
             <img
-              src="assets/fashion/remake/onepiece/3.jpg"
+              src="assets/fashion/remake/onepiece/3.webp"
               alt="Ocean's Whisper final look"
-            >
+    width="1080"
+    height="1620"
+    loading="lazy"
+    decoding="async"
+  >
           </figure>
 
 
                     <figure class="remake-look">
             <img
-              src="assets/fashion/remake/onepiece/2.jpg"
+              src="assets/fashion/remake/onepiece/2.webp"
               alt="Ocean's Whisper final look"
-            >
+    width="1080"
+    height="1620"
+    loading="lazy"
+    decoding="async"
+  >
           </figure>
 
                                      <figure class="remake-look">
             <img
-              src="assets/fashion/remake/onepiece/4.jpg"
+              src="assets/fashion/remake/onepiece/4.webp"
               alt="Ocean's Whisper final look"
-            >
+    width="1080"
+    height="1610"
+    loading="lazy"
+    decoding="async"
+  >
           </figure>
         </div>
 
@@ -241,65 +323,101 @@
 
           <div class="remake-process-image">
             <img
-              src="assets/fashion/remake/process/moodboard.jpeg"
+              src="assets/fashion/remake/process/moodboard.webp"
               alt="Moodboard"
-            >
+    width="800"
+    height="792"
+    loading="lazy"
+    decoding="async"
+  >
           </div>
 
           <div class="remake-process-image">
             <img
               src="assets/fashion/remake/process/sketch.jpeg"
               alt="Sketch"
-            >
+    width="1000"
+    height="792"
+    loading="lazy"
+    decoding="async"
+  >
           </div>
 
           <div class="remake-process-image">
             <img
               src="assets/fashion/remake/process/oldgarments.jpeg"
               alt="Old garments"
-            >
+    width="1024"
+    height="767"
+    loading="lazy"
+    decoding="async"
+  >
           </div>
 
           <div class="remake-process-image">
             <img
-              src="assets/fashion/remake/process/step1.jpeg"
+              src="assets/fashion/remake/process/step1.webp"
               alt="Process"
-            >
+    width="1152"
+    height="1536"
+    loading="lazy"
+    decoding="async"
+  >
           </div>
 
           <div class="remake-process-image">
             <img
-              src="assets/fashion/remake/process/step2.jpeg"
+              src="assets/fashion/remake/process/step2.webp"
               alt="Process"
-            >
+    width="1536"
+    height="1152"
+    loading="lazy"
+    decoding="async"
+  >
           </div>
 
           <div class="remake-process-image">
             <img
-              src="assets/fashion/remake/process/step3.jpeg"
+              src="assets/fashion/remake/process/step3.webp"
               alt="Process"
-            >
+    width="1051"
+    height="1536"
+    loading="lazy"
+    decoding="async"
+  >
           </div>
 
           <div class="remake-process-image">
             <img
               src="assets/fashion/remake/process/step4.jpeg"
               alt="Process"
-            >
+    width="1152"
+    height="1536"
+    loading="lazy"
+    decoding="async"
+  >
           </div>
 
           <div class="remake-process-image">
             <img
-              src="assets/fashion/remake/process/step5.jpeg"
+              src="assets/fashion/remake/process/step5.webp"
               alt="Process"
-            >
+    width="1153"
+    height="1536"
+    loading="lazy"
+    decoding="async"
+  >
           </div>
 
           <div class="remake-process-image">
             <img
               src="assets/fashion/remake/process/step6.jpeg"
               alt="Process"
-            >
+    width="1152"
+    height="1536"
+    loading="lazy"
+    decoding="async"
+  >
           </div>
 
 
@@ -308,65 +426,101 @@
 
           <div class="remake-process-image" aria-hidden="true">
             <img
-              src="assets/fashion/remake/process/moodboard.jpeg"
+              src="assets/fashion/remake/process/moodboard.webp"
               alt=""
-            >
+    width="800"
+    height="792"
+    loading="lazy"
+    decoding="async"
+  >
           </div>
 
           <div class="remake-process-image" aria-hidden="true">
             <img
               src="assets/fashion/remake/process/sketch.jpeg"
               alt=""
-            >
+    width="1000"
+    height="792"
+    loading="lazy"
+    decoding="async"
+  >
           </div>
 
           <div class="remake-process-image" aria-hidden="true">
             <img
               src="assets/fashion/remake/process/oldgarments.jpeg"
               alt=""
-            >
+    width="1024"
+    height="767"
+    loading="lazy"
+    decoding="async"
+  >
           </div>
 
           <div class="remake-process-image" aria-hidden="true">
             <img
-              src="assets/fashion/remake/process/step1.jpeg"
+              src="assets/fashion/remake/process/step1.webp"
               alt=""
-            >
+    width="1152"
+    height="1536"
+    loading="lazy"
+    decoding="async"
+  >
           </div>
 
           <div class="remake-process-image" aria-hidden="true">
             <img
-              src="assets/fashion/remake/process/step2.jpeg"
+              src="assets/fashion/remake/process/step2.webp"
               alt=""
-            >
+    width="1536"
+    height="1152"
+    loading="lazy"
+    decoding="async"
+  >
           </div>
 
           <div class="remake-process-image" aria-hidden="true">
             <img
-              src="assets/fashion/remake/process/step3.jpeg"
+              src="assets/fashion/remake/process/step3.webp"
               alt=""
-            >
+    width="1051"
+    height="1536"
+    loading="lazy"
+    decoding="async"
+  >
           </div>
 
           <div class="remake-process-image" aria-hidden="true">
             <img
               src="assets/fashion/remake/process/step4.jpeg"
               alt=""
-            >
+    width="1152"
+    height="1536"
+    loading="lazy"
+    decoding="async"
+  >
           </div>
 
           <div class="remake-process-image" aria-hidden="true">
             <img
-              src="assets/fashion/remake/process/step5.jpeg"
+              src="assets/fashion/remake/process/step5.webp"
               alt=""
-            >
+    width="1153"
+    height="1536"
+    loading="lazy"
+    decoding="async"
+  >
           </div>
 
           <div class="remake-process-image" aria-hidden="true">
             <img
               src="assets/fashion/remake/process/step6.jpeg"
               alt=""
-            >
+    width="1152"
+    height="1536"
+    loading="lazy"
+    decoding="async"
+  >
           </div>
 
 

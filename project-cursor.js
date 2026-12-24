@@ -6,6 +6,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!projects.length) return;
 
+  /* Paused projects: a card link with data-paused-href instead of href is not
+     clickable and shows as Coming Soon. To reactivate it, rename the attribute
+     back to href; nothing else needs to change. */
+  const pausedLabel = { zh: "即将公开", ja: "近日公開" }[
+    document.documentElement.lang.slice(0, 2)
+  ] || "Coming Soon";
+
+  document.querySelectorAll(".project-title-link[data-paused-href]").forEach((title) => {
+    const note = document.createElement("span");
+    note.className = "visually-hidden";
+    note.textContent = ` (${pausedLabel})`;
+    title.append(note);
+  });
+
   const finePointer = window.matchMedia(
     "(hover: hover) and (pointer: fine)"
   );
@@ -69,13 +83,14 @@ document.addEventListener("DOMContentLoaded", () => {
     activeProject = project;
 
     // Each thumbnail can have a different label.
-    const label = project.dataset.cursorLabel || "VIEW";
+    const isPaused = project.hasAttribute("data-paused-href");
+    const label = isPaused ? pausedLabel : project.dataset.cursorLabel || "View";
 
     cursor.textContent = label;
 
     cursor.classList.toggle(
       "is-coming-soon",
-      label === "Coming Soon"
+      isPaused || label === "Coming Soon" || project.dataset.cursorState === "coming-soon"
     );
 
     cursor.style.left = `${x}px`;

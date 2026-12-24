@@ -7,480 +7,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Virtual Stylist | Siyu Liu</title>
+  <meta name="description" content="Case study: Virtual Stylist, a photo-free, gender-inclusive AI styling experience that lets people explore hairstyles with greater privacy. UX design and development by Siyu Liu.">
+  <meta name="theme-color" content="#FAFAF9">
+  <link rel="canonical" href="https://siyuliuportfolio.com/stylist.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Siyu Liu">
+  <meta property="og:title" content="Virtual Stylist | Siyu Liu">
+  <meta property="og:description" content="Case study: Virtual Stylist, a photo-free, gender-inclusive AI styling experience that lets people explore hairstyles with greater privacy. UX design and development by Siyu Liu.">
+  <meta property="og:url" content="https://siyuliuportfolio.com/stylist.html">
+  <meta property="og:image" content="https://siyuliuportfolio.com/assets/og/stylist.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Virtual Stylist | Siyu Liu">
+  <meta name="twitter:description" content="Case study: Virtual Stylist, a photo-free, gender-inclusive AI styling experience that lets people explore hairstyles with greater privacy. UX design and development by Siyu Liu.">
+  <meta name="twitter:image" content="https://siyuliuportfolio.com/assets/og/stylist.jpg">
 
   <!-- Global Styles -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Merienda:wght@300..900&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style1.css">
 
   <!-- Case Study Styles -->
   <link rel="stylesheet" href="casestudy.css">
 
-  <link rel="icon" type="image/png" href="assets/avatar.png">
+  <link rel="icon" type="image/png" href="assets/avatar-160.png">
 
 
   <!-- =====================================================
        VIRTUAL STYLIST — PAGE-SPECIFIC CSS
   ====================================================== -->
 
-  <style>
-
-    /* =====================================================
-       1. LAYOUT / META WRAPPING
-    ====================================================== */
-
-    .case-study,
-    .case-study .case-container {
-      min-width: 0;
-    }
-
-    .case-hero .case-meta {
-      min-width: 0;
-      max-width: 100%;
-    }
-
-    .case-hero .case-meta-item {
-      min-width: 0;
-      max-width: 100%;
-    }
-
-    .case-hero .case-meta-value {
-      min-width: 0;
-      max-width: 100%;
-
-      white-space: normal;
-      overflow-wrap: break-word;
-      word-break: normal;
-    }
-
-    .stylist-tools-item {
-      min-width: 0;
-    }
-
-    .stylist-tools-item .case-meta-value {
-      min-width: 0;
-      max-width: 100%;
-
-      white-space: normal;
-      overflow-wrap: break-word;
-
-      line-height: 1.65;
-    }
-
-
-    /* =====================================================
-       2. PROCESS HIERARCHY
-    ====================================================== */
-
-    .stylist-phase-label {
-      margin: 0 0 12px;
-
-      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 1.6px;
-      line-height: 1.5;
-
-      color: #BB3F5B;
-      text-transform: uppercase;
-    }
-
-    .stylist-phase-title {
-      margin: 0;
-
-      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
-      font-size: clamp(1.35rem, 1.7vw, 1.7rem);
-      font-weight: 500;
-      letter-spacing: -0.4px;
-      line-height: 1.3;
-
-      color: #353B3B;
-    }
-
-
-    /* =====================================================
-       3. 2026 AI ITERATION
-    ====================================================== */
-
-    .stylist-iteration {
-      min-width: 0;
-
-      margin-top: 38px;
-      padding-top: 48px;
-
-      border-top: 1px solid rgba(53, 59, 59, 0.14);
-    }
-
-    .stylist-iteration-heading {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-
-      gap: 28px;
-      margin-bottom: 26px;
-    }
-
-
-    /* =====================================================
-       4. OPPORTUNITY CARDS
-    ====================================================== */
-
-    .stylist-opportunity-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-
-      gap: 14px;
-      width: 100%;
-      min-width: 0;
-    }
-
-    .stylist-opportunity-card {
-      display: flex;
-      flex-direction: column;
-
-      min-width: 0;
-      min-height: 182px;
-      padding: 22px;
-
-      border: 1px solid rgba(53, 59, 59, 0.1);
-      border-radius: 10px;
-
-      background: #F8F7F5;
-    }
-
-    .stylist-opportunity-number {
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 1.3px;
-      line-height: 1.5;
-
-      color: #BB3F5B;
-    }
-
-    .stylist-opportunity-card h4 {
-      margin: 19px 0 8px;
-
-      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
-      font-size: clamp(1.03rem, 1.3vw, 1.24rem);
-      font-weight: 500;
-      letter-spacing: -0.3px;
-      line-height: 1.3;
-
-      color: #353B3B;
-    }
-
-    .stylist-opportunity-card p {
-      margin: 0;
-
-      font-size: 0.91rem;
-      line-height: 1.5;
-
-      color: #717575;
-    }
-
-
-    /* =====================================================
-       5. RAPID AI PROTOTYPING
-    ====================================================== */
-
-    .stylist-prototype-heading {
-      display: flex;
-      align-items: baseline;
-
-      gap: 22px;
-      margin: 42px 0 18px;
-    }
-
-    .stylist-prototype-heading h4 {
-      margin: 0;
-
-      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
-      font-size: clamp(1.15rem, 1.5vw, 1.4rem);
-      font-weight: 500;
-      letter-spacing: -0.3px;
-      line-height: 1.35;
-
-      color: #353B3B;
-    }
-
-    .stylist-prototype-heading p {
-      margin: 0;
-
-      font-size: 0.91rem;
-      line-height: 1.5;
-
-      color: #717575;
-    }
-
-
-    /* =====================================================
-       6. VIDEOS — SIDE BY SIDE / EQUAL HEIGHT
-    ====================================================== */
-
-    .case-study .stylist-video-grid {
-      display: grid !important;
-
-      grid-template-columns:
-        minmax(0, 0.8fr)
-        minmax(0, 1.2fr) !important;
-
-      gap: 22px;
-
-      width: 100%;
-      max-width: 100%;
-
-      margin-top: 0;
-      align-items: stretch;
-    }
-
-    .case-study .stylist-video-item {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      width: 100%;
-      min-width: 0;
-      height: 390px;
-
-      overflow: hidden;
-      border-radius: 10px;
-
-      background: #F6F4F2;
-    }
-
-    .case-study .stylist-video-item video {
-      display: block;
-
-      width: 100%;
-      height: 100%;
-      max-width: 100%;
-      max-height: none;
-
-      object-fit: contain;
-
-      margin: 0;
-      padding: 0;
-
-      background: #F6F4F2;
-    }
-
-    .stylist-iteration-footnote {
-      margin: 13px 0 0;
-
-      font-size: 0.77rem;
-      letter-spacing: 0.15px;
-
-      color: #858888;
-    }
-
-
-    /* =====================================================
-       7. FINAL APP LINK
-    ====================================================== */
-
-    .stylist-final-link {
-      display: inline-block;
-      margin-top: 20px;
-
-      color: #353B3B;
-
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-
-    /* =====================================================
-       8. REFLECTION — TWO EQUAL-WIDTH CARDS
-    ====================================================== */
-
-    .stylist-reflection-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-
-      gap: 20px;
-      align-items: stretch;
-
-      width: 100%;
-    }
-
-    .stylist-reflection-card {
-      display: flex;
-      flex-direction: column;
-
-      min-width: 0;
-      width: 100%;
-      min-height: 245px;
-
-      padding: clamp(22px, 2.7vw, 34px);
-
-      border: 1px solid rgba(53, 59, 59, 0.12);
-      border-radius: 12px;
-
-      background: #F8F7F5;
-    }
-
-    .stylist-reflection-card-featured {
-      background: #F4EFF0;
-    }
-
-    .stylist-reflection-kicker {
-      display: block;
-
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 1.3px;
-      line-height: 1.5;
-
-      color: #BB3F5B;
-    }
-
-    .stylist-reflection-card h3 {
-      margin: 16px 0 20px;
-
-      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
-      font-size: clamp(1.3rem, 2vw, 1.9rem);
-      font-weight: 500;
-      letter-spacing: -0.6px;
-      line-height: 1.22;
-
-      color: #353B3B;
-    }
-
-    .stylist-reflection-observation,
-    .stylist-reflection-statement {
-      margin: auto 0 0;
-
-      font-size: clamp(1rem, 1.2vw, 1.1rem);
-      line-height: 1.62;
-
-      color: #4A5050;
-    }
-
-    /* AI bias observation stays neutral */
-    .stylist-reflection-observation strong {
-      color: inherit;
-      font-weight: inherit;
-    }
-
-
-    /* =====================================================
-       9. WHAT I LEARNED — TWO ALIGNED COLUMNS
-    ====================================================== */
-
-    .stylist-reflection-takeaway {
-      width: 100%;
-      max-width: none;
-
-      margin-top: 34px;
-      padding: 28px 0 0;
-
-      border-top: 1px solid rgba(53, 59, 59, 0.14);
-    }
-
-    .stylist-reflection-takeaway-label {
-      margin: 0 0 20px;
-
-      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 1.5px;
-
-      color: #BB3F5B;
-    }
-
-    .stylist-takeaway-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-
-      gap: 20px;
-      align-items: start;
-
-      width: 100%;
-      max-width: none;
-    }
-
-    .stylist-reflection-takeaway .stylist-takeaway-grid p {
-      min-width: 0;
-      max-width: none;
-
-      margin: 0;
-      padding: 0;
-
-      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
-      font-size: 0.98rem;
-      line-height: 1.75;
-
-      color: #4A5050;
-    }
-
-
-    /* =====================================================
-       10. RESPONSIVE
-    ====================================================== */
-
-    @media (max-width: 800px) {
-
-      .stylist-iteration-heading,
-      .stylist-prototype-heading {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-      }
-
-      .stylist-opportunity-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-
-      .stylist-opportunity-card {
-        min-height: auto;
-        padding: 20px;
-      }
-
-      .stylist-opportunity-card h4 {
-        margin-top: 11px;
-      }
-
-    }
-
-    @media (max-width: 700px) {
-
-      .case-study .stylist-video-grid {
-        grid-template-columns: minmax(0, 1fr) !important;
-        gap: 20px;
-      }
-
-      .case-study .stylist-video-item {
-        height: 320px;
-      }
-
-      .stylist-reflection-grid,
-      .stylist-takeaway-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-
-      .stylist-reflection-card {
-        height: auto;
-        min-height: auto;
-      }
-
-      .stylist-reflection-takeaway {
-        margin-top: 28px;
-        padding-top: 24px;
-      }
-
-      .stylist-iteration {
-        margin-top: 30px;
-        padding-top: 36px;
-      }
-
-    }
-
-  </style>
+  <link rel="stylesheet" href="stylist.css">
 
 </head>
 
 
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
 
 
 
@@ -490,7 +57,7 @@
 ========================================================= -->
 
 <header>
-  <nav>
+  <nav aria-label="Main">
 
     <!-- Logo -->
     <div class="logo">
@@ -501,15 +68,12 @@
     <div class="nav-right">
 
       <!-- Main Menu -->
-      <ul class="nav-menu">
+      <ul class="nav-menu" id="primary-menu">
 
         <li>
           <a href="index.html">WORK</a>
         </li>
 
-        <li>
-          <a href="mediaart.html">CREATIVE TECH</a>
-        </li>
 
         <li>
           <a href="craft.html">CRAFT</a>
@@ -560,6 +124,13 @@
 
         <!-- Language / Globe -->
         <div class="language-dropdown">
+          <button
+            type="button"
+            class="language-toggle"
+            aria-label="Language, English selected"
+            aria-expanded="false"
+            aria-controls="language-options"
+          >
           <svg
             class="globe-icon"
             viewBox="0 0 24 24"
@@ -575,14 +146,21 @@
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"></path>
             <path d="M12 2a15.3 15.3 0 0 0-4 10 15.3 15.3 0 0 0 4 10"></path>
           </svg>
+          </button>
         </div>
 
         <!-- Mobile Hamburger -->
-        <div class="hamburger">
+        <button
+          type="button"
+          class="hamburger"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="primary-menu"
+        >
           <span></span>
           <span></span>
           <span></span>
-        </div>
+        </button>
 
       </div>
     </div>
@@ -635,7 +213,7 @@
        CASE STUDY CONTENT
   ====================================================== -->
 
-  <main class="case-study">
+  <main id="main-content" tabindex="-1" class="case-study">
 
 
     <!-- ===================================================
@@ -645,9 +223,8 @@
     <section class="case-hero">
 
       <div class="case-container">
-
         <p class="case-eyebrow">
-          AI PRODUCT · WEB DEVELOPMENT · INCLUSIVE DESIGN
+          Project Overview
         </p>
 
         <h1 class="case-title">
@@ -655,43 +232,26 @@
         </h1>
 
         <p class="case-subtitle">
-          A photo-free AI styling experience helping users
-          explore hairstyles with greater privacy,
-          flexibility, and inclusivity.
+          A photo-free AI styling experience helping users explore hairstyles with greater privacy, flexibility, and inclusivity.
         </p>
 
-
-        <!-- ROLE / TIMELINE / TOOLS -->
-
-        <div class="case-meta">
-
-          <div class="case-meta-item">
-            <span class="case-meta-label">Role:</span>
-            <span class="case-meta-value">
-              UX Designer & Developer
-            </span>
+        <!-- IMPACT / OUTCOME → TIMELINE → ROLE → DOMAIN -->
+        <dl class="case-overview-meta case-overview-meta-3">
+          <div class="case-overview-item">
+            <dt class="case-overview-label">Timeline</dt>
+            <dd class="case-overview-value">2024 (4 Weeks) · Revisited in 2026</dd>
           </div>
-
-          <div class="case-meta-item">
-            <span class="case-meta-label">Timeline:</span>
-            <span class="case-meta-value">
-              2024 (4 Weeks) · Revisited in 2026
-            </span>
+          <div class="case-overview-item">
+            <dt class="case-overview-label">Role</dt>
+            <dd class="case-overview-value">UX Designer &amp; Developer</dd>
           </div>
-
-          <div class="case-meta-item stylist-tools-item">
-            <span class="case-meta-label">Tools:</span>
-            <span class="case-meta-value">
-              HTML/CSS/JS, TypeScript, Deno,
-              OpenAI API, Claude, Lovable
-            </span>
+          <div class="case-overview-item">
+            <dt class="case-overview-label">Domain</dt>
+            <dd class="case-overview-value">AI Product · Web Development · Inclusive Design</dd>
           </div>
-
-        </div>
-
+        </dl>
 
         <!-- HERO IMAGE -->
-
         <div class="case-hero-media">
 
           <img
@@ -718,14 +278,14 @@
       <div class="case-container">
 
         <h2 class="case-section-title">
-          Problem
+          Context
         </h2>
 
         <p class="case-section-intro">
           Existing AI styling apps often rely on user photos,
           raising privacy and inclusivity concerns related
           to gender and ethnicity. I wanted to create a
-          gender-inclusive, photo-free styling experience
+          <span class="em-mark">gender-inclusive, photo-free styling experience</span>
           that lets users explore hairstyles without
           uploading personal images.
         </p>
@@ -763,6 +323,35 @@
       </div>
 
     </section>
+
+    <!-- ===================================================
+         MY CONTRIBUTION
+    ==================================================== -->
+
+    <section class="case-section">
+      <div class="case-container">
+        <h2 class="case-section-title">
+          My Contribution
+        </h2>
+        <ul class="case-list case-contribution-list">
+          <li>
+            <strong>Built</strong> a photo-free styling system using HTML, CSS, JavaScript, and OpenAI APIs.
+          </li>
+          <li>
+            <strong>Iterated on prompts</strong> to improve the relevance and accuracy of generated results.
+          </li>
+          <li>
+            <strong>Prototyped new interactions</strong> rapidly with Claude and Lovable.
+          </li>
+        </ul>
+        <div class="case-meta-item case-context-meta">
+          <span class="case-meta-label">Tools:</span>
+          <span class="case-meta-value">HTML/CSS/JS, TypeScript, Deno, OpenAI API, Claude, Lovable</span>
+        </div>
+      </div>
+    </section>
+
+
 
 
     <!-- ===================================================
@@ -812,10 +401,13 @@
               rel="noopener noreferrer"
             >
               <img
-                src="assets/uiux/stylist/bitmoji.png"
+                src="assets/uiux/stylist/bitmoji.webp"
                 alt="Life as a Trans Bitmoji article"
                 loading="lazy"
-              >
+    width="1915"
+    height="1185"
+    decoding="async"
+  >
             </a>
 
           </div>
@@ -886,10 +478,13 @@
           style="margin-top: 42px;"
         >
           <img
-            src="assets/uiux/stylist/result2.png"
+            src="assets/uiux/stylist/result2.webp"
             alt="Virtual Stylist generated hairstyle result"
             loading="lazy"
-          >
+    width="2400"
+    height="1312"
+    decoding="async"
+  >
         </div>
 
       </div>
@@ -912,10 +507,13 @@
         <div class="case-process-media">
 
           <img
-            src="assets/uiux/stylist/decision1.jpg"
+            src="assets/uiux/stylist/decision1.webp"
             alt="Virtual Stylist key design decisions"
             loading="lazy"
-          >
+    width="2400"
+    height="1650"
+    decoding="async"
+  >
 
         </div>
 
@@ -959,10 +557,13 @@
           <div class="case-process-media">
 
             <img
-              src="assets/uiux/stylist/map.png"
+              src="assets/uiux/stylist/map.webp"
               alt="Virtual Stylist persona and journey map"
               loading="lazy"
-            >
+    width="2400"
+    height="1016"
+    decoding="async"
+  >
 
           </div>
 
@@ -992,10 +593,13 @@
           <div class="case-process-media">
 
             <img
-              src="assets/uiux/stylist/code.png"
+              src="assets/uiux/stylist/code.webp"
               alt="Virtual Stylist development and prompting process"
               loading="lazy"
-            >
+    width="2017"
+    height="1196"
+    decoding="async"
+  >
 
           </div>
 
@@ -1029,10 +633,13 @@
           <div class="case-process-media">
 
             <img
-              src="assets/uiux/stylist/iterate.jpg"
+              src="assets/uiux/stylist/iterate.webp"
               alt="Virtual Stylist prototyping and testing"
               loading="lazy"
-            >
+    width="2400"
+    height="2139"
+    decoding="async"
+  >
 
           </div>
 
@@ -1150,9 +757,11 @@
                 playsinline
                 preload="metadata"
                 aria-label="Mobile AI prototype demonstration"
-              >
+              poster="assets/uiux/stylist/ai/figmamakeprototype1-poster.jpg"
+            >
                 <source
-                  src="assets/uiux/stylist/ai/figmamakeprototype1.mov"
+                  src="assets/uiux/stylist/ai/figmamakeprototype1-web.mp4"
+                type="video/mp4"
                 >
                 Your browser does not support HTML5 video.
               </video>
@@ -1170,9 +779,11 @@
                 playsinline
                 preload="metadata"
                 aria-label="Web AI prototype demonstration"
-              >
+              poster="assets/uiux/stylist/ai/lovableprototype-poster.jpg"
+            >
                 <source
-                  src="assets/uiux/stylist/ai/lovableprototype.mov"
+                  src="assets/uiux/stylist/ai/lovableprototype-web.mp4"
+                type="video/mp4"
                 >
                 Your browser does not support HTML5 video.
               </video>
@@ -1208,10 +819,13 @@
         <div class="case-process-media">
 
           <img
-            src="assets/uiux/stylistmockup.png"
+            src="assets/uiux/stylistmockup.webp"
             alt="Virtual Stylist final app mockup"
             loading="lazy"
-          >
+    width="2400"
+    height="1575"
+    decoding="async"
+  >
 
         </div>
 
@@ -1307,8 +921,8 @@
           <div class="stylist-takeaway-grid">
 
             <p>
-              I became more intentional about how gender options
-              are framed, which defaults appear first,
+              I became <strong>more intentional about how gender options
+              are framed, which defaults appear first</strong>,
               and how prompts influence generated results.
             </p>
 
@@ -1379,8 +993,9 @@
               </h3>
 
               <div class="project-pill-row case-more-tags">
-                <span>Agentic AI</span>
-                <span>Multimodal UX</span>
+                <span class="project-context">ByteDance</span>
+                <span class="project-tag">Agentic AI</span>
+                <span class="project-tag">Multimodal UX</span>
               </div>
 
             </div>
@@ -1418,8 +1033,9 @@
               </h3>
 
               <div class="project-pill-row case-more-tags">
-                <span>E-Commerce</span>
-                <span>Product Strategy</span>
+                <span class="project-context">Internship</span>
+                <span class="project-tag">E-Commerce</span>
+                <span class="project-tag">Product Strategy</span>
               </div>
 
             </div>
@@ -1440,7 +1056,8 @@
        BACK TO TOP
   ====================================================== -->
 
-  <div
+  <button
+    type="button"
     class="scrolltop-container"
     id="scrollTopArrow"
   >
@@ -1448,8 +1065,12 @@
       src="assets/scrolldown.png"
       alt="Back to top"
       class="scrolltop"
-    >
-  </div>
+    width="512"
+    height="512"
+    loading="lazy"
+    decoding="async"
+  >
+  </button>
 
 
   <!-- =====================================================

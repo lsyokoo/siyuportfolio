@@ -45,7 +45,7 @@
   margin: 0;
 
   font-family:
-    "Inter",
+    "Libre Franklin",
     "Helvetica Neue",
     Arial,
     sans-serif;
@@ -55,7 +55,7 @@
   line-height: 1.15;
   letter-spacing: -0.045em;
 
-  color: #3E4E50;
+  color: var(--text-heading-cool);
 
   animation: none;
   opacity: 1;
@@ -63,11 +63,11 @@
 }
 
 .craft-title span {
-  font-family: "Rock 3D", system-ui;
+  font-family: "Merienda", serif;
   font-style: normal;
-  font-weight: 400;
+  font-weight: 900;
   letter-spacing: 0;
-  color: #BB3F5B;
+  color: var(--accent-burgundy);
 }
 
 
@@ -106,7 +106,7 @@
   background: transparent;
 
   font-family:
-    "Inter",
+    "Libre Franklin",
     "Helvetica Neue",
     Arial,
     sans-serif;
@@ -115,7 +115,7 @@
   font-weight: 400;
   line-height: 1.35;
 
-  color: #535B5B;
+  color: var(--text-secondary);
 
   cursor: pointer;
 
@@ -134,8 +134,8 @@
 @media (hover: hover) and (pointer: fine) {
 
   .craft-filter:hover {
-    color: #BB3F5B;
-    border-color: #BB3F5B;
+    color: var(--accent-burgundy);
+    border-color: var(--accent-burgundy);
   }
 
 }
@@ -144,14 +144,14 @@
 /* Selected category */
 
 .craft-filter.is-active {
-  color: #BB3F5B;
+  color: var(--accent-burgundy);
   background-color: transparent;
-  border-color: #BB3F5B;
-  font-weight: 500;
+  border-color: var(--accent-burgundy);
+  font-weight: var(--fw-medium);
 }
 
 .craft-filter:focus-visible {
-  outline: 2px solid #BB3F5B;
+  outline: 2px solid var(--accent-burgundy);
   outline-offset: 4px;
 }
 
@@ -178,6 +178,12 @@
   animation: none;
   opacity: 1;
   transform: none;
+}
+
+/* Visual Design tab: two columns (craft.js sets the attribute) */
+
+.craft-gallery[data-active-filter="visual"] {
+  column-count: 2;
 }
 
 
@@ -302,7 +308,7 @@
   );
 
   font-size: 0.74rem;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
   line-height: 1.4;
   letter-spacing: 1.2px;
 
@@ -317,8 +323,84 @@
 }
 
 .craft-feature-link:focus-visible {
-  outline: 3px solid #BB3F5B;
+  outline: 3px solid var(--accent-burgundy);
   outline-offset: 4px;
+}
+
+
+/* =========================================================
+   6B. LIVE SITE LINK
+   Sits along the top edge, clear of the native video controls.
+   Only the link itself takes clicks; the strip lets them
+   through to the video. Always visible unless the device
+   has a real hover, where it fades in on hover or focus.
+========================================================= */
+
+.craft-has-live {
+  position: relative;
+}
+
+.craft-live {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  padding: 4px 6px 26px;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.66),
+    rgba(0, 0, 0, 0.5) 45%,
+    rgba(0, 0, 0, 0)
+  );
+
+  pointer-events: none;
+
+  transition: opacity 0.2s ease;
+}
+
+.craft-live-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  min-height: 44px;
+  padding: 0 12px;
+
+  font-size: 0.85rem;
+  font-weight: var(--fw-medium);
+  line-height: 1.4;
+
+  color: #FFFFFF;
+  text-decoration: none;
+
+  pointer-events: auto;
+}
+
+.craft-live-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.craft-live-link:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: -6px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .craft-live {
+    opacity: 0;
+  }
+
+  .craft-has-live:hover .craft-live,
+  .craft-live:focus-within {
+    opacity: 1;
+  }
+
 }
 
 
@@ -339,7 +421,8 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-  .craft-filter {
+  .craft-filter,
+  .craft-live {
     transition: none;
   }
 
@@ -442,6 +525,11 @@
     column-gap: 8px;
   }
 
+  /* Wide posters and videos need the full width on phones */
+  .craft-gallery[data-active-filter="visual"] {
+    column-count: 1;
+  }
+
   .craft-item {
     margin-bottom: 8px;
   }
@@ -474,7 +562,7 @@
 
   .craft-feature-label {
     padding: 30px 16px 14px;
-    font-size: 0.72rem;
+    font-size: var(--fs-label);
   }
 
 }

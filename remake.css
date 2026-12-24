@@ -5,6 +5,77 @@
 
 
 /* =========================================================
+   LAYOUT
+   Edge and top offset match the case study pages.
+   Left and right margins are equal; on desktop they are just
+   wide enough for the back arrow to sit clear of the photos.
+   Space steps up with distance in meaning:
+   photo to photo < title to photos < photos to process.
+========================================================= */
+
+:root {
+  --remake-edge: max(2rem, calc((100vw - 1460px) / 2 + 2rem));
+  --remake-margin: calc(var(--remake-edge) + 56px);
+
+  --remake-top: 118px;
+  --remake-gutter: 20px;
+  --remake-title-gap: 31px;
+  --remake-section-gap: 104px;
+  --remake-bottom: 120px;
+}
+
+
+@media (max-width: 1280px) {
+
+  :root {
+    --remake-margin: var(--remake-edge);
+  }
+
+}
+
+
+@media (max-width: 1000px) {
+
+  :root {
+    --remake-top: 108px;
+    --remake-gutter: 16px;
+    --remake-title-gap: 26px;
+    --remake-section-gap: 80px;
+    --remake-bottom: 104px;
+  }
+
+}
+
+
+@media (max-width: 768px) {
+
+  :root {
+    --remake-top: 98px;
+    --remake-gutter: 14px;
+    --remake-title-gap: 22px;
+    --remake-section-gap: 68px;
+    --remake-bottom: 96px;
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  :root {
+    --remake-edge: 1.25rem;
+
+    --remake-top: 92px;
+    --remake-gutter: 12px;
+    --remake-title-gap: 18px;
+    --remake-section-gap: 56px;
+    --remake-bottom: 88px;
+  }
+
+}
+
+
+/* =========================================================
    INTRO
 ========================================================= */
 
@@ -12,9 +83,9 @@
   width: 100%;
 
   padding:
-    105px
-    clamp(2rem, 4vw, 4rem)
-    16px;
+    var(--remake-top)
+    var(--remake-margin)
+    var(--remake-title-gap);
 
   background-color: var(--bg-light);
 }
@@ -44,9 +115,9 @@
 /* Small category line */
 
 .remake-eyebrow {
-  margin: 0 0 10px 0;
+  margin: 0 0 13px 0;
 
-  font-size: 0.66rem;
+  font-size: var(--fs-label);
   line-height: 1.4;
 
   letter-spacing: 1.8px;
@@ -61,7 +132,8 @@
 .remake-title {
   margin: 0;
 
-  max-width: 1050px;
+  max-width: 1250px;
+  text-wrap: balance;
 
   font-size:
     clamp(
@@ -76,7 +148,7 @@
 
   letter-spacing: -1px;
 
-  color: #263638;
+  color: var(--text-strong);
 }
 
 
@@ -87,10 +159,11 @@
 .remake-final {
   width: 100%;
 
+  /* The last photo row already adds one gutter below itself */
   padding:
-    0px
-    clamp(2rem, 4vw, 4rem)
-    58px;
+    0
+    var(--remake-margin)
+    calc(var(--remake-section-gap) - var(--remake-gutter));
 
   background-color: var(--bg-light);
 }
@@ -113,7 +186,7 @@
 
   column-count: 3;
 
-  column-gap: 10px;
+  column-gap: var(--remake-gutter);
 }
 
 
@@ -123,7 +196,7 @@
   margin:
     0
     0
-    10px;
+    var(--remake-gutter);
 
   break-inside: avoid;
   -webkit-column-break-inside: avoid;
@@ -185,9 +258,9 @@
   width: 100%;
 
   padding:
-    10px
     0
-    65px;
+    0
+    var(--remake-bottom);
 
   overflow: hidden;
 
@@ -207,7 +280,7 @@
 
   width: max-content;
 
-  gap: 10px;
+  gap: var(--remake-gutter);
 
   animation:
     remakeProcessScroll
@@ -261,7 +334,7 @@
   }
 
   to {
-    transform: translateX(calc(-50% - 5px));
+    transform: translateX(calc(-50% - var(--remake-gutter) / 2));
   }
 
 }
@@ -294,14 +367,6 @@
 
 @media (max-width: 1000px) {
 
-  .remake-intro {
-    padding:
-      100px
-      2rem
-      16px;
-  }
-
-
   .remake-title {
     max-width: 900px;
 
@@ -311,14 +376,6 @@
         3.6vw,
         3rem
       );
-  }
-
-
-  .remake-final {
-    padding:
-      0px
-      2rem
-      52px;
   }
 
 
@@ -340,19 +397,6 @@
 
 @media (max-width: 768px) {
 
-  .remake-intro {
-    padding:
-      95px
-      2rem
-      16px;
-  }
-
-
-  .remake-eyebrow {
-    margin-bottom: 9px;
-  }
-
-
   .remake-title {
     max-width: 700px;
 
@@ -369,37 +413,12 @@
   }
 
 
-  .remake-final {
-    padding:
-      0px
-      2rem
-      48px;
-  }
-
-
   .remake-lookbook {
     column-count: 2;
-
-    column-gap: 8px;
-  }
-
-
-  .remake-look {
-    margin-bottom: 8px;
-  }
-
-
-  .remake-process {
-    padding:
-      8px
-      0
-      58px;
   }
 
 
   .remake-process-track {
-    gap: 8px;
-
     animation-duration: 38s;
   }
 
@@ -417,14 +436,6 @@
 
 @media (max-width: 600px) {
 
-  .remake-intro {
-    padding:
-      90px
-      1.25rem
-      12px;
-  }
-
-
   .remake-eyebrow {
     font-size: 0.61rem;
 
@@ -441,35 +452,7 @@
   }
 
 
-  .remake-final {
-    padding:
-      0px
-      1.25rem
-      44px;
-  }
-
-
-  .remake-lookbook {
-    column-gap: 7px;
-  }
-
-
-  .remake-look {
-    margin-bottom: 7px;
-  }
-
-
-  .remake-process {
-    padding:
-      7px
-      0
-      52px;
-  }
-
-
   .remake-process-track {
-    gap: 7px;
-
     animation-duration: 34s;
   }
 

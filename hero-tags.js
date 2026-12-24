@@ -22,10 +22,10 @@
     /* Words to discover */
 
 const WORDS = [
-     "SYSTEMS THINKING",
-     "COMMUNITY",
-  "ADAPTABILITY",
-   "AI ETHICS"
+     "Systems Thinking",
+     "Community",
+  "Adaptability",
+   "AI Ethics"
 ];
 
     const DURATION = 2600;

@@ -2,11 +2,9 @@
    Base / Global
 ========================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Rock+3D&display=swap');
-
 :root {
   --primary-color: #353B3B;
-  --secondary-color: #777A78;
+  --secondary-color: #6C6E6C;
   --bg-light: #FAFAF9;
   --bg-dark: #353B3B;
 
@@ -16,9 +14,56 @@
   --accent-pink: var(--accent-warm); /* backwards compatibility */
   --accent-soft: #D9A4B0; /* Muted burgundy for subtle borders */
   --border-warm: #E7E3DC;
+  --section-divider: rgba(53, 59, 59, 0.13); /* 1px line between page sections */
+
+  /* Project card labels (homepage and More Projects). A hair darker than
+     --text-muted / --accent-burgundy, to keep 4.5:1 on the gray card fills. */
+  --card-muted: #656866;
+  --card-accent: #B53B56;
 
   --accent-blue: #BB3F5B;
   --accent-blue-light: #F1D9DF;
+
+  /* ---------------------------------------------------
+     DESIGN TOKENS
+     Brand accent: --accent-burgundy (#BB3F5B), hover
+     --accent-burgundy-hover. Libre Franklin is the text face;
+     Merienda is reserved for intentional display accents.
+     All text tokens meet 4.5:1 on #FAFAF9 (muted/tertiary
+     included) unless noted.
+  --------------------------------------------------- */
+
+  /* Text: neutral family (default pages) */
+  --text-strong: #263638;        /* deepest ink, media headings */
+  --text-primary: #353B3B;       /* headings, key UI text */
+  --text-body: #424746;          /* base body text */
+  --text-secondary: #555A58;     /* supporting paragraphs */
+  --text-tertiary: #646967;      /* cards, labels */
+  --text-muted: #6C6E6C;         /* captions, meta, footnotes */
+
+  /* Text: cool teal family (Creative Tech / media detail) */
+  --text-heading-cool: #3E4E50;
+  --text-secondary-cool: #4B595B;
+  --text-tertiary-cool: #596668;
+  --text-muted-cool: #667071;
+
+  /* Type scale (only the repeated small/body steps; display
+     headings stay fluid clamp() values per page) */
+  --fs-label: 0.7rem;            /* uppercase pills, eyebrows */
+  --fs-caption: 0.78rem;
+  --fs-small: 0.92rem;
+  --fs-body-sm: 0.95rem;
+  --fs-body: 1.05rem;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-strong: 600;
+
+  --lh-heading: 1.3;
+  --lh-body: 1.68;
+
+  /* Emphasis helpers (see .em-* classes) */
+  --highlight-bg: rgba(187, 63, 91, 0.10);
 }
 
 
@@ -38,11 +83,11 @@ html {
 
 
 body {
-  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  font-family: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
 
   background-color: var(--bg-light);
 
-  color: #424746;
+  color: var(--text-body);
 }
 
 
@@ -54,7 +99,7 @@ a {
 
 
 strong {
-  font-weight: 650;
+  font-weight: var(--fw-strong);
 }
 
 
@@ -96,7 +141,7 @@ nav {
 .logo a {
   font-size: 1.5rem;
 
-  color: #424746;
+  color: var(--text-body);
 
   letter-spacing: 1px;
 }
@@ -115,11 +160,6 @@ nav {
 }
 
 
-.icons {
-  gap: 20px;
-}
-
-
 .nav-menu {
   list-style: none;
 
@@ -129,14 +169,15 @@ nav {
 
   margin-left: auto;
 
-  padding-right: 20px;
+  /* Wider than the gap between links, so links and icons read as two groups */
+  padding-right: 36px;
 }
 
 
 .nav-menu li a {
   font-size: 16px;
 
-  color: #424746;
+  color: var(--text-body);
 
   letter-spacing: 1px;
 
@@ -152,88 +193,6 @@ nav {
 
 
 /* =========================
-   Language Dropdown
-========================= */
-
-.language-dropdown {
-  position: relative;
-
-  display: flex;
-
-  align-items: center;
-
-  cursor: pointer;
-}
-
-
-.globe-icon {
-  width: 22px;
-  height: 22px;
-
-  stroke: #424746;
-
-  transition: stroke 0.3s ease;
-}
-
-
-.globe-icon:hover {
-  stroke: var(--accent-warm);
-}
-
-
-.language-options {
-  display: none;
-
-  position: absolute;
-
-  top: 30px;
-  right: 0;
-
-  background: var(--bg-light);
-
-  border: 1px solid var(--secondary-color);
-
-  padding: 8px 12px;
-
-  white-space: nowrap;
-
-  flex-direction: row;
-
-  gap: 10px;
-
-  align-items: center;
-}
-
-
-.language-dropdown.active .language-options {
-  display: flex;
-}
-
-
-.lang-option {
-  cursor: pointer;
-
-  font-size: 14px;
-
-  transition: color 0.3s ease;
-}
-
-
-.lang-option.active,
-.lang-option:hover {
-  color: var(--accent-warm);
-}
-
-
-.lang-option.disabled {
-  color: #bbb;
-
-  cursor: default;
-}
-
-
-
-/* =========================
    Hamburger
 ========================= */
 
@@ -241,6 +200,12 @@ nav {
   display: none;
 
   flex-direction: column;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  background: none;
 
   cursor: pointer;
 }
@@ -308,7 +273,7 @@ nav {
 .hero-intro {
   font-size: 1.3rem;
 
-  color: #777A78;
+  color: var(--text-muted);
 
   margin-bottom: 28px;
 
@@ -326,7 +291,7 @@ nav {
 
   line-height: 1.18;
 
-  color: #353B3B;
+  color: var(--text-primary);
 
   letter-spacing: 0.2px;
 
@@ -339,7 +304,7 @@ nav {
 
   line-height: 1.5;
 
-  color: #353B3B;
+  color: var(--text-primary);
 
   max-width: 680px;
 
@@ -527,6 +492,13 @@ nav {
 ========================================================= */
 
 .scrolltop-container {
+  padding: 0;
+
+  border: 0;
+  background: none;
+
+  font: inherit;
+
   display: flex;
 
   justify-content: center;
@@ -629,7 +601,7 @@ nav {
 
 
 .project-preview-text {
-  color: #424746;
+  color: var(--text-body);
 
   padding-top: 0;
 
@@ -640,11 +612,11 @@ nav {
 .project-label {
   font-size: 0.9rem;
 
-  line-height: 1.3;
+  line-height: var(--lh-heading);
 
   margin-bottom: 10px;
 
-  color: #424746;
+  color: var(--text-body);
 }
 
 
@@ -662,7 +634,7 @@ nav {
 
   margin-bottom: 18px;
 
-  color: #353B3B;
+  color: var(--text-primary);
 }
 
 
@@ -680,34 +652,39 @@ nav {
 
   max-width: 390px;
 
-  color: #424746;
+  color: var(--text-body);
 }
 
+
+/* Project labels: plain inline text joined by middle dots. Shared by the
+   homepage cards and More Projects on the case study pages. Context
+   (.project-context) is muted gray, expertise (.project-tag) is burgundy. */
 
 .project-pill-row {
-  display: flex;
-
+  display: flex;            /* flex items ignore the HTML whitespace between items */
   flex-wrap: wrap;
 
-  gap: 10px;
+  margin: 0 0 5px;
 
-  margin-bottom: 32px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+
+  color: var(--card-muted);
 }
 
 
-.project-pill-row span {
-  border: 1.2px solid #BB3F5B;
-  color: #BB3F5B;
+.project-pill-row .project-tag {
+  color: var(--card-accent);
+}
 
-  border-radius: 999px;
-  padding: 8px 14px;
 
-  font-size: 0.7rem;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
+/* The dot is decorative, so it has empty alt text and is not read out. It
+   trails each item so a wrapped line never starts with one. */
 
-  /* No tinted background */
-  background-color: transparent;
+.project-pill-row span:not(:last-child)::after {
+  content: "\00b7" / "";
+  margin: 0 0.5em;
+  color: var(--card-muted);
 }
 
 
@@ -758,20 +735,20 @@ nav {
 
   line-height: 1;
 
-  font-weight: 650;
+  font-weight: var(--fw-strong);
 
-  color: #353B3B;
+  color: var(--text-primary);
 }
 
 
 .project-metric span {
-  font-size: 0.68rem;
+  font-size: var(--fs-label);
 
   letter-spacing: 2.2px;
 
   text-transform: uppercase;
 
-  color: #777A78;
+  color: var(--text-muted);
 }
 
 
@@ -922,6 +899,68 @@ nav {
 
 
 /* =========================================================
+   STANDALONE BACK ARROW
+   For pages without a case study sidebar (Remake, ExplorEAR, Mosquito
+   Havoc). Same design and position as .case-sidebar-back in
+   casestudy.css, in the page margin, in line with the logo.
+========================================================= */
+
+body > .case-sidebar-back {
+  position: fixed;
+  z-index: 90;
+
+  top: 112px;
+  left: max(2rem, calc((100vw - 1460px) / 2 + 2rem));
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  width: fit-content;
+  margin: 0 0 0 -5px;
+  padding: 0;
+
+  color: var(--text-body);
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+
+body > .case-sidebar-back svg {
+  display: block;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+
+body > .case-sidebar-back:hover {
+  color: var(--accent-warm);
+}
+
+
+/* Hidden at the same width as the case study sidebar */
+
+@media (max-width: 1280px) {
+
+  body > .case-sidebar-back {
+    display: none;
+  }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+  body > .case-sidebar-back {
+    transition: none;
+  }
+
+}
+
+
+/* =========================================================
    MOBILE
 ========================================================= */
 
@@ -969,26 +1008,13 @@ nav {
   }
 
 
-  .icons {
-    position: absolute;
-
-    top: 23px;
-    right: 2rem;
-  }
-
-
-  .language-dropdown {
-    margin-right: 1rem;
-  }
-
-
   .hero-title {
     font-size: 2rem;
   }
 
 
   .hero-subtitle {
-    font-size: 1.05rem;
+    font-size: var(--fs-body);
   }
 
 
@@ -1064,25 +1090,9 @@ nav {
 
 
   .project-description {
-    font-size: 0.95rem;
+    font-size: var(--fs-body-sm);
 
     margin-bottom: 24px;
-  }
-
-
-  .project-pill-row {
-    gap: 8px;
-
-    margin-bottom: 28px;
-  }
-
-
-  .project-pill-row span {
-    padding: 7px 12px;
-
-    font-size: 0.66rem;
-
-    letter-spacing: 1.5px;
   }
 
 
@@ -1132,11 +1142,6 @@ nav {
   }
 
 
-  .icons {
-    right: 1.25rem;
-  }
-
-
   .logo a {
     font-size: 1.3rem;
   }
@@ -1169,13 +1174,13 @@ nav {
   box-sizing: border-box;
   padding: 12px;
 
-  background: #BB3F5B;
+  background: var(--accent-burgundy);
   color: #FFFFFF;
 
-  font-family: "Rock 3D", system-ui;
+  font-family: "Merienda", serif;
   font-size: 1.65rem;
   font-style: normal;
-  font-weight: 400;
+  font-weight: 700;
   letter-spacing: 0;
   line-height: 1.15;
   text-align: center;
@@ -1209,9 +1214,9 @@ nav {
   background-color: #303333;
   color: #FFFFFF;
 
-  font-family: "Rock 3D", system-ui;
+  font-family: "Merienda", serif;
   font-style: normal;
-  font-weight: 400;
+  font-weight: 600;
   font-size: 1.16rem;
   letter-spacing: 0;
 }
@@ -1241,13 +1246,13 @@ nav {
 
   /* Clickable project thumbnails */
 
-  a[data-project-cursor],
-  a[data-project-cursor] * {
+  a[data-project-cursor][href],
+  a[data-project-cursor][href] * {
     cursor: pointer;
   }
 
-  a[data-project-cursor].project-cursor-active,
-  a[data-project-cursor].project-cursor-active * {
+  a[data-project-cursor][href].project-cursor-active,
+  a[data-project-cursor][href].project-cursor-active * {
     cursor: none;
   }
 
@@ -1330,7 +1335,7 @@ nav {
 /* Keyboard accessibility */
 
 .nav-menu .nav-resume:focus-visible {
-  outline: 2px solid #BB3F5B;
+  outline: 2px solid var(--accent-burgundy);
   outline-offset: 5px;
 }
 
@@ -1370,7 +1375,7 @@ nav {
 .footer p {
   margin: 0;
   color: #FFFFFF !important;
-  font-size: 0.78rem;
+  font-size: var(--fs-caption);
   line-height: 1.5;
   text-align: center;
   mix-blend-mode: normal;
@@ -1405,11 +1410,13 @@ body {
 
 
 /* =========================================================
-   NAVBAR — LINKEDIN + GLOBE + HAMBURGER
+   NAVBAR — LINKEDIN + LANGUAGE + HAMBURGER
    Always visible, aligned, responsive
-========================================================= */
 
-/* Right-side icon group */
+   Each icon sits in a 32px box, 12px apart, with a 44px
+   invisible hit area. Boxes are wider than their glyphs, so the
+   row is pulled right to put the last glyph on the page edge.
+========================================================= */
 
 .nav-right .icons {
   display: flex;
@@ -1417,13 +1424,16 @@ body {
   justify-content: flex-end;
 
   gap: 12px;
+
+  margin-right: -5px;
 }
 
-/* Shared icon positioning */
-
 .nav-social-linkedin,
-.nav-right .language-dropdown {
-  display: inline-flex;
+.language-dropdown,
+.language-toggle,
+.nav-right .hamburger {
+  position: relative;
+
   align-items: center;
   justify-content: center;
 
@@ -1435,10 +1445,28 @@ body {
   padding: 0;
 }
 
-/* LinkedIn */
+.nav-social-linkedin,
+.language-dropdown,
+.language-toggle {
+  display: inline-flex;
+}
 
-.nav-social-linkedin {
-  color: #424746;
+/* 44px hit area without affecting layout */
+
+.nav-social-linkedin::before,
+.language-toggle::before,
+.nav-right .hamburger::before {
+  content: "";
+
+  position: absolute;
+  inset: -6px;
+}
+
+/* LinkedIn + globe share one color treatment */
+
+.nav-social-linkedin,
+.language-toggle {
+  color: var(--text-body);
   text-decoration: none;
   line-height: 0;
 
@@ -1454,32 +1482,156 @@ body {
   fill: currentColor;
 }
 
-/* Globe */
+/* Language trigger */
 
-.nav-right .language-dropdown {
-  margin-right: 0;
+.language-toggle {
+  border: 0;
+  background: none;
+
+  cursor: pointer;
 }
 
-.nav-right .globe-icon {
+/* Drawn to match LinkedIn: same line weight, and slightly taller
+   because a circle looks smaller than a square of equal height */
+
+.globe-icon {
   display: block;
-
-  width: 22px;
-  height: 22px;
-
-  margin: 0;
   flex-shrink: 0;
+
+  width: 23px;
+  height: 23px;
+
+  stroke-width: 2.3;
 }
 
-/* LinkedIn Hover */
-
-.nav-social-linkedin:hover {
-  color: #BB3F5B;
+.nav-social-linkedin:hover,
+.language-dropdown.active .language-toggle {
+  color: var(--accent-burgundy);
 }
 
-.nav-social-linkedin:focus-visible {
-  outline: 2px solid #BB3F5B;
+@media (hover: hover) {
+  .language-toggle:hover {
+    color: var(--accent-burgundy);
+  }
+}
+
+.nav-social-linkedin:focus-visible,
+.language-toggle:focus-visible {
+  outline: 2px solid var(--accent-burgundy);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+/* Language menu: right edge lines up with the globe itself */
+
+.language-options {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 5px;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 104px;
+  padding: 6px 0;
+
+  background: var(--bg-light);
+
+  border: 1px solid var(--border-warm);
+  border-radius: 3px;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease;
+}
+
+.language-dropdown.active .language-options {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lang-option {
+  display: flex;
+  align-items: center;
+
+  min-height: 36px;
+  margin: 0;
+  padding: 0 18px;
+
+  border: 0;
+  background: none;
+
+  font-family: inherit;
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  text-align: left;
+  white-space: nowrap;
+
+  color: var(--text-secondary);
+
+  cursor: pointer;
+
+  transition: color 0.25s ease;
+}
+
+.lang-option.active,
+.lang-option:not([aria-disabled="true"]):hover {
+  color: var(--accent-burgundy);
+}
+
+.lang-option[aria-disabled="true"] {
+  cursor: default;
+}
+
+.lang-option:focus-visible {
+  outline: 2px solid var(--accent-burgundy);
+  outline-offset: -4px;
+  border-radius: 4px;
+}
+
+@media (pointer: coarse) {
+  .lang-option {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .language-options {
+    transition: none;
+  }
+}
+
+/* Arriving from the other language: hidden until lang-switch.js has
+   restored the reading position. The class is only ever set there. */
+.lang-switching body,
+.lang-switching body *,
+.lang-switching body *::before,
+.lang-switching body *::after {
+  visibility: hidden !important;
+  transition: none !important;
+}
+
+/* Meanwhile the previous page stays on screen, unchanged and unfaded */
+.lang-switching::view-transition-group(root),
+.lang-switching::view-transition-image-pair(root) {
+  animation: none;
+}
+
+.lang-switching::view-transition-old(root) {
+  animation: langSwitchHold 5s;
+  mix-blend-mode: normal;
+}
+
+.lang-switching::view-transition-new(root) {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes langSwitchHold {
+  from, to { opacity: 1; }
 }
 
 /* =========================================================
@@ -1488,42 +1640,15 @@ body {
 
 @media (max-width: 768px) {
 
-  /* Keep social icons visible outside the menu */
+  /* Icons stay visible outside the menu, centered on the logo */
 
   .nav-right .icons {
     position: absolute;
-
-    top: 23px;
+    top: 0;
+    bottom: 0;
     right: 2rem;
 
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-
-    gap: 10px;
-  }
-
-  .nav-social-linkedin {
-    display: inline-flex;
-  }
-
-  .nav-right .language-dropdown {
-    margin-right: 0;
-  }
-
-  /* Align hamburger with the other icons */
-
-  .nav-right .hamburger {
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-
-    width: 32px;
-    height: 32px;
-
-    padding: 0;
-    margin: 0;
+    margin-right: -4px;
   }
 
   .nav-right .hamburger span {
@@ -1531,58 +1656,29 @@ body {
   }
 }
 
-/* =========================================================
-   SMALL MOBILE
-========================================================= */
-
 @media (max-width: 480px) {
 
   .nav-right .icons {
-    top: 20px;
     right: 1.25rem;
-
-    gap: 6px;
-  }
-
-  .nav-social-linkedin,
-  .nav-right .language-dropdown {
-    width: 30px;
-    height: 30px;
-    flex-basis: 30px;
-  }
-
-  .nav-linkedin-icon {
-    width: 26px;
-    height: 26px;
-  }
-
-  .nav-right .globe-icon {
-    width: 21px;
-    height: 21px;
-  }
-
-  .nav-right .hamburger {
-    width: 30px;
-    height: 30px;
   }
 }
 
 
 /* ==========================================
-   NAVBAR LOGO — ROCK 3D
+   NAVBAR LOGO — MERIENDA
 ========================================== */
 
 .logo a {
   display: inline-block;
 
-  font-family: 'Rock 3D', sans-serif;
+  font-family: "Merienda", serif;
   font-size: 1.8rem;
-  font-weight: 400;
+  font-weight: 900;
   line-height: 1.2;
 
   letter-spacing: 0;
 
-  color: #424746;
+  color: var(--text-body);
 
   transition:
     color 0.3s ease,
@@ -1590,7 +1686,7 @@ body {
 }
 
 .logo a:hover {
-  color: #BB3F5B;
+  color: var(--accent-burgundy);
 }
 
 /* Mobile */
@@ -1598,6 +1694,40 @@ body {
   .logo a {
     font-size: 1.55rem;
   }
+}
+
+/* Skip link — visible only while it has keyboard focus */
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  z-index: 100001;
+
+  padding: 12px 18px;
+
+  border-radius: 0 0 6px 6px;
+  background: #353B3B;
+  color: #FAFAF9;
+
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-heading);
+
+  transform: translateY(-120%);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+
+  outline: 2px solid #FAFAF9;
+  outline-offset: -4px;
+}
+
+/* Programmatic focus target for the skip link — not a tab stop */
+
+main:focus {
+  outline: none;
 }
 
 /* Accessibility */
@@ -1609,7 +1739,7 @@ body {
 
 
   /* ==========================================
-   ROCK 3D HOVER — AVATAR CURSOR
+   MERIENDA HOVER — AVATAR CURSOR
 ========================================== */
 
 .rock-hover-target {
@@ -1662,11 +1792,19 @@ html {
   scroll-padding-bottom: 75px;
 }
 
+/* Images carry intrinsic width/height attributes to reserve space (CLS).
+   :where() keeps this at zero specificity so any class that sets its own
+   height still wins, while images that only set a width stay proportional. */
+
+:where(img[width][height]) {
+  height: auto;
+}
+
 /* Visible keyboard focus */
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid #BB3F5B;
+  outline: 2px solid var(--accent-burgundy);
   outline-offset: 4px;
 }
 
@@ -1674,4 +1812,39 @@ button:focus-visible {
   html {
     scroll-behavior: auto;
   }
+}
+
+
+/* =====================================================
+   EMPHASIS PATTERNS (reusable, use sparingly)
+
+   <strong>            key contribution / finding (weight 600)
+   .em-accent          one standout phrase in brand burgundy
+                       (5.0:1 on #FAFAF9)
+   .em-metric          a number or outcome figure
+   .em-mark            subtle highlight behind a key decision;
+                       text stays dark, so contrast is unchanged
+===================================================== */
+
+.em-accent {
+  color: var(--accent-burgundy);
+  font-weight: var(--fw-strong);
+}
+
+.em-metric {
+  color: var(--accent-burgundy);
+  font-weight: var(--fw-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.em-mark {
+  font-weight: var(--fw-strong);
+  background-image: linear-gradient(
+    transparent 58%,
+    var(--highlight-bg) 58%
+  );
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
 }
