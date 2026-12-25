@@ -8,33 +8,9 @@
 const siteRoot = new URL(".", document.currentScript.src).href;
 
 // Pages that exist in every language: /page.html, /zh/page.html, /ja/page.html.
-const translatedPages = ["index.html", "about.html", "craft.html", "remake.html"];
-
-// Language folder ("", "zh/" or "ja/") of the last page seen that exists in every language.
-const LANGUAGE_KEY = "site-language";
-
-function savedLanguageFolder() {
-  try {
-    const folder = localStorage.getItem(LANGUAGE_KEY);
-    return ["zh/", "ja/"].includes(folder) ? folder : "";
-  } catch (error) {
-    return "";      // storage unavailable: English
-  }
-}
-
-// pageshow also fires when the browser's Back button restores a page.
-window.addEventListener("pageshow", function () {
-  const [, folder, page] = window.location.href
-    .split(/[?#]/)[0]
-    .slice(siteRoot.length - 1)
-    .match(/^\/((?:zh|ja)\/)?(.*)$/) || [];
-
-  if (page !== "" && !translatedPages.includes(page)) return;
-
-  try {
-    localStorage.setItem(LANGUAGE_KEY, folder || "");
-  } catch (error) { /* storage unavailable */ }
-});
+const translatedPages = [
+  "index.html", "about.html", "craft.html", "remake.html", "explorear.html", "mosquito.html"
+];
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -370,12 +346,6 @@ document.addEventListener("DOMContentLoaded", function () {
       .split("/")
       .pop()
       .toLowerCase();
-
-    // Creative Tech pages exist in English only, so return to the homepage in
-    // whichever language the visitor was last browsing.
-    if (["mosquito.html", "explorear.html"].includes(currentPage)) {
-      backLink.href = siteRoot + savedLanguageFolder() + "index.html#creative-tech";
-    }
 
     const destination = projectDestinations[currentPage];
 

@@ -3,14 +3,27 @@
    Layout, colour and interaction come from the shared stylesheets;
    this file only adjusts typography.
 
-   Text:    Libre Franklin + Noto Sans JP
-   Accents: Merienda + Kaisei Tokumin (heavy, with soft brush-like curves)
+   Text:    Libre Franklin + Zen Kaku Gothic New (400, 500, 700)
+            400 body, 500 headings and active states, 700 names and labels
+   Accents: Merienda + Noto Serif JP (600), for burgundy emphasis
+   Black emphasis in running text: Noto Serif JP (800)
    Latin faces come first, so names and numerals keep their look.
+   The weights are loaded by the Google Fonts link in each /ja/ page.
 ========================================================= */
 
+/* Zen Kaku has no diagonal arrows and a very wide →, so ↗ ↘ → come from a
+   three-character subset of Noto Sans JP (SIL Open Font License) */
+@font-face {
+  font-family: "Site Arrows";
+  src: url("assets/fonts/noto-sans-jp-arrows.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+2192, U+2197-2198;
+}
+
 :root {
-  --font-ja-text: "Libre Franklin", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
-  --font-ja-accent: "Merienda", "Kaisei Tokumin", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-ja-text: "Libre Franklin", "Site Arrows", "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --font-ja-accent: "Merienda", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
 }
 
 body,
@@ -30,15 +43,34 @@ body {
 
 #home .hero-name,
 #home .hero-title-highlight,
-#home .hero-em,
 .ma-hero-highlight,
 .about-heading-name,
 .about-heading-highlight,
 .about-design .about-perspective-highlight,
-.about-design .about-discovery-highlight,
 .project-view-cursor,
 .project-view-cursor.is-coming-soon {
   font-family: var(--font-ja-accent);
+
+  /* Merienda stays at its heavy brand weight; the Japanese serif has one moderate
+     weight, and this stops the browser from thickening it artificially */
+  font-synthesis-weight: none;
+}
+
+/* Burgundy accents with no Latin in them: ask for 600, or the browser would
+   pick the 800 that is loaded for the black emphasis below */
+.ma-hero-highlight,
+.about-design .about-perspective-highlight,
+.project-view-cursor {
+  font-weight: 600;
+}
+
+/* Black emphasis in running text */
+#home .hero-em,
+.about-design .about-discovery-highlight,
+.media-emphasis,
+.media-question {
+  font-family: "Noto Serif JP", serif;
+  font-weight: 800;
 }
 
 #home .hero-em,
@@ -64,37 +96,77 @@ body {
 /* The accent face has taller metrics; this keeps the line spacing even */
 #home .hero-name,
 #home .hero-title-highlight,
-#home .hero-em,
 .ma-hero-highlight,
 .about-heading-name,
 .about-heading-highlight,
 .about-design .about-perspective-highlight,
-.about-design .about-discovery-highlight {
+#home .hero-em,
+.about-design .about-discovery-highlight,
+.media-emphasis {
   line-height: 1;
 }
 
-#home .hero-name {
-  margin-right: 0.06em;
+/* Latin inside Japanese headings, matched by eye and by ink rather than by weight
+   number: Merienda 600 has about the density of Noto Serif JP 600 (900 is far darker),
+   and at 97% its capitals share the kanji's vertical centre. The logo and headings
+   that are entirely English keep 900. */
+#home .hero-name,
+#home .hero-title-highlight,
+.about-heading-name,
+.about-heading-highlight {
+  font-weight: 600;
 }
 
-/* ---------- Headings: no negative tracking, more leading ---------- */
+.about-heading-name {
+  font-size: 0.97em;
+}
 
+#home .hero-name {
+  font-size: 0.97em;
+  position: relative;
+  top: 0.02em;
+  margin-right: 0.02em;
+}
+
+#home .hero-latin {
+  font-size: 0.97em;
+  font-weight: inherit;
+  margin-left: -0.035em;   /* U starts on the same edge as the kanji above it */
+}
+
+/* index.css enlarges the highlights to 1.08em here */
+@media (min-width: 1160px) {
+  #home .hero-name {
+    font-size: calc(1.08em * 0.97);
+  }
+}
+
+/* ---------- Headings: light tracking, more leading ---------- */
+
+/* Zen Kaku sets every kana on a full square with generous side space and has no
+   proportional kerning here, so tracking does that work: more at larger sizes */
 #home .hero-title,
 #home .hero-title-main,
-.ma-hero-description,
 .project-preview h2,
+.remake-title {
+  letter-spacing: -0.03em;
+}
+
+.ma-hero-description,
 .ma-card-title,
 .about-intro-heading,
 .about-section-title,
-.remake-title {
-  letter-spacing: 0;
+.media-page :is(h2, h3) {
+  letter-spacing: -0.02em;
 }
 
-/* Long katakana words look wide at display size; the font's own kerning tightens them */
-#home .hero-title-main,
-.project-preview h2,
-.remake-title {
-  font-feature-settings: "palt";
+/* The serif is drawn tighter, and Merienda needs its own spacing */
+#home .hero-name,
+#home .hero-title-highlight,
+.ma-hero-highlight,
+.about-heading-name,
+.about-heading-highlight {
+  letter-spacing: 0;
 }
 
 /* Breakpoints follow index.css and mediaart.css */
@@ -128,7 +200,7 @@ body {
 @media (min-width: 1160px) {
   #home .hero-content {
     --art: clamp(190px, 17vw, 320px);
-    --headline: calc(12.8 * clamp(1.28rem, 1.95vw, 2.9rem));   /* longest line, in its own font size */
+    --headline: calc(13.2 * clamp(1.28rem, 1.95vw, 2.9rem));   /* longest line, in its own font size */
 
     grid-template-columns:
       var(--headline)
@@ -176,7 +248,7 @@ body {
 
 #home .hero-subtitle {
   line-height: 1.9;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-wrap: pretty;
 }
 
@@ -191,6 +263,11 @@ body {
   line-height: 1.75;
   word-break: auto-phrase;
   text-wrap: balance;
+}
+
+/* Lets each clause keep its own line on phones */
+.ma-card-description {
+  letter-spacing: -0.015em;
 }
 
 /* Wide tracking suits Latin capitals, not Japanese */
@@ -209,7 +286,7 @@ body {
 .about-bio-copy .about-story,
 .about-bio-copy .about-design {
   line-height: 1.85;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-wrap: pretty;
   word-break: auto-phrase;
 }
@@ -236,6 +313,7 @@ body {
 }
 
 /* Breaks between items, not inside one */
+.ma-card-category,
 .about-leadership-detail {
   word-break: keep-all;
 }
@@ -248,5 +326,54 @@ body {
 .about-leadership-org,
 .about-design .about-perspective-highlight,
 .about-design .about-discovery-highlight {
+  font-style: normal;
+}
+
+/* ---------- Creative Tech project pages ---------- */
+
+.media-page {
+  --lh-body: 1.85;
+}
+
+.media-heading {
+  line-height: 1.35;
+}
+
+.media-subtitle {
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.media-page p {
+  text-wrap: pretty;
+}
+
+/* Keeps a word such as テスト whole when a heading wraps */
+.media-page :is(h2, h3) {
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+/* style1.css resets every element to 400; phrases keep their heading's weight */
+.media-page :is(h2, h3) .ja-phrase {
+  font-weight: inherit;
+}
+
+.media-page :is(li, figcaption) {
+  text-wrap: balance;
+}
+
+.media-page :is(p, li, figcaption) {
+  word-break: auto-phrase;
+}
+
+.media-eyebrow,
+.media-meta-label {
+  letter-spacing: 0.06em;
+}
+
+/* mediadetail.css sets 700 !important here, so the 800 needs it too */
+.media-emphasis {
+  font-weight: 800 !important;
   font-style: normal;
 }

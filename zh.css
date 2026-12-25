@@ -4,13 +4,18 @@
    this file only adjusts typography.
 
    Text:    Libre Franklin + Noto Sans SC
-   Accents: Merienda + Noto Serif SC (same heavy, modulated stroke)
+            350 running text and homepage statements, 400 small or pale text,
+            500 navigation, filters, hover labels, headings and project titles,
+            600 job and school names, 700 inline labels
+   Accents: Merienda + Ma Shan Zheng (400, its only weight), for burgundy
+            and black emphasis
    Latin faces come first, so names and numerals keep their look.
+   The weights are loaded by the Google Fonts links in each /zh/ page.
 ========================================================= */
 
 :root {
   --font-zh-text: "Libre Franklin", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-zh-accent: "Merienda", "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --font-zh-accent: "Merienda", "Ma Shan Zheng", "Kaiti SC", "KaiTi", cursive;
 }
 
 body,
@@ -18,7 +23,9 @@ body,
 #home .hero-subtitle,
 .work-filter,
 .craft-filter,
-.ma-hero-description {
+.ma-hero-description,
+.project-view-cursor,
+.project-view-cursor.is-coming-soon {
   font-family: var(--font-zh-text);
 }
 
@@ -26,19 +33,138 @@ body {
   line-break: strict;
 }
 
+/* ---------- Weights ---------- */
+
+/* Running text from 15px up. Captions, tags, metrics, the footer and the pale
+   subtitles on project pages stay at 400, where a thinner stroke would fade. */
+#home .hero-title-main,
+#home .hero-line,
+#home .hero-subtitle,
+.ma-hero-description,
+.project-description,
+.ma-card-description,
+.about-bio-copy p,
+.about-work-company,
+.about-work-date,
+.about-school p,
+.about-school em,
+.about-leadership-org,
+.about-leadership-detail,
+.about-detail-separator,
+.media-meta-value,
+:where(.media-page) p:not(.media-subtitle, [class*="media-eyebrow"], .media-meta-label, .media-process-number),
+:where(.media-page) li {
+  font-weight: 350;
+}
+
+.nav-menu a,
+.lang-option,
+.skip-link,
+.work-filter,
+.craft-filter,
+.about-advising-link-text,
+.project-preview h2,
+.ma-card-title,
+.remake-title,
+.media-title,
+.project-view-cursor,
+.project-view-cursor.is-coming-soon {
+  font-weight: 500;
+}
+
+/* style1.css resets every element to 400; these keep the weight around them */
+.zh-phrase,
+.media-page p em,
+.project-title-link,
+.remake-title span {
+  font-weight: inherit;
+}
+
+/* Labels that open a paragraph */
+.media-page p strong {
+  font-weight: 700;
+}
+
 /* ---------- Accents ---------- */
 
-#home .hero-name,
+/* Ma Shan Zheng has one weight and no italic: nothing is synthesized.
+   Its characters are about 10% smaller than Noto Sans SC at equal size, with finer
+   strokes, wider side space and a slightly high center once enlarged; size, tracking
+   and offset correct that. The line height keeps its tall metrics from opening the line. */
 #home .hero-title-highlight,
 #home .hero-em,
 .ma-hero-highlight,
-.about-heading-name,
 .about-heading-highlight,
 .about-design .about-perspective-highlight,
 .about-design .about-discovery-highlight,
-.project-view-cursor,
-.project-view-cursor.is-coming-soon {
+.media-emphasis,
+.media-page .media-question {
+  position: relative;
+  top: 0.045em;
+
   font-family: var(--font-zh-accent);
+  font-size: 1.225em;
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  line-height: 1;
+  letter-spacing: -0.12em;
+  margin-right: 0.06em;   /* the tracking also pulls in whatever follows */
+}
+
+/* Looser at reading size, where tight brush strokes would clog */
+#home .hero-em,
+.about-design .about-perspective-highlight,
+.about-design .about-discovery-highlight,
+.media-emphasis,
+.media-page .media-question {
+  letter-spacing: -0.08em;
+}
+
+/* mediadetail.css uses !important on these two */
+.media-emphasis {
+  font-weight: 400 !important;
+}
+
+.media-page .media-question {
+  font-size: calc(1.225 * var(--fs-body)) !important;
+  line-height: 1.6 !important;   /* a paragraph of its own */
+}
+
+/* The statement keeps its line breaks: slightly smaller, and tighter */
+.ma-hero-highlight {
+  font-size: 1.195em;
+  letter-spacing: -0.13em;
+}
+
+/* Starts on the same edge as the lines above it */
+#home .hero-title-highlight {
+  margin-left: -0.11em;
+}
+
+/* The longest accent still fits the narrowest phones */
+@media (max-width: 600px) {
+  #home .hero-title-highlight {
+    font-size: min(1.225em, 8.2vw);
+  }
+
+  /* The heading runs 13.3em: keeps the cloud on the same line */
+  .about-intro-heading {
+    font-size: min(1.65rem, calc((100vw - 2.5rem) / 13.4));
+  }
+}
+
+/* Merienda beside it: 600 is close to the brush strokes, 900 far darker.
+   The logo and headings that are entirely English keep 900. */
+#home .hero-name,
+.about-heading-name {
+  font-weight: 600;
+  line-height: 1;
+}
+
+#home .hero-name {
+  font-size: 1.04em;
+  letter-spacing: 0;
 }
 
 /* Short accents never split across lines */
@@ -138,6 +264,7 @@ body {
 /* With room for whole clauses, break at the comma rather than evening out the lines */
 @media (min-width: 1001px) {
   .ma-hero-description {
+    max-width: 1070px;   /* 1050px in mediaart.css; room for the larger accents */
     text-wrap: pretty;
   }
 }
@@ -176,13 +303,40 @@ body {
 .about-work-company,
 .about-work-date,
 .about-school em,
-.about-leadership-org,
-.about-design .about-perspective-highlight,
-.about-design .about-discovery-highlight {
+.about-leadership-org {
   font-style: normal;
 }
 
 /* Trims the looser leading under the title, so the gap to the photos matches the English page */
 .remake-title {
   margin-bottom: -0.135em;
+}
+
+/* ---------- Creative Tech project pages ---------- */
+
+.media-page {
+  --lh-body: 1.8;
+}
+
+.media-heading {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+.media-subtitle {
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.media-page p {
+  text-wrap: pretty;
+}
+
+.media-page :is(li, figcaption) {
+  text-wrap: balance;
+}
+
+.media-eyebrow,
+.media-meta-label {
+  letter-spacing: 0.06em;
 }

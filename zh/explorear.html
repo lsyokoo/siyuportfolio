@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ExplorEAR｜Siyu Liu</title>
+  <meta name="description" content="ExplorEAR 是用 Unity 打造的沉浸式 VR 体验，将耳朵的内部构造转化为梦境般的虚拟景观，让人们以宏观视角感受微观世界。">
+  <meta name="theme-color" content="#FAFAF9">
+  <link rel="canonical" href="https://siyuliuportfolio.com/zh/explorear.html">
+  <link rel="alternate" hreflang="en" href="https://siyuliuportfolio.com/explorear.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://siyuliuportfolio.com/zh/explorear.html">
+  <link rel="alternate" hreflang="ja" href="https://siyuliuportfolio.com/ja/explorear.html">
+  <link rel="alternate" hreflang="x-default" href="https://siyuliuportfolio.com/explorear.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Siyu Liu">
+  <meta property="og:title" content="ExplorEAR｜Siyu Liu">
+  <meta property="og:description" content="ExplorEAR 是用 Unity 打造的沉浸式 VR 体验，将耳朵的内部构造转化为梦境般的虚拟景观，让人们以宏观视角感受微观世界。">
+  <meta property="og:url" content="https://siyuliuportfolio.com/zh/explorear.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:image" content="https://siyuliuportfolio.com/assets/og/explorear.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ExplorEAR｜Siyu Liu">
+  <meta name="twitter:description" content="ExplorEAR 是用 Unity 打造的沉浸式 VR 体验，将耳朵的内部构造转化为梦境般的虚拟景观，让人们以宏观视角感受微观世界。">
+  <meta name="twitter:image" content="https://siyuliuportfolio.com/assets/og/explorear.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Merienda:wght@300..900&family=Noto+Sans+SC:wght@350..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../style1.css">
+  <link rel="stylesheet" href="../mediadetail.css">
+  <link rel="stylesheet" href="../zh.css">
+
+  <script src="../lang-switch.js"></script>
+  <link rel="icon" type="image/png" href="../assets/avatar-160.png">
+   
+</head>
+
+<body>
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+
+
+
+<!-- =========================================================
+     GLOBAL HEADER / NAVIGATION
+     Shared across all portfolio pages
+========================================================= -->
+
+<header>
+  <nav aria-label="主导航">
+
+    <!-- Logo -->
+    <div class="logo">
+      <a href="index.html">s!yu</a>
+    </div>
+
+    <!-- Right Navigation -->
+    <div class="nav-right">
+
+      <!-- Main Menu -->
+      <ul class="nav-menu" id="primary-menu">
+
+        <li>
+          <a href="index.html">项目</a>
+        </li>
+
+
+        <li>
+          <a href="craft.html">创作</a>
+        </li>
+
+        <li>
+          <a
+            href="../assets/Siyu_Liu_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-resume"
+            aria-label="简历（英文 PDF，在新标签页中打开）"
+          >
+            简历
+            <span
+              class="nav-resume-arrow"
+              aria-hidden="true"
+            >↗</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="about.html">关于</a>
+        </li>
+
+      </ul>
+
+      <!-- Always Visible Icons -->
+      <div class="icons">
+
+        <!-- LinkedIn -->
+        <a
+          href="https://www.linkedin.com/in/siyu-liu-9b2a43270/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-social-linkedin"
+          aria-label="访问 LinkedIn 主页（在新标签页中打开）"
+        >
+          <svg
+            class="nav-linkedin-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="M6 3C4.355 3 3 4.355 3 6v12c0 1.645 1.355 3 3 3h12c1.645 0 3-1.355 3-3V6c0-1.645-1.355-3-3-3H6zm0 2h12c.565 0 1 .435 1 1v12c0 .565-.435 1-1 1H6c-.565 0-1-.435-1-1V6c0-.565.435-1 1-1zm2.186 1.785C7.445 6.785 7 7.229 7 7.818c0 .593.444 1.039 1.109 1.039.741 0 1.182-.446 1.182-1.039 0-.588-.44-1.033-1.105-1.033zM7.063 9.963V16h2.173V9.963h-2.173zm3.97 0V16h2.174v-3.303c0-.979.701-1.123.912-1.123s.774.211.774 1.123V16H17v-3.303c0-1.891-.845-2.734-1.896-2.734-1.051 0-1.614.35-1.897.844v-.844h-2.174z"></path>
+          </svg>
+        </a>
+
+        <!-- Language / Globe -->
+        <div class="language-dropdown">
+          <button
+            type="button"
+            class="language-toggle"
+            aria-label="语言，当前为中文"
+            aria-expanded="false"
+            aria-controls="language-options"
+          >
+          <svg
+            class="globe-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"></path>
+            <path d="M12 2a15.3 15.3 0 0 0-4 10 15.3 15.3 0 0 0 4 10"></path>
+          </svg>
+          </button>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <button
+          type="button"
+          class="hamburger"
+          aria-label="菜单"
+          aria-expanded="false"
+          aria-controls="primary-menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+      </div>
+    </div>
+
+  </nav>
+</header>
+
+
+  <!-- Back Arrow -->
+  <a
+    href="index.html#creative-tech"
+    class="case-sidebar-back"
+    aria-label="返回创意技术项目"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      width="30"
+      height="30"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M19 12H5"></path>
+      <path d="m12 19-7-7 7-7"></path>
+    </svg>
+  </a>
+
+
+
+  <!-- ==================== PROJECT ==================== -->
+
+  <main id="main-content" tabindex="-1" class="media-page">
+
+
+    <!-- ==================== HERO ==================== -->
+
+    <section class="media-hero">
+
+      <div class="media-container">
+
+        <p class="media-eyebrow">
+          沉浸式体验 · UNITY VR
+        </p>
+
+        <h1 class="media-title">
+          ExplorEAR
+        </h1>
+
+        <p class="media-subtitle">
+          ExplorEAR 以感官叙事重新想象<span class="zh-phrase">人体结构，</span>将源于自然的生物隐喻融入梦境般的<span class="zh-phrase">景观，</span>把微观构造放大为宏大的世界，让人以全新的方式感受自己的身体。
+        </p>
+
+        <div class="media-hero-image">
+
+          <img
+            src="../assets/vr/ear/explorear1.webp"
+            alt="ExplorEAR 沉浸式场景"
+    width="1898"
+    height="987"
+  >
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==================== CURIOSITY / INITIAL CONCEPT ==================== -->
+
+    <section class="media-section">
+
+      <div class="media-container">
+
+        <div class="media-two-column">
+
+          <div class="media-text-block">
+
+            <h2 class="media-heading">
+              缘起
+            </h2>
+
+            <p>
+              我发现，包括我自己在内，大多数人每天都戴着耳机，却并不真正了解耳朵的内部构造与运作方式，也不清楚长时间聆听可能对听力造成的影响。
+            </p>
+
+          </div>
+
+
+          <div class="media-text-block">
+
+            <h2 class="media-heading">
+              最初构想
+            </h2>
+
+            <p>最初，我想打造一个健康教育类体验，让用户通过互动导航与说明弹窗，探索耳朵的结构与功能。</p>
+        
+          </div>
+
+        </div>
+
+
+        <!-- ==================== EARLY EXPLORATIONS ==================== -->
+
+        <div class="media-subsection">
+
+          <h2 class="media-heading">
+            早期探索
+          </h2>
+
+          <p>
+            以下是我绘制的概念插画。不过，测试暴露出两个主要问题：
+          </p>
+
+          <ol class="media-findings">
+
+            <li>
+              “解剖画面在 VR 中显得过于临床，甚至<span class="zh-phrase">有些诡异。”</span>
+            </li>
+
+            <li>
+              “‘教育’的定位带来的是压力，而不是<span class="zh-phrase">好奇心。”</span>
+            </li>
+
+          </ol>
+
+          <div class="media-four-images">
+
+            <img
+              src="../assets/vr/ear/process/concept1.webp"
+              alt="ExplorEAR 早期概念插画"
+    width="711"
+    height="453"
+    loading="lazy"
+    decoding="async"
+  >
+
+            <img
+              src="../assets/vr/ear/process/concept2.webp"
+              alt="ExplorEAR 早期概念插画"
+    width="711"
+    height="453"
+    loading="lazy"
+    decoding="async"
+  >
+
+            <img
+              src="../assets/vr/ear/process/concept3.webp"
+              alt="ExplorEAR 早期概念插画"
+    width="711"
+    height="453"
+    loading="lazy"
+    decoding="async"
+  >
+
+            <img
+              src="../assets/vr/ear/process/concept4.webp"
+              alt="ExplorEAR 早期概念插画"
+    width="717"
+    height="456"
+    loading="lazy"
+    decoding="async"
+  >
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==================== CONCEPT ==================== -->
+
+    <section class="media-section">
+
+      <div class="media-container">
+
+        <h2 class="media-heading">
+          概念
+        </h2>
+
+        <div class="media-concept-layout">
+
+          <div class="media-concept-copy">
+
+            <p>
+              <em>Ask the StoryBots</em> 对人体结构的趣味抽象给了我启发。我开始寻找更有诗意的方式来呈现听小骨，把它们看作分叉的树木与自然形态。Tamiko Thiel 的作品进一步影响了我的审美，让我以自然为镜，重新想象身体的微观结构。
+            </p>
+
+          </div>
+
+          <div class="media-concept-images">
+
+            <figure>
+
+              <img
+                src="../assets/vr/ear/process/storybots.webp"
+                alt="Ask the StoryBots 参考画面"
+    width="720"
+    height="309"
+    loading="lazy"
+    decoding="async"
+  >
+
+              <figcaption>
+                Ask the StoryBots
+              </figcaption>
+
+            </figure>
+
+            <figure>
+
+              <img
+                src="../assets/vr/ear/process/tamiko.webp"
+                alt="Tamiko Thiel 作品参考"
+    width="2400"
+    height="1035"
+    loading="lazy"
+    decoding="async"
+  >
+
+              <figcaption>
+                Tamiko Thiel, Sponge Space Trash Takeover
+              </figcaption>
+
+            </figure>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==================== TRANSLATING ANATOMY ==================== -->
+
+    <section class="media-section">
+
+      <div class="media-container">
+
+        <h2 class="media-heading">
+          将人体构造转化为自然景观
+        </h2>
+
+        <p class="media-intro">
+          我将解剖学参考与自然材质相结合，用木质的听小骨与多层 Shader 营造有机质感，再通过调整光照与滤镜，塑造流动而梦幻的氛围，让微观形态化为可以置身其中的沉浸式空间。
+        </p>
+
+        <div class="media-translation-layout">
+
+
+          <!-- Left column -->
+
+          <div class="media-translation-examples">
+
+            <div class="media-example">
+
+              <div class="media-image-pair">
+
+                <img
+                  src="../assets/vr/ear/process/canalref.webp"
+                  alt="耳道参考图"
+    width="446"
+    height="264"
+    loading="lazy"
+    decoding="async"
+  >
+
+                <img
+                  src="../assets/vr/ear/process/canalenv.webp"
+                  alt="耳道场景"
+    width="612"
+    height="360"
+    loading="lazy"
+    decoding="async"
+  >
+
+              </div>
+
+              <p>
+                1. 耳道化作肌理丰富的隧道：皮肤与耳垢变成<span class="zh-phrase">天然洞穴中的岩石。</span>
+              </p>
+
+            </div>
+
+
+            <div class="media-example">
+
+              <div class="media-image-pair">
+
+                <img
+                  src="../assets/vr/ear/process/ossicleref.webp"
+                  alt="听小骨参考图"
+    width="507"
+    height="393"
+    loading="lazy"
+    decoding="async"
+  >
+
+                <img
+                  src="../assets/vr/ear/process/ossicleenv.webp"
+                  alt="听小骨场景"
+    width="582"
+    height="447"
+    loading="lazy"
+    decoding="async"
+  >
+
+              </div>
+
+              <p>
+                2. 听小骨化作分叉的树木，四周流水环绕，暗示耳内积液与<span class="zh-phrase">沉闷的听感。</span>
+              </p>
+
+            </div>
+
+
+            <div class="media-example">
+
+              <div class="media-image-pair">
+
+                <img
+                  src="../assets/vr/ear/process/haircellref.webp"
+                  alt="毛细胞参考图"
+    width="426"
+    height="267"
+    loading="lazy"
+    decoding="async"
+  >
+
+                <img
+                  src="../assets/vr/ear/process/haircellenv.webp"
+                  alt="毛细胞场景"
+    width="761"
+    height="471"
+    loading="lazy"
+    decoding="async"
+  >
+
+              </div>
+
+              <p>
+                3. 毛细胞如草叶般在淋巴液中飘荡，唤起听觉深处安静的律动。
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <!-- Right column -->
+
+          <div class="media-unity">
+
+
+            <img
+              src="../assets/vr/ear/process/unityscene1.webp"
+              alt="ExplorEAR 的 Unity 场景搭建"
+    width="2056"
+    height="1040"
+    loading="lazy"
+    decoding="async"
+  >
+
+               <p>
+              自制与选用的素材共同构成隧道般的外耳与中耳；进入内耳，视野豁然开朗，层叠的纹理与空间构图铺展成一片地形。
+            </p>
+
+            <img
+              src="../assets/vr/ear/process/unityscene2.webp"
+              alt="ExplorEAR 的 Unity 场景全貌"
+    width="2055"
+    height="952"
+    loading="lazy"
+    decoding="async"
+  >
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==================== KEY PROCESS STAGES ==================== -->
+
+    <section class="media-section">
+
+      <div class="media-container">
+
+        <h2 class="media-heading">
+          创作过程
+        </h2>
+
+        <div class="media-process-grid">
+
+
+          <!-- Objectives -->
+
+          <div class="media-process-item media-objectives">
+
+            <h3>
+              设计目标
+            </h3>
+
+            <ul>
+
+              <li>
+                以自然重新想象人体结构。
+              </li>
+
+              <li>
+                将声音转化为空间感受。
+              </li>
+
+              <li>
+                以具身感知唤起共情。
+              </li>
+
+            </ul>
+<br>
+            <p class="media-question">
+              “沉浸式 VR 如何让人以不同的方式感受<span class="zh-phrase">自己的身体？”</span>
+            </p>
+
+          </div>
+
+
+          <!-- 3D Modeling -->
+
+          <div class="media-process-item">
+
+            <h3>
+              3D 建模与雕刻
+            </h3>
+
+            <p>
+              在 Blender 中制作耳朵与隧道模型，作为场景素材。
+            </p>
+
+            <img
+              src="../assets/vr/ear/process/blender.webp"
+              alt="在 Blender 中雕刻"
+    width="1796"
+    height="734"
+    loading="lazy"
+    decoding="async"
+  >
+
+          </div>
+
+
+          <!-- Teleportation -->
+
+          <div class="media-process-item">
+
+            <h3>
+              交互编程：传送
+            </h3>
+
+            <p>
+              隐藏的传送触发点，引导玩家自然地穿行于场景之间。
+            </p>
+
+            <img
+              src="../assets/vr/ear/process/teleportation.webp"
+              alt="传送交互与代码"
+    width="1835"
+    height="714"
+    loading="lazy"
+    decoding="async"
+  >
+
+          </div>
+
+
+          <!-- Popup UI -->
+
+          <div class="media-process-item">
+
+            <h3>
+              交互编程：弹出式 UI
+            </h3>
+
+            <p>
+              靠近时触发碎片状的 UI 提示，唤起无意识聆听的状态。
+            </p>
+
+            <img
+              src="../assets/vr/ear/process/popupui.webp"
+              alt="弹出式 UI 与交互代码"
+    width="1982"
+    height="758"
+    loading="lazy"
+    decoding="async"
+  >
+
+          </div>
+
+
+          <!-- Sound -->
+
+          <div class="media-process-item">
+
+            <h3>
+              声音设计
+            </h3>
+
+            <p>
+              在 Audacity 中叠加的音频缓缓失真，映射听觉的疲惫。
+            </p>
+
+            <img
+              src="../assets/vr/ear/process/sound.webp"
+              alt="在 Audacity 中剪辑声音"
+    width="1451"
+    height="689"
+    loading="lazy"
+    decoding="async"
+  >
+
+          </div>
+
+
+          <!-- Testing -->
+
+          <div class="media-process-item">
+
+            <h3>
+              迭代与测试
+            </h3>
+
+            <p>
+              借助头显与投影，测试空间舒适度与体验节奏。
+            </p>
+
+            <img
+              src="../assets/vr/ear/process/testing.webp"
+              alt="ExplorEAR 头显与投影测试"
+    width="1456"
+    height="676"
+    loading="lazy"
+    decoding="async"
+  >
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==================== FINAL EXPERIENCE ==================== -->
+
+    <section class="media-section">
+
+      <div class="media-container">
+
+        <h2 class="media-heading">
+          最终体验
+        </h2>
+
+
+        <!-- Outer Ear -->
+
+        <div class="media-outer-ear">
+
+          <p>
+            <strong>外耳：</strong>布满矿物状岩层（耳垢）的岩石隧道。
+          </p>
+
+          <div class="media-outer-images">
+
+            <img
+              src="../assets/vr/ear/1.webp"
+              alt="ExplorEAR 外耳场景"
+    width="2236"
+    height="1204"
+    loading="lazy"
+    decoding="async"
+  >
+
+            <img
+              src="../assets/vr/ear/2.webp"
+              alt="ExplorEAR 外耳场景"
+    width="2233"
+    height="1204"
+    loading="lazy"
+    decoding="async"
+  >
+
+          </div>
+
+        </div>
+
+
+        <!-- Middle Ear + Inner Ear -->
+
+        <div class="media-final-grid">
+
+          <div class="media-final-item">
+
+            <p>
+              <strong>中耳：</strong>由树桩（听小骨）搭成的木桥。
+            </p>
+
+            <img
+              src="../assets/vr/ear/4.webp"
+              alt="ExplorEAR 中耳场景"
+    width="2230"
+    height="1185"
+    loading="lazy"
+    decoding="async"
+  >
+
+          </div>
+
+
+          <div class="media-final-item">
+
+            <p>
+              <strong>内耳：</strong>花草（毛细胞）轻轻摇曳的原野。
+            </p>
+
+            <img
+              src="../assets/vr/ear/5.webp"
+              alt="ExplorEAR 内耳场景"
+    width="2230"
+    height="1213"
+    loading="lazy"
+    decoding="async"
+  >
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==================== REFLECTION ==================== -->
+
+    <section class="media-section">
+
+      <div class="media-container">
+
+        <h2 class="media-heading">
+          创作反思
+        </h2>
+
+        <p class="media-reflection">
+          <em>ExplorEAR</em> 以感官叙事重新想象人体结构，将生物隐喻与梦境般的景观相融合，让微观世界以宏大的尺度展开，也让人以全新的方式感受自己的身体。我从中学到，共情未必来自信息，更来自体验。当教育变成一种玩，觉察便化为连接。
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==================== BACK TO TOP ==================== -->
+
+    <button
+    type="button"
+    class="scrolltop-container"
+    id="scrollTopArrow"
+  >
+
+      <img
+        src="../assets/scrolldown.png"
+        alt="回到顶部"
+        class="scrolltop"
+    width="512"
+    height="512"
+    loading="lazy"
+    decoding="async"
+  >
+
+    </button>
+
+  </main>
+
+
+  <!-- ==================== FOOTER ==================== -->
+
+  <footer class="footer">
+
+    <p>
+      © 2026 Siyu Liu |
+
+      <a
+        href="https://www.linkedin.com/in/siyu-liu-9b2a43270/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        LinkedIn
+      </a>
+
+      |
+
+      <a href="mailto:lsy20041203@gmail.com">
+        邮箱
+      </a>
+    </p>
+
+  </footer>
+
+  <script src="../script.js"></script>
+
+</body>
+</html>
