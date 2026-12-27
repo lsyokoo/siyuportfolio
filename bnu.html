@@ -33,6 +33,53 @@
   <!-- Case Study Styles -->
   <link rel="stylesheet" href="casestudy.css">
 
+  <!-- Before / After navigation comparison, used only on this page -->
+  <style>
+    /* Solution videos without the padded card */
+    .case-process-media .case-figure video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .nav-compare .case-zoomable { display: block; width: 100%; }
+
+    .nav-compare .case-zoomable img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .nav-compare .case-zoomable + .case-zoomable { margin-top: 8px; }
+
+    .nav-compare-label {
+      margin: 0 0 8px;
+      font-size: var(--fs-small);
+      line-height: 1.5;
+      text-align: left;
+      color: var(--text-secondary);
+    }
+
+    .nav-compare-label strong {
+      margin-right: 6px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .nav-compare-label.is-after,
+    .nav-compare-label.is-next { margin-top: 24px; }
+
+    .nav-compare-label.is-after strong { color: var(--accent-burgundy); }
+
+    /* Phones: keep the bars readable and swipe sideways to see the rest */
+    @media (max-width: 600px) {
+      .nav-compare { padding-right: 0; }
+      .nav-compare-scroll { overflow-x: auto; }
+      .nav-compare .case-zoomable { width: 680px; }
+      .nav-compare-label { position: sticky; left: 0; width: max-content; max-width: 100%; padding-right: 12px; box-sizing: border-box; }
+    }
+  </style>
+
    <link rel="icon" type="image/png" href="assets/avatar-160.png">
    
 </head>
@@ -218,47 +265,65 @@
     <section class="case-hero">
 
       <div class="case-container">
-        <p class="case-eyebrow">
-          Project Overview
+        <p class="case-eyebrow case-eyebrow--merienda">
+          BNU Corporation Internship
         </p>
 
-        <h1 class="case-title">
-          Building a Multilingual Web System for BNU
+        <h1 class="case-title case-title--refined">
+          Bringing BNU's Brand to Life Across 4 Languages
         </h1>
 
         <p class="case-subtitle">
-          A custom multilingual system with clearer navigation, responsive layouts, and a brand-focused landing page.
+         A motion-led brand experience with intuitive navigation and responsive layouts.
         </p>
 
         <!-- IMPACT / OUTCOME → TIMELINE → ROLE → DOMAIN -->
         <dl class="case-overview-meta">
           <div class="case-overview-item case-overview-impact">
             <dt class="case-overview-label">Impact</dt>
-            <dd class="case-overview-value">Reduced menu complexity by <span class="em-metric">50%</span> and mobile layout issues by <span class="em-metric">40%</span> across 4 localized experiences.</dd>
+            <dd class="case-overview-value"><span class="em-metric">-50%</span> menu complexity, <span class="em-metric">-40%</span> mobile layout issues across <span class="em-metric">4</span> localized experiences.</dd>
           </div>
           <div class="case-overview-item">
             <dt class="case-overview-label">Timeline</dt>
-            <dd class="case-overview-value">May 2024 – Aug 2024</dd>
+            <dd class="case-overview-value">May 2024 - Aug 2024</dd>
           </div>
           <div class="case-overview-item">
-            <dt class="case-overview-label">Role</dt>
-            <dd class="case-overview-value">Product &amp; Visual Design Intern</dd>
+            <dt class="case-overview-label">Role & Scope</dt>
+            <dd class="case-overview-value">UX/UI · Motion Design · HTML/CSS</dd>
           </div>
           <div class="case-overview-item">
             <dt class="case-overview-label">Domain</dt>
-            <dd class="case-overview-value">Responsive Web · Localization</dd>
+            <dd class="case-overview-value">Health · Localization · International Expansion</dd>
           </div>
         </dl>
 
-        <!-- HERO IMAGE -->
-        <div class="case-hero-media">
+        <!-- HERO VIDEO: the original image is the poster and the fallback -->
+        <div class="case-hero-media case-media">
 
-          <img
-            src="assets/uiux/bnu1-full.webp"
-            alt="BNU multilingual web experience"
-    width="2400"
-    height="1305"
-  >
+          <button
+            type="button"
+            class="case-zoomable case-replay"
+            aria-label="Replay the BNU opening animation: a shooting star becomes a crescent moon that completes the BNU logo above buttons for English, Korean, Japanese, and Chinese"
+          >
+            <video
+              data-ambient
+              data-stop-at="2.7"
+              muted
+              playsinline
+              preload="none"
+              width="2400"
+              height="1305"
+              poster="assets/uiux/bnu1-full.webp"
+            >
+              <source src="assets/visual/bnu-web.mp4" type="video/mp4">
+              <img
+                src="assets/uiux/bnu1-full.webp"
+                alt="BNU multilingual web experience"
+                width="2400"
+                height="1305"
+              >
+            </video>
+          </button>
 
         </div>
 
@@ -272,272 +337,256 @@
 
     <section class="case-section">
       <div class="case-container">
-        <h2 class="case-section-title">
+        <h2 class="case-section-title case-section-title--eyebrow">
           Context
         </h2>
-        <p class="case-section-intro">
-          Expanding BNU's website to 4 languages exposed <span class="em-accent">CMS constraints</span>, creating complex navigation and mobile usability issues.
-        </p>
-        <div class="case-meta-item case-context-meta">
-          <span class="case-meta-label">Company:</span>
-          <span class="case-meta-value">BNU Corporation</span>
-        </div>
-      </div>
-    </section>
+        <p class="case-section-subtitle case-section-subtitle--body">
+BNU, a women's health company, needed a multilingual website to expand into U.S. and Asian markets. During my internship, I:
+       
+<ul class="case-contribution-list">
+  <li>
+    Designed the landing page <span class="case-highlight-dark">UI</span> and branded opening <span class="case-highlight-dark">animation</span>.
+  </li>
 
+  <li>
+    Restructured the <span class="case-highlight-dark">information architecture</span> and <span class="case-highlight-dark">custom-coded</span> multilingual navigation.
+  </li>
 
-    <!-- ===================================================
-         MY CONTRIBUTION
-    ==================================================== -->
+  <li>
+    Refined <span class="case-highlight-dark">responsive layouts</span> and <span class="case-highlight-dark">localized</span> the Chinese website.
+  </li>
+</ul>
 
-    <section class="case-section">
-      <div class="case-container">
-        <h2 class="case-section-title">
-          My Contribution
-        </h2>
-        <ul class="case-list case-contribution-list">
-          <li>
-            <strong>Designed multilingual navigation</strong> and a brand-focused landing page with a custom opening animation.
-          </li>
-          <li>
-            <strong>Improved responsive layouts</strong> across desktop and mobile within CMS constraints.
-          </li>
-          <li>
-            <strong>Localized the Chinese site</strong>, adapting content and typography to preserve readability.
-          </li>
-        </ul>
       </div>
     </section>
 
 
 
 
-    <!-- ===================================================
-         CHALLENGE
-    ==================================================== -->
+   <!-- ===================================================
+     CHALLENGE
+==================================================== -->
 
-    <section class="case-section">
+<section class="case-section">
+  <div class="case-container">
 
-      <div class="case-container">
+    <h2 class="case-section-title case-section-title--eyebrow">
+      Challenge
+    </h2>
 
-        <h2 class="case-section-title">
-          Challenge
-        </h2>
+   <div class="case-showcase case-process-row case-media-row">
 
+  <div class="case-process-text">
+    <p>
+      Within CMS, automated translation
+      <span class="case-highlight-dark">increased costs</span>
+      and limited content control.
+    </p>
 
-        <div class="case-split">
+   <p style="margin-top: 16px;">
+  Localized pages <span class="case-highlight-dark">cluttered navigation</span>,
+  while layouts <span class="case-highlight-dark">lacked responsiveness</span>.
+</p>
 
-          <div class="case-split-text">
+  </div>
 
-            <p class="case-emphasis">
-              To support BNU's U.S. and Asian audiences with a multilingual system, I identified three challenges:
-            </p>
-
-            <ul class="case-list">
-
-              <li>
-                Automated translation added costs and limited content control
-              </li>
-
-              <li>
-                Localized pages overcrowded the navigation bar
-              </li>
-
-              <li>
-                Existing layouts did not adapt well across devices
-              </li>
-
-            </ul>
-
-          </div>
-
-
-          <div class="case-split-media">
-
+      <div class="case-process-media case-media">
+        <figure class="case-figure case-figure-card">
+          <button
+            type="button"
+            class="case-zoomable"
+            data-lightbox
+            aria-label="View larger: BNU multilingual website challenges"
+          >
             <img
               src="assets/uiux/bnu/bnuchallenge.webp"
               alt="BNU multilingual website challenges"
-    width="2358"
-    height="942"
-    loading="lazy"
-    decoding="async"
-  >
-
-          </div>
-
-        </div>
-
-
-        <!-- CUSTOMER / BUSINESS NEED -->
-
-        <div class="case-card-grid case-card-grid-2">
-
-          <div class="case-info-card">
-
-            <p>
-              <strong>CUSTOMER NEED</strong>
-            </p>
-
-            <p>
-              Navigate a clear and trustworthy experience in their preferred language across devices.
-            </p>
-
-          </div>
-
-
-          <div class="case-info-card">
-
-            <p>
-              <strong>BUSINESS NEED</strong>
-            </p>
-
-            <p>
-              Support four localized experiences while maintaining content control, manageable costs, and brand consistency.
-            </p>
-
-          </div>
-
-        </div>
-
+              width="2358"
+              height="942"
+              loading="lazy"
+              decoding="async"
+            >
+          </button>
+        </figure>
       </div>
 
-    </section>
+    </div>
+
+  </div>
+</section>
 
 
     <!-- ===================================================
-         FINAL DESIGN
+         Solution
     ==================================================== -->
 
     <section class="case-section">
 
       <div class="case-container">
 
-        <h2 class="case-section-title">
-          Final Design
+        <h2 class="case-section-title case-section-title--eyebrow">
+          Solution
         </h2>
 
 
-        <!-- 01 MULTILINGUAL SYSTEM -->
+        <!-- 01 MOTION -->
 
-        <div class="case-solution-row">
+        <div class="case-showcase case-process-row case-media-row">
 
-          <div class="case-solution-text">
-
-            <p class="case-solution-number">
-              01
-            </p>
-
-            <h3>
-              Multilingual System
-            </h3>
-
-            <p>
-              Created a landing page and clear navigation for each language, with a custom opening animation to strengthen BNU's brand identity.
-            </p>
-
+          <div class="case-process-text">
+            <h3>Brand in Motion</h3>
+            <p>Designed the <span class="case-highlight-dark">landing page UI</span> and created a <span class="case-highlight-dark">custom opening animation</span> in After Effects to establish BNU's visual identity.</p>
           </div>
 
-
-          
-<div class="case-solution-media">
-  <video
-    controls
-    data-autoplay
-    muted
-    loop
-    playsinline
-    preload="metadata"
-    style="width: 100%; height: auto; display: block;"
-              poster="assets/uiux/bnu/landing-poster.jpg"
-            >
-    <source
-      src="assets/uiux/bnu/landing-web.mp4"
-      type="video/mp4"
-    >
-    Your browser does not support HTML5 video.
-  </video>
-</div>
-
-        </div>
-
-
-        <!-- 02 RESPONSIVE EXPERIENCE -->
-
-        <div class="case-solution-row">
-
-          <div class="case-solution-text">
-
-            <p class="case-solution-number">
-              02
-            </p>
-
-            <h3>
-              Responsive Experience
-            </h3>
-
-            <p>
-              Improved hierarchy, layouts, and responsive behavior across the website for a clearer, more consistent experience on desktop and mobile.
-            </p>
-
-          </div>
-
-
-          <div class="case-solution-media">
-
-            <img
-              src="assets/uiux/bnu/responsive.webp"
-              alt="BNU responsive desktop and mobile experience"
-    width="2400"
-    height="1043"
-    loading="lazy"
-    decoding="async"
-  >
-
+          <div class="case-process-media case-media">
+            <figure class="case-figure">
+              <video
+                controls
+                data-autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                width="1920"
+                height="1018"
+                poster="assets/uiux/bnu/landing-poster.jpg"
+                aria-label="BNU opening, no sound: a crescent moon completes the BNU logo above four language buttons, then the English homepage opens"
+              >
+                <source src="assets/uiux/bnu/landing-web.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+            </figure>
           </div>
 
         </div>
 
 
-        <!-- 03 LOCALIZATION -->
+        <!-- 02 NAVIGATION -->
 
-        <div class="case-solution-row">
+        <div class="case-showcase case-process-row case-media-row">
 
-          <div class="case-solution-text">
+<div class="case-process-text">
+  <h3>Multilingual Navigation</h3>
+<p>
+  Restructured the <span class="case-highlight-dark">IA</span>,
+  built localized menus with custom
+  <span class="case-highlight-dark"> HTML/CSS</span>,
+  and created handoff documentation.
+</p>
+</div>
 
-            <p class="case-solution-number">
-              03
-            </p>
 
-            <h3>
-              Localization
-            </h3>
+          <div class="case-process-media case-media">
+            <figure class="case-figure case-figure-card nav-compare">
+           
+              <div class="nav-compare-scroll">
+              <p class="nav-compare-label"><strong>Before</strong></p>
+              <button
+                type="button"
+                class="case-zoomable"
+                data-lightbox
+                aria-label="View larger: original BNU navigation bar"
+              >
+                <img
+                  src="assets/uiux/bnu/nav-before.jpg"
+                  alt="Original navigation bar with English, Korean, Chinese, and Japanese links crowded into one row"
+                  width="2321"
+                  height="219"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </button>
 
-            <p>
-              Localized the Chinese site by adapting content and typography to preserve readability and visual consistency.
-            </p>
+              <p class="nav-compare-label is-after"><strong>After</strong> One language at a time</p>
+            
+              </button>
 
+              <button
+                type="button"
+                class="case-zoomable"
+                data-lightbox
+                aria-label="View larger: redesigned Korean navigation bar"
+              >
+                <img
+                  src="assets/uiux/bnu/nav-after-korean.jpg"
+                  alt="Korean navigation bar with four page links and a Languages button"
+                  width="2400"
+                  height="249"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </button>
+
+             
+              </div>
+            </figure>
           </div>
 
+        </div>
 
-          
-<div class="case-solution-media">
-  <video
-    controls
-    data-autoplay
-    muted
-    loop
-    playsinline
-    preload="metadata"
-    style="width: 100%; height: auto; display: block;"
-              poster="assets/uiux/bnu/chinesenav-poster.jpg"
-            >
-    <source
-      src="assets/uiux/bnu/chinesenav-web.mp4"
-      type="video/mp4"
-    >
-    Your browser does not support HTML5 video.
-  </video>
-</div>
+
+        <!-- 03 RESPONSIVE -->
+
+        <div class="case-showcase case-process-row case-media-row">
+
+          <div class="case-process-text">
+            <h3>Responsive Experience</h3>
+            <p>Refined <span class="case-highlight-dark">visual hierarchy</span> and <span class="case-highlight-dark">responsive layouts</span> for a consistent experience across devices.</p>
+          </div>
+
+          <div class="case-process-media case-media">
+            <figure class="case-figure case-figure-card">
+              <button
+                type="button"
+                class="case-zoomable"
+                data-lightbox
+                aria-label="View larger: BNU responsive desktop and mobile experience"
+              >
+                <img
+                  src="assets/uiux/bnu/responsive.webp"
+                  alt="BNU responsive desktop and mobile experience"
+                  width="2400"
+                  height="1043"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </button>
+            </figure>
+          </div>
+
+        </div>
+
+
+        <!-- 04 LOCALIZATION -->
+
+        <div class="case-showcase case-process-row case-media-row">
+
+          <div class="case-process-text">
+            <h3>Beyond Translation</h3>
+            <p>
+              Adapted Chinese content and created <span class="case-highlight-dark">typographic assets</span> to maintain <span class="case-highlight-dark">readability</span> and brand consistency.
+            </p>
+          </div>
+
+          <div class="case-process-media case-media">
+            <figure class="case-figure">
+              <video
+                controls
+                data-autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                width="1920"
+                height="1018"
+                poster="assets/uiux/bnu/chinesenav-poster.jpg"
+                aria-label="BNU Chinese site, no sound: moving from the homepage to the About page and scrolling through the brand story"
+              >
+                <source src="assets/uiux/bnu/chinesenav-web.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+            </figure>
+          </div>
 
         </div>
 
@@ -550,17 +599,17 @@
          IMPACT
     ==================================================== -->
 
-    <section class="case-section case-impact">
+    <section class="case-section case-impact case-impact--soft">
 
       <div class="case-container">
 
-        <h2 class="case-section-title">
+        <h2 class="case-section-title case-section-title--eyebrow">
           Impact
         </h2>
 
 
-        <p class="case-impact-note">
-          The final system improved navigation and mobile usability while supporting four localized experiences.
+        <p class="case-section-subtitle">
+Clearer navigation, easier language switching, and a better mobile experience.
         </p>
 
 
@@ -577,7 +626,7 @@
               </strong>
 
               <span>
-                ↓ Menu Complexity
+                Menu Complexity
               </span>
 
             </div>
@@ -590,7 +639,7 @@
               </strong>
 
               <span>
-                ↓ Mobile Layout Issues
+                Mobile Layout Issues
               </span>
 
             </div>
@@ -620,7 +669,7 @@
           <blockquote class="case-quote">
 
             <p>
-              “I enjoyed working with Siyu. She communicated quickly, took ownership of her work, and proactively found solutions.”
+              “I enjoyed working with Siyu. She communicated quickly, took ownership of her work, and was resourceful in finding solutions.”
             </p>
 
             <cite>
@@ -633,11 +682,11 @@
           <blockquote class="case-quote case-quote-right">
 
             <p>
-              “It's much clearer on my phone now, and I can switch to my preferred language right away. I like the opening animation too!”
+              “I love the opening animation! It's much clearer on my phone now, and I can switch to my preferred language right away.”
             </p>
 
             <cite>
-              — BNU Target User
+              — BNU Customer
             </cite>
 
           </blockquote>
@@ -649,43 +698,51 @@
     </section>
 
 
-    <!-- ===================================================
-         REFLECTION
-    ==================================================== -->
+  <!-- ===================================================
+     REFLECTION
+==================================================== -->
 
-    <section class="case-section">
+<section class="case-section">
 
-      <div class="case-container">
+  <div class="case-container">
 
-        <h2 class="case-section-title">
-          Reflection
-        </h2>
+    <h2 class="case-section-title case-section-title--eyebrow">
+      Reflection
+    </h2>
 
+    <div class="case-subsection">
 
-        <div class="case-reflection-block">
+      <div class="case-card-grid">
 
-          <div>
+        <div class="case-info-card">
 
-            <ul>
+          <h3>Resourcefulness in Design</h3>
 
-              <li>
-                Designing within CMS constraints taught me to <strong>balance user experience, technical feasibility, and business needs</strong>.
-              </li>
+     <p>
+  I learned to <span class="case-highlight-dark">question platform limitations</span>
+  and research technical workarounds before compromising my design.
+</p>
+        </div>
 
-              <li>
-                <span class="em-accent">Localization goes beyond translation.</span> Navigation, responsive behavior, content, and visual consistency all need to work together.
-              </li>
+        <div class="case-info-card">
 
-            </ul>
+          <h3>Designing for Continuity</h3>
 
-          </div>
+          <p>
+            I learned the value of
+            <span class="case-highlight-dark">timely communication and clear documentation</span>
+            in helping others maintain and build upon my work.
+          </p>
 
         </div>
 
       </div>
 
-    </section>
+    </div>
 
+  </div>
+
+</section>
 
 <!-- ===================================================
      MORE PROJECTS
@@ -715,15 +772,27 @@
         aria-label="View YNYG Post-Purchase case study"
       >
 
-        <div class="case-more-image">
-          <img
-            src="assets/uiux/abg/web1.webp"
-            alt="YNYG post-purchase experience preview"
-            width="1278"
-            height="695"
-            loading="lazy"
-            decoding="async"
+        <div class="case-more-image case-more-image--full">
+          <video
+            data-ambient
+            muted
+            loop
+            playsinline
+            preload="none"
+            width="1760"
+            height="960"
+            poster="assets/uiux/abg/web1.webp"
           >
+            <source src="assets/uiux/abg/thumbnail.mp4" type="video/mp4">
+            <img
+              src="assets/uiux/abg/web1.webp"
+              alt="YNYG post-purchase experience preview"
+              width="1278"
+              height="695"
+              loading="lazy"
+              decoding="async"
+            >
+          </video>
         </div>
 
         <div class="case-more-content">
@@ -752,9 +821,9 @@
         aria-label="ByteDance Dreamina AI case study coming soon"
       >
 
-        <div class="case-more-image">
+        <div class="case-more-image case-more-image--full">
           <img
-            src="assets/bytedance.webp"
+            src="assets/bytedance thumbnail.png"
             alt="ByteDance Dreamina AI interactive experience preview"
             width="1280"
             height="720"
@@ -770,7 +839,7 @@
           </h3>
 
           <div class="project-pill-row case-more-tags">
-            <span class="project-context">ByteDance</span>
+            <span class="project-context">Creator Tools</span>
             <span class="project-tag">Agentic AI</span>
             <span class="project-tag">Multimodal UX</span>
           </div>
@@ -847,6 +916,7 @@
 
   <script src="script.js"></script>
     <script src="project-cursor.js"></script>
+  <script src="casestudy-lightbox.js"></script>
 
 </body>
 </html>

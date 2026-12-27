@@ -10,30 +10,53 @@ const siteRoot = new URL(".", document.currentScript.src).href;
 // Pages that exist in every language: /page.html, /zh/page.html, /ja/page.html.
 const translatedPages = ["index.html", "about.html", "craft.html", "remake.html"];
 
-// Language folder ("", "zh/" or "ja/") of the last page seen that exists in every language.
-const LANGUAGE_KEY = "site-language";
+// Language folder ("", "zh/" or "ja/") the visitor is browsing from, kept for this tab only
+// so an earlier visit never affects a later one.
+const ORIGIN_KEY = "origin-language";
 
-function savedLanguageFolder() {
+function readOrigin() {
   try {
-    const folder = localStorage.getItem(LANGUAGE_KEY);
+    const folder = sessionStorage.getItem(ORIGIN_KEY);
     return ["zh/", "ja/"].includes(folder) ? folder : "";
   } catch (error) {
     return "";      // storage unavailable: English
   }
 }
 
+function saveOrigin(folder) {
+  try {
+    sessionStorage.setItem(ORIGIN_KEY, folder);
+  } catch (error) { /* storage unavailable */ }
+}
+
+// Splits an address on this site into its language folder and page; null for other sites.
+function parseSiteUrl(url) {
+  const address = url.split(/[?#]/)[0];
+  if (!address.startsWith(siteRoot)) return null;
+
+  const [, folder = "", page] = address.slice(siteRoot.length).match(/^((?:zh|ja)\/)?(.*)$/);
+  return { folder, page, translated: page === "" || translatedPages.includes(page) };
+}
+
+// Homepage language a case study's back arrow returns to.
+function caseStudyOrigin() {
+  const from = parseSiteUrl(document.referrer);
+  let folder = "";                                  // direct visit or another site: English
+
+  if (from && (from.folder || from.translated)) {
+    folder = from.folder;                           // came from a page in a known language
+  } else if (from || window.location.protocol === "file:") {
+    folder = readOrigin();                          // came through another case study, or a
+  }                                                 // local file, which has no referrer
+
+  saveOrigin(folder);
+  return folder;
+}
+
 // pageshow also fires when the browser's Back button restores a page.
 window.addEventListener("pageshow", function () {
-  const [, folder, page] = window.location.href
-    .split(/[?#]/)[0]
-    .slice(siteRoot.length - 1)
-    .match(/^\/((?:zh|ja)\/)?(.*)$/) || [];
-
-  if (page !== "" && !translatedPages.includes(page)) return;
-
-  try {
-    localStorage.setItem(LANGUAGE_KEY, folder || "");
-  } catch (error) { /* storage unavailable */ }
+  const here = parseSiteUrl(window.location.href);
+  if (here && here.translated) saveOrigin(here.folder);
 });
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -281,11 +304,64 @@ document.addEventListener("DOMContentLoaded", function () {
         { threshold: 0.35 }
       );
 
+      /* data-autoplay="solo": only one of these plays at a time, the one most
+         in view, or the one the viewer started while it stays on screen. */
+      const soloVideos = [];
+      const soloRatio = new Map();
+      let soloChosen = null;
+
+      const soloUpdate = function () {
+        let best = soloChosen;
+
+        if (!best || soloRatio.get(best) < 0.35) {
+          soloChosen = null;
+          best = null;
+          soloVideos.forEach(function (video) {
+            const ratio = soloRatio.get(video);
+            if (ratio >= 0.35 && (!best || ratio > soloRatio.get(best))) best = video;
+          });
+        }
+
+        soloVideos.forEach(function (video) {
+          if (video !== best) autoPause(video);
+        });
+
+        if (best && best.paused && !document.hidden) autoPlay(best);
+      };
+
+      const soloObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            soloRatio.set(entry.target, entry.intersectionRatio);
+          });
+          soloUpdate();
+        },
+        { threshold: [0, 0.2, 0.35, 0.5, 0.65, 0.8, 0.95, 1] }
+      );
+
       autoVideos.forEach(function (video) {
-        videoObserver.observe(video);
+        if (video.dataset.autoplay !== "solo") {
+          videoObserver.observe(video);
+          return;
+        }
+
+        soloVideos.push(video);
+        soloRatio.set(video, 0);
+        soloObserver.observe(video);
+
+        // Runs before the listener above clears the autoPlay mark
+        video.addEventListener("play", function () {
+          if (video.dataset.autoPlay === "1") return;
+          soloChosen = video;
+          soloVideos.forEach(function (other) {
+            if (other !== video) autoPause(other);
+          });
+        }, true);
       });
     } else {
-      autoVideos.forEach(autoPlay);
+      autoVideos.forEach(function (video) {
+        if (video.dataset.autoplay !== "solo") autoPlay(video);
+      });
     }
 
     document.addEventListener("visibilitychange", function () {
@@ -302,6 +378,114 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
   }
+
+
+  /* =======================================================
+     AMBIENT VIDEO
+     Short silent animations without native controls. All kinds pause
+     off screen, and with reduced motion the poster image stays.
+     Once (BNU hero): <video data-ambient data-stop-at="2" …>
+       Plays when first on screen, then stays on the frame at
+       data-stop-at (seconds; default: the last frame). Replays when a
+       mouse enters its .case-replay button, or the button is pressed.
+     Repeating (BNU card): <video data-ambient data-hold-for="3" …>
+       Holds the last frame for data-hold-for seconds, then starts
+       again.
+     Seamless (YNYG card): <video data-ambient loop …>
+       Loops natively, with no hold.
+  ======================================================= */
+
+  document.querySelectorAll("video[data-ambient]").forEach(function (video) {
+    const stopAt = parseFloat(video.dataset.stopAt) || Infinity;
+    const button = video.closest(".case-replay");
+    const holdFor = (parseFloat(video.dataset.holdFor) || 0) * 1000;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let onScreen = !("IntersectionObserver" in window);
+    let finished = false;
+    let holdTimer = 0;
+    let frame = 0;
+
+    const canRun = function () {
+      return onScreen && !document.hidden && !reducedMotion.matches;
+    };
+
+    const stop = function () {
+      clearTimeout(holdTimer);
+      holdTimer = 0;
+      cancelAnimationFrame(frame);
+      video.pause();
+    };
+
+    // The last frame stays visible until the first one is ready to show
+    const hold = function () {
+      holdTimer = setTimeout(replay, holdFor);
+    };
+
+    const watch = function () {
+      if (video.currentTime >= stopAt || video.ended) {
+        finished = true;
+        stop();
+        if (holdFor) hold();
+      } else {
+        frame = requestAnimationFrame(watch);
+      }
+    };
+
+    const play = function () {
+      cancelAnimationFrame(frame);
+      video.play().catch(function () {
+        // Autoplay blocked (e.g. low power mode): the poster stays
+        if (video.paused) cancelAnimationFrame(frame);
+      });
+      if (!video.loop) frame = requestAnimationFrame(watch);
+    };
+
+    const update = function () {
+      if (button) button.disabled = reducedMotion.matches;
+
+      if (!canRun()) stop();
+      else if (finished && holdFor && !holdTimer) hold();
+      else if (!finished && video.paused) play();
+    };
+
+    // Ignored while playing, so entering or clicking again never cuts it short
+    const replay = function () {
+      if (!canRun() || !(video.paused || video.ended)) return;
+      clearTimeout(holdTimer);
+      holdTimer = 0;
+      if (finished) video.currentTime = 0;
+      finished = false;
+      play();
+    };
+
+    if (button) {
+      button.addEventListener("click", replay);
+      button.addEventListener("pointerenter", function (event) {
+        if (event.pointerType !== "touch") replay();
+      });
+    }
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        function (entries) {
+          onScreen = entries[entries.length - 1].intersectionRatio >= 0.35;
+          update();
+        },
+        { threshold: 0.35 }
+      ).observe(video);
+    }
+
+    update();
+    document.addEventListener("visibilitychange", update);
+
+    if (reducedMotion.addEventListener) {
+      reducedMotion.addEventListener("change", function () {
+        finished = false;
+        update();
+        if (reducedMotion.matches) video.load(); // back to the poster image
+      });
+    }
+  });
 
 
   /* =======================================================
@@ -371,16 +555,18 @@ document.addEventListener("DOMContentLoaded", function () {
       .pop()
       .toLowerCase();
 
-    // Creative Tech pages exist in English only, so return to the homepage in
-    // whichever language the visitor was last browsing.
+    // Case studies are in English only, so return to the homepage in the language
+    // the visitor came from.
+    const homepage = siteRoot + caseStudyOrigin() + "index.html";
+
     if (["mosquito.html", "explorear.html"].includes(currentPage)) {
-      backLink.href = siteRoot + savedLanguageFolder() + "index.html#creative-tech";
+      backLink.href = homepage + "#creative-tech";
     }
 
     const destination = projectDestinations[currentPage];
 
     if (destination) {
-      backLink.href = "index.html#" + destination.id;
+      backLink.href = homepage + "#" + destination.id;
 
       backLink.setAttribute(
         "aria-label",

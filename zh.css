@@ -5,10 +5,10 @@
 
    Text:    Libre Franklin + Noto Sans SC
             350 running text and homepage statements, 400 small or pale text,
-            500 navigation, filters, hover labels, headings and project titles,
+            500 navigation, filters, headings and project titles,
             600 job and school names, 700 inline labels
    Accents: Merienda + Ma Shan Zheng (400, its only weight), for burgundy
-            and black emphasis
+            and black emphasis and the hover cursor labels
    Latin faces come first, so names and numerals keep their look.
    The weights are loaded by the Google Fonts links in each /zh/ page.
 ========================================================= */
@@ -23,9 +23,7 @@ body,
 #home .hero-subtitle,
 .work-filter,
 .craft-filter,
-.ma-hero-description,
-.project-view-cursor,
-.project-view-cursor.is-coming-soon {
+.ma-hero-description {
   font-family: var(--font-zh-text);
 }
 
@@ -66,9 +64,7 @@ body {
 .project-preview h2,
 .ma-card-title,
 .remake-title,
-.media-title,
-.project-view-cursor,
-.project-view-cursor.is-coming-soon {
+.media-title {
   font-weight: 500;
 }
 
@@ -140,6 +136,29 @@ body {
 /* Starts on the same edge as the lines above it */
 #home .hero-title-highlight {
   margin-left: -0.11em;
+}
+
+/* Hover cursor labels, sized by eye and ink to match the English Merienda ones */
+.project-view-cursor,
+.project-view-cursor.is-coming-soon {
+  font-family: var(--font-zh-accent);
+  font-weight: 400;
+  font-synthesis: none;
+  white-space: nowrap;
+}
+
+.project-view-cursor {
+  padding-bottom: 14px;   /* 12px in style1.css; lifts the label to the optical center */
+
+  font-size: 1.95rem;
+  letter-spacing: -0.06em;
+  text-indent: -0.06em;   /* recenters after the tracking */
+}
+
+.project-view-cursor.is-coming-soon {
+  font-size: 1.32rem;
+  letter-spacing: -0.06em;
+  text-indent: -0.12em;
 }
 
 /* The longest accent still fits the narrowest phones */

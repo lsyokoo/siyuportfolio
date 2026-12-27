@@ -1211,8 +1211,26 @@
   }
 }
 
+/* YNYG Post-Purchase: its animated thumbnail has the card's #F2F2F2 baked in, so the fill
+   stays the same on hover and focus. The focus ring above still applies. */
+#project-ynyg {
+  --card-bg-active: var(--card-bg);
+}
+
+/* Same box as the thumbnail image, without the video shadow and hover lift in style1.css */
+#project-ynyg .project-preview-image video,
+#project-bnu .project-preview-image video {
+  aspect-ratio: 11 / 6;
+  object-fit: cover;
+  object-position: center top;
+  box-shadow: none;
+  transform: none;
+  transition: none;
+}
+
 /* Text for assistive tech only (used for the "Coming soon" status in unfinished cards) */
-.project-grid .visually-hidden {
+.project-grid .visually-hidden,
+.ma-grid .visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;

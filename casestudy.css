@@ -219,6 +219,23 @@
   display: block;
 }
 
+/* A hero video keeps the shape of the 2400 x 1305 image it replaced (BNU) */
+.case-hero-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2400 / 1305;
+  object-fit: cover;
+}
+
+.case-hero-media .case-replay {
+  cursor: pointer;
+}
+
+.case-hero-media .case-replay:disabled {
+  cursor: default;
+}
+
 /* STANDARD SECTIONS */
 
 .case-section {
@@ -456,6 +473,24 @@
   margin-top: 54px;
 }
 
+/* Directly under a section label or headline (Reflection): same two columns
+   and type as Key Opportunities, without the pink panel or dots */
+.case-section-subtitle + .case-subsection,
+.case-section-title + .case-subsection {
+  margin-top: 26px;
+}
+
+.case-section-subtitle + .case-subsection .case-card-grid,
+.case-section-title + .case-subsection .case-card-grid {
+  padding: 0;
+  background: none;
+}
+
+.case-section-subtitle + .case-subsection .case-info-card::before,
+.case-section-title + .case-subsection .case-info-card::before {
+  content: none;
+}
+
 .case-subsection-title {
   margin: 0 0 20px;
   font-size: 1.35rem;
@@ -639,7 +674,8 @@
   border: none;
 }
 
-.case-process-row + .case-process-row {
+.case-process-row + .case-process-row,
+.case-showcase + .case-showcase {
   margin-top: 56px;
 }
 
@@ -843,6 +879,34 @@
 
 .case-quote-right {
   justify-self: end;
+}
+
+/* Opt-in: Impact in the Key Opportunities style (abg.html). Same borderless
+   pink panel; the quotes keep only their side line. */
+.case-impact--soft .case-impact-panel {
+  padding: clamp(28px, 3.5vw, 44px);
+  border: 0;
+  border-radius: 6px;
+}
+
+/* Four columns; each quote and Reflection item spans two. All three rows share the
+   Key Opportunities column gap, and the panel's padding is equal on both sides, so
+   the right half starts on the same vertical line in every row. */
+.case-impact--soft .case-impact-grid,
+.case-impact--soft .case-impact-quotes {
+  column-gap: clamp(28px, 4vw, 56px);
+}
+
+.case-impact--soft .case-quote {
+  justify-self: start;
+  padding: 0 0 0 22px;          /* only the gap between the side line and the text */
+  background: none;
+}
+
+@media (max-width: 600px) {
+  .case-impact--soft .case-impact-panel {
+    padding: 28px 22px;
+  }
 }
 
 /* REFLECTION */
@@ -1718,6 +1782,12 @@ body:has(.case-sidebar) .case-section {
     box-shadow: 0 12px 26px rgba(0, 0, 0, 0.09);
   }
 
+  /* Not a link yet, so no lift */
+  .case-more-card.case-more-inert:hover {
+    transform: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  }
+
 }
 
 
@@ -1740,7 +1810,8 @@ body:has(.case-sidebar) .case-section {
   background: #F6F4F2;
 }
 
-.case-more-image img {
+.case-more-image img,
+.case-more-image video {
   display: block;
 
   width: 100%;
@@ -1761,6 +1832,16 @@ body:has(.case-sidebar) .case-section {
   transition: none;
 }
 
+
+/* Shows the whole preview; the fill matches the video's own grey */
+.case-more-image--full {
+  background: #F4F4F4;
+}
+
+.case-more-image--full img,
+.case-more-image--full video {
+  object-fit: contain;
+}
 
 /* Do not zoom image independently */
 
@@ -2186,7 +2267,7 @@ body:has(.case-sidebar) .case-section {
    section H2s):
      <p class="case-eyebrow case-eyebrow--merienda">
      <h1 class="case-title case-title--refined">
-   Currently used on abg.html only.
+   Currently used on abg.html and bnu.html.
 ========================================================= */
 
 /* Eyebrow + section H2s share one rule so they stay identical.
@@ -2252,6 +2333,13 @@ body:has(.case-sidebar) .case-section {
   color: var(--text-primary);
 }
 
+/* Opt-in: intro set as standard body text at every breakpoint (abg.html's Context) */
+.case-section-subtitle.case-section-subtitle--body {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: normal;
+}
+
 /* Selective emphasis inside a subtitle */
 .case-section-subtitle strong {
   font-weight: 700;
@@ -2306,6 +2394,20 @@ body:has(.case-sidebar) .case-section {
 
 .case-highlight-dark {
   color: #000;
+}
+
+/* Inline text link, same look as .about-advising-link in about.css */
+.case-inline-link {
+  color: var(--accent-warm);
+  font-weight: var(--fw-medium);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 0.25s ease;
+}
+
+.case-inline-link:hover {
+  color: var(--accent-burgundy-hover);
 }
 
 
@@ -2447,6 +2549,250 @@ html.case-lightbox-open {
   margin: 0;
 }
 
+/* Image + caption: Key Opportunities pink fill, homepage project-card padding and radius */
+.case-figure-card {
+  padding: clamp(12px, 1.1vw, 16px) clamp(18px, 2.1vw, 30px);
+  border-radius: 4px;
+  background: rgba(187, 63, 91, 0.045);
+}
+
+.case-figure-card figcaption {
+  margin-top: 16px;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  text-align: left;
+  color: var(--text-secondary);
+}
+
+/* Solution showcase: text above full-width media. Add .case-process-row .case-media-row
+   for a compact block with text on the left and media on the right.
+   Spacing follows Research and Process: the heading margin comes from
+   .case-process-text and the space between blocks from .case-process-row.
+   .case-showcase--support marks smaller supporting pieces: they keep the shared
+   56px between them, walkthroughs get a little more, and the change from one to
+   the other gets the most. */
+.case-showcase {
+  margin-top: 40px;
+}
+
+.case-showcase + .case-showcase:not(.case-showcase--support) {
+  margin-top: 64px;
+}
+
+.case-showcase:not(.case-showcase--support) + .case-showcase--support {
+  margin-top: 72px;
+}
+
+.case-showcase .case-process-text {
+  max-width: 760px;
+}
+
+/* Looks like about 12px: the text's line height adds the other 5px */
+.case-showcase:not(.case-process-row) .case-process-text {
+  margin-bottom: 7px;
+}
+
+.case-showcase .case-process-text h3 {
+  font-size: 1.5rem;
+}
+
+.case-showcase .case-process-text p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.case-showcase--support .case-process-text h3 {
+  font-size: 1.22rem;
+}
+
+.case-showcase--support .case-process-text p {
+  font-size: var(--fs-body-sm);
+}
+
+@media (max-width: 1000px) {
+  .case-showcase + .case-showcase:not(.case-showcase--support) {
+    margin-top: 60px;
+  }
+
+  .case-showcase:not(.case-showcase--support) + .case-showcase--support {
+    margin-top: 68px;
+  }
+
+  .case-showcase--support + .case-showcase--support {
+    margin-top: 52px;
+  }
+
+  .case-showcase:not(.case-showcase--support) .case-process-text h3 {
+    font-size: 1.35rem;
+  }
+}
+
+/* Headings stay below the section subtitle, which is 1.3rem here */
+@media (max-width: 600px) {
+  .case-showcase + .case-showcase:not(.case-showcase--support) {
+    margin-top: 56px;
+  }
+
+  .case-showcase:not(.case-showcase--support) + .case-showcase--support {
+    margin-top: 64px;
+  }
+
+  .case-showcase--support + .case-showcase--support {
+    margin-top: 48px;
+  }
+
+  .case-showcase:not(.case-showcase--support) .case-process-text h3 {
+    font-size: 1.22rem;
+  }
+
+  .case-showcase--support .case-process-text h3 {
+    font-size: 1.1rem;
+  }
+}
+
+.case-showcase-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Says which work launched and which is a later prototype */
+.case-showcase-note {
+  max-width: 760px;
+  margin: 14px 0 0;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* One shared card holding plain screenshots at equal height, uncropped: all in one
+   row, then two rows of two, then stacked. Each button sets its image's shape with
+   style="--ratio: width / height", so widths share the row in proportion. */
+.case-edge-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+}
+
+@media (min-width: 640px) {
+  .case-edge-strip {
+    flex-flow: row wrap;
+  }
+
+  .case-edge-strip .case-zoomable {
+    flex: calc(var(--ratio)) 1 0;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1099px) {
+  /* Row break after the second screenshot. The empty break has a row gap on each
+     side, so half-size gaps add up to the same 12px used between columns. */
+  .case-edge-strip {
+    row-gap: 6px;
+  }
+
+  .case-edge-strip::after {
+    content: "";
+    flex: 0 0 100%;
+    order: 1;
+  }
+
+  .case-edge-strip .case-zoomable:nth-child(n + 3) {
+    order: 2;
+  }
+}
+
+@media (min-width: 1100px) {
+  .case-edge-strip {
+    flex-wrap: nowrap;
+  }
+}
+
+/* Two equal columns, each with its own heading, text and image */
+.case-pair {
+  display: grid;
+  gap: 52px clamp(18px, 2.1vw, 30px);
+}
+
+@media (max-width: 600px) {
+  .case-pair {
+    row-gap: 48px;
+  }
+}
+
+@media (min-width: 769px) {
+  .case-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0;
+  }
+
+  /* Shared rows: the images start and end level even when one text wraps,
+     and the black frame grows to match the taller image */
+  .case-pair-item {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+
+  .case-pair-item .case-zoomable {
+    height: 100%;
+  }
+
+  .case-pair-item .case-zoomable {
+    display: flex;
+    align-items: center;
+    background: #000;
+  }
+}
+
+.case-showcase.case-showcase--text .case-process-text {
+  margin-bottom: 0;
+}
+
+/* Three small screenshots side by side in one card */
+.case-image-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 20px);
+  align-items: start;
+}
+
+/* One wide video card above two equal ones, with a shared credit line.
+   Stacked until the image column is wide enough for two readable videos. */
+.case-video-group {
+  display: grid;
+  gap: clamp(18px, 2.1vw, 30px);   /* same step as the card padding */
+}
+
+.case-video-group video,
+.case-figure-card video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-process-media .case-video-credit {
+  margin: 0;
+  font-size: var(--fs-caption);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+@media (min-width: 1100px) {
+  .case-video-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case-video-wide,
+  .case-video-credit {
+    grid-column: 1 / -1;
+  }
+}
+
 
 /* =========================================================
    SHARED CASE-STUDY IMAGE COLUMNS
@@ -2482,3 +2828,162 @@ html.case-lightbox-open {
   }
 }
 
+/* =========================================================
+   FINDINGS, SYSTEM STEPS, CHANGE TABLE, PHONE DEMOS (opt-in)
+   Currently used on buoy.html only.
+========================================================= */
+
+/* Finding → quote → design decision; decisions line up along the bottom */
+.case-findings {
+  margin-top: 30px;
+}
+
+.case-findings .case-info-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.case-finding-quote {
+  margin: 18px 0 22px;
+  padding-left: 14px;
+  border-left: 2px solid rgba(187, 63, 91, 0.52);
+}
+
+.case-finding-quote p {
+  font-style: italic;
+}
+
+.case-finding-quote cite {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--fs-small);
+  font-style: normal;
+  color: var(--text-muted-cool);
+}
+
+.case-info-card .case-finding-decision {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(53, 59, 59, 0.13);
+  color: var(--text-primary);
+}
+
+.case-finding-decision strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--accent-warm);
+}
+
+.case-hmw {
+  max-width: 1050px;
+  margin: 0;
+  padding: clamp(24px, 3vw, 38px);
+  font-size: 1.35rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+  background: rgba(187, 63, 91, 0.045);
+  border-radius: 6px;
+}
+
+.case-change-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  text-align: left;
+}
+
+.case-change-table th {
+  padding: 0 24px 12px 0;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--accent-warm);
+}
+
+.case-change-table td {
+  width: 50%;
+  padding: 16px 24px 16px 0;
+  vertical-align: top;
+  color: var(--text-tertiary);
+  border-top: 1px solid rgba(53, 59, 59, 0.13);
+}
+
+.case-change-table td:last-child {
+  color: var(--text-primary);
+}
+
+.case-system {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 28px);
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-system img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(53, 59, 59, 0.1);
+  border-radius: 6px;
+}
+
+.case-system h4 {
+  margin: 16px 0 4px;
+  font-size: 1.22rem;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.case-system p {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--text-tertiary);
+}
+
+/* Phone recording on Buoy's pale blue; the radius follows the phone frame */
+.case-phone-stage {
+  display: flex;
+  justify-content: center;
+  padding: clamp(24px, 3vw, 40px);
+  background: #eefbfc;
+}
+
+.case-phone-stage video {
+  display: block;
+  width: min(100%, 300px);
+  height: auto;
+  aspect-ratio: 476 / 960;
+  border-radius: 20.7% / 10.25%;
+}
+
+@media (max-width: 1000px) {
+  .case-findings {
+    grid-template-columns: 1fr;
+  }
+
+  .case-system {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .case-hmw {
+    font-size: 1.15rem;
+  }
+
+  .case-change-table td,
+  .case-change-table th {
+    padding-right: 14px;
+  }
+
+  .case-phone-stage video {
+    width: min(100%, 250px);
+  }
+}
